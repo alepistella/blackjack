@@ -1,0 +1,313 @@
+{
+  "files": [
+    {
+      "path": "raw/applab/2026-11-25_0149_StressTestLog_ArduinoLLM_runner.txt",
+      "bytes": 21650,
+      "sha256": "72b94261ae1161dd3c33c83ffd50e918c9581ca905672ae19cfee2cce922cf49"
+    },
+    {
+      "path": "raw/applab/2026-11-25_0149_StressTestLog_app_v0.1.0.txt",
+      "bytes": 25917,
+      "sha256": "eb506432f48c9d3fc7bd408c1e0e8f5f8e4d8683f06b38a43bde427b8cc17f6e"
+    },
+    {
+      "path": "raw/applab/2026-11-25_2333_stress_run3_LLM_runner_docker_logs_timestamps.txt",
+      "bytes": 32140,
+      "sha256": "1dc4a82b8c35e3c855bbbbdbd70bf8d3e38bf36683ed8668f5ff32eef3a29c9b"
+    },
+    {
+      "path": "raw/applab/2026-11-25_2333_stress_run3_app_v0.1.1_docker_logs_timestamps.txt",
+      "bytes": 30280,
+      "sha256": "1e28acab20a79fc27633a0161f5ca033b05ad2d19cc6224d5468545ea2c3a63c"
+    },
+    {
+      "path": "raw/applab/stress_app_main_v0.1.0.py",
+      "bytes": 4792,
+      "sha256": "12da48848764ace470aeee704394565c5b758147bca72c0b8969bc36b5db5254"
+    },
+    {
+      "path": "raw/applab/stress_app_main_v0.1.1_as_on_board.py",
+      "bytes": 4823,
+      "sha256": "80da7ac4077b3fb1496b658ca405f2390a087e46ce5966aace5f09506e18af1c"
+    },
+    {
+      "path": "raw/joulescope/20261125_010345-JS110.csv",
+      "bytes": 50099,
+      "sha256": "4dffae439c1b4a6dbbd532645332c00eb32dfd5c10a446839a3021cd0c584f87"
+    },
+    {
+      "path": "raw/joulescope/20261125_011632-JS110_shutdown.csv",
+      "bytes": 300,
+      "sha256": "0476e77c90e80b1b3ad4e6a04c52f473b199dd67254c4cd7532f1b278a55d3c4"
+    },
+    {
+      "path": "raw/joulescope/20261125_011644-JS110_shutdown2.csv",
+      "bytes": 23758,
+      "sha256": "52fc487cc29ce68dc08daec01607230bc1c129cac1a4f07b0c0d296c669629fc"
+    },
+    {
+      "path": "raw/joulescope/20261125_012226-JS110_avvio.csv",
+      "bytes": 23753,
+      "sha256": "7c52cfdc0964814681e167bcc77f4bea36a25709738b5b40f666e82a03968692"
+    },
+    {
+      "path": "raw/joulescope/20261125_182201_2511.jls",
+      "bytes": 129182536,
+      "sha256": "efc61fffcc262d8cd749a0b01ebb1f79fab8a352e480442c08476a199419fd17"
+    },
+    {
+      "path": "raw/joulescope/20261125_232147_2611_BOOT_2MHZ.jls",
+      "bytes": 2567998816,
+      "sha256": "596fdbc2a56814755514847ec284b6e8d6118a4958df584cff32a6cd6d389077"
+    },
+    {
+      "path": "raw/joulescope/20261125_232826_2611_STRESSTEST_10KHZ.jls",
+      "bytes": 259173184,
+      "sha256": "00bc6d6a0640d93d2cb03ce156064254a630ea95730553ee1930fcb39025a252"
+    },
+    {
+      "path": "raw/thermal/FLIR0181.jpg",
+      "bytes": 108854,
+      "sha256": "008a024d8b6bfcde596777a39b3b6e84b71ec760c7f8dd064a366bcfd71c9a8c"
+    },
+    {
+      "path": "raw/thermal/FLIR0182.jpg",
+      "bytes": 108748,
+      "sha256": "303c51f351d0c50ff7215cb7e573cfce39fc83ffe0f4ba3c7d7d2d30a5365427"
+    },
+    {
+      "path": "raw/thermal/FLIR0183.jpg",
+      "bytes": 105447,
+      "sha256": "d873bf7cb588b7af4327ad506e5e715760e4310bfeb83e9fa0a2ed7036b5ff67"
+    },
+    {
+      "path": "raw/thermal/FLIR0184.jpg",
+      "bytes": 109394,
+      "sha256": "aa0de3373735c9a73b46694d23af953352fed559f56d226fe2965e4d7ebf9f3e"
+    },
+    {
+      "path": "raw/thermal/FLIR0185.jpg",
+      "bytes": 113171,
+      "sha256": "9453352d8d20e3543aad73f225a868d4f1f56d46b05aa36a28054926288a08d7"
+    },
+    {
+      "path": "raw/thermal/FLIR0186.jpg",
+      "bytes": 115313,
+      "sha256": "59f4e014668dc70cb6750e8701cbe26790aead91987eb93cab5c4d598ca1f145"
+    },
+    {
+      "path": "raw/thermal/FLIR0187.jpg",
+      "bytes": 106433,
+      "sha256": "7802ad82e22032c2750c21ed455ec456bbca01efee7a77eb6fdfa49c53a5d349"
+    },
+    {
+      "path": "raw/thermal/FLIR0188.jpg",
+      "bytes": 107055,
+      "sha256": "331a83c08d64542ee83b5f0ef987ff6795cfea49714e2b187f1395b655459c40"
+    },
+    {
+      "path": "raw/thermal/FLIR0189.jpg",
+      "bytes": 98276,
+      "sha256": "429ca946142acb8676459adc702998f4139966a6a3401018a664a5190da7401f"
+    },
+    {
+      "path": "raw/thermal/FLIR0190.jpg",
+      "bytes": 111815,
+      "sha256": "fc01e71db736ae06a6b147a4907e76b6f29780f5e4d773541be1f5e8ca4b70e6"
+    },
+    {
+      "path": "raw/thermal/FLIR0191.jpg",
+      "bytes": 108917,
+      "sha256": "3b1780a4825797ec7dfde1f3c171d7fd3c46c2635ceaaba7568a5a94a638d65a"
+    },
+    {
+      "path": "raw/thermal/FLIR0192.jpg",
+      "bytes": 112236,
+      "sha256": "a0e3e6f9ba3d8121ca313ee9c4e9644eee138a7f2e163d8beb126ffce799077d"
+    },
+    {
+      "path": "raw/thermal/FLIR0193.jpg",
+      "bytes": 111058,
+      "sha256": "e4e9ec8e219f36d620422fea925b6a836a772f0fb050332e1614000962c779af"
+    },
+    {
+      "path": "raw/thermal/FLIR0194.jpg",
+      "bytes": 113804,
+      "sha256": "718cd1da843ddf4f59fea2c698432ecb990e37738daa0fb543a6ee13b4ca4e37"
+    },
+    {
+      "path": "raw/thermal/FLIR0195.jpg",
+      "bytes": 115587,
+      "sha256": "e5517968225ec877f0dee753830f7e115e91d209c73779faf61455f863651fa7"
+    },
+    {
+      "path": "raw/thermal/FLIR0196.jpg",
+      "bytes": 115218,
+      "sha256": "e0ec8cdae52d147f7476df37797e4c01aab6e74ad528443fce5cc83091afcee3"
+    },
+    {
+      "path": "raw/thermal/FLIR0197.jpg",
+      "bytes": 117071,
+      "sha256": "2efd9659515870a9717bb68f84ed5ae1addb8608a793a1c0a31af5085ef9c9de"
+    },
+    {
+      "path": "raw/thermal/FLIR0198.jpg",
+      "bytes": 120727,
+      "sha256": "bbc20f26f680dbb6aa433f95315580792d5e27260000f32b4fcfc6ccb2bac842"
+    },
+    {
+      "path": "raw/thermal/FLIR0199.jpg",
+      "bytes": 117931,
+      "sha256": "52ff40622696b5bf14c0c598cb9aa4746e6216b613bed5402a95bd099350b61b"
+    },
+    {
+      "path": "raw/thermal/FLIR0200.jpg",
+      "bytes": 118113,
+      "sha256": "c5e95babf69e19df644de031eff338ea828bd6204aaf125ced0e196dd0f47c8a"
+    },
+    {
+      "path": "raw/thermal/FLIR0201.jpg",
+      "bytes": 117512,
+      "sha256": "5c8233f19b58490458e825533d851d1ece4d8f08e5ed7644983b5a5b2cffc030"
+    },
+    {
+      "path": "raw/thermal/FLIR0202.jpg",
+      "bytes": 96603,
+      "sha256": "6e98db0b6f3431752736743be6a4086294c8cf02b79e61e379ae13b43b32f485"
+    },
+    {
+      "path": "raw/thermal/FLIR0203.jpg",
+      "bytes": 87309,
+      "sha256": "e19fc19e67154029cbff79c7e66a8752b050e938506b28730ceb7dfd3c373262"
+    },
+    {
+      "path": "raw/thermal/FLIR0204.jpg",
+      "bytes": 90339,
+      "sha256": "1b1afd98656077a487805a6b1f95b18463cc227b1af9d20bcfcd1d7cc0cbd00a"
+    },
+    {
+      "path": "raw/thermal/FLIR0205.jpg",
+      "bytes": 90696,
+      "sha256": "ed9ca5ff9c896493f8c5f4a31608451f71ea1f1498530d4c41a4391e61271413"
+    },
+    {
+      "path": "raw/thermal/FLIR0206.jpg",
+      "bytes": 106837,
+      "sha256": "7aa945034c0d7e61d162fcf979a27eb80ab20e904fc32ff74dcd85a9d6597a3b"
+    },
+    {
+      "path": "raw/thermal/FLIR0207.jpg",
+      "bytes": 99878,
+      "sha256": "47bbcef39c6408f3363b811a02d51d0606b174fc465c6015eba5c89f2a277481"
+    },
+    {
+      "path": "raw/thermal/FLIR0208.jpg",
+      "bytes": 112320,
+      "sha256": "066db7f2b5ea0a226bf26cf3eddc15ff34b63c434adc69651a55ab6dd8ec4398"
+    },
+    {
+      "path": "raw/thermal/FLIR0209.jpg",
+      "bytes": 119457,
+      "sha256": "c48a262f33395dba90d3d570b4598c746d37b8d565dab7a826305a2cde85ddd2"
+    },
+    {
+      "path": "raw/thermal/FLIR0210.jpg",
+      "bytes": 115093,
+      "sha256": "9c58df40fb5ebbaec1033febd145728d4352f863bfccb87d63911bc02ec24a93"
+    },
+    {
+      "path": "raw/thermal/FLIR0211.jpg",
+      "bytes": 97842,
+      "sha256": "6db8c0e6ab4575c92e63570d907b3db9fb9ce5b86359d9268bd0dfabbf8ae0d4"
+    },
+    {
+      "path": "raw/thermal/FLIR0212.jpg",
+      "bytes": 103998,
+      "sha256": "ced0afb83a4de03f74ede8837ea7bfb3d1e6e019fe99dd228286a8a027250cc7"
+    },
+    {
+      "path": "raw/thermal/FLIR0213.jpg",
+      "bytes": 118128,
+      "sha256": "919cb9640745e96cd63e3d71af0e4d2f98b6ff3d9565750d1cd22648dcb99c2d"
+    },
+    {
+      "path": "raw/thermal/FLIR0214.jpg",
+      "bytes": 93694,
+      "sha256": "dbad8934dd3063051aa23759ced12a5f54ccd3af41d648fabea96000bbc481a9"
+    },
+    {
+      "path": "raw/thermal/FLIR0215.jpg",
+      "bytes": 131444,
+      "sha256": "fe13ee9f9dec3c985d9b41dbf184108a409e84594d1b4878d293e318040f8046"
+    },
+    {
+      "path": "raw/thermal/FLIR0216.jpg",
+      "bytes": 125111,
+      "sha256": "15217ef00b0fbe1a7069aca00a471c55d12735c4c2d662bde7d549d2ae120f24"
+    },
+    {
+      "path": "raw/thermal/FLIR0217.jpg",
+      "bytes": 126785,
+      "sha256": "f27ca3dc4d24ae09c5076d8e76d543355838ab285cb79f7b1535e6e814457c1e"
+    },
+    {
+      "path": "raw/thermal/FLIR0218.jpg",
+      "bytes": 112142,
+      "sha256": "10d022024d05018fbb531a31649f27cc412a3bb9580937ddf90ef93f29c96494"
+    },
+    {
+      "path": "raw/thermal/FLIR0219.jpg",
+      "bytes": 103621,
+      "sha256": "5d19939b47cb52bbe3d1deb3921161d4bb2f4b25cc2ea4cfcde6f7910fc01730"
+    },
+    {
+      "path": "raw/thermal/FLIR0220.jpg",
+      "bytes": 107133,
+      "sha256": "7d163958f30c6398ce28c8764178f06d4f9ad45e052b1e54f784d507666a0489"
+    },
+    {
+      "path": "raw/thermal/FLIR0221.jpg",
+      "bytes": 106217,
+      "sha256": "df3ed373421dd86cf6a9e23968cd3156755b7dd3888bd7adb4df85607565a906"
+    },
+    {
+      "path": "raw/thermal/FLIR0222.jpg",
+      "bytes": 107273,
+      "sha256": "b3aa770b30cd7cc8c6d09efa22cba0ac9e0fea442226be4336e1b03e2ad26a6c"
+    },
+    {
+      "path": "raw/thermal/FLIR0223.jpg",
+      "bytes": 103517,
+      "sha256": "32fe111edea63352a5d2448308d3b22685305960e6e8f0d44eae3b3f8427881e"
+    },
+    {
+      "path": "raw/thermal/FLIR0224.jpg",
+      "bytes": 104563,
+      "sha256": "b10876a7ac0d49f809d3671d3e04ecb4ed9561c51b9e50f8d21bb785b8f8e781"
+    },
+    {
+      "path": "raw/thermal/FLIR0225.jpg",
+      "bytes": 105029,
+      "sha256": "c408eaa3320d42f0c373cca3e0f744f303a99dfb85fb4ebb1aa66d4576c3825d"
+    },
+    {
+      "path": "raw/thermal/FLIR0226.jpg",
+      "bytes": 98658,
+      "sha256": "27d60df84d362aee30809d3292ead2fe5207eb445cd06e378e44acd1083d4191"
+    },
+    {
+      "path": "raw/thermal/FLIR0227.jpg",
+      "bytes": 99042,
+      "sha256": "de9a9c844042ba68e1aa53d57c1e29b7ae79156c4c8930691cdb62180a70c500"
+    },
+    {
+      "path": "raw/thermal/FLIR0228.jpg",
+      "bytes": 113519,
+      "sha256": "c09fe068594cf7fcd8cebecce394073b8de9bdcb5a60bda1d8fc7c46a02252b5"
+    }
+  ],
+  "measurement_owner": "Alessandro Pistella",
+  "capture_utc": "2026-11-25",
+  "raw_jls_included": false,
+  "public_source_labels": "Instrument serials are omitted from public source labels. SHA-256 and byte counts identify the unchanged original files; exact filenames remain in the private archive."
+}

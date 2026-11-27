@@ -1,0 +1,66 @@
+{
+  "updated": "2026-11-26",
+  "current_episode": 3,
+  "delivery": "Ordered components received; enclosure delivery awaited.",
+  "episodes": {
+    "01": {
+      "state": "done",
+      "label": "DONE",
+      "title": "Design and project presentation",
+      "url": "blog/01-a-bigger-question/index.html",
+      "show_in_summary": true,
+      "short_label": "Design"
+    },
+    "02": {
+      "state": "done",
+      "label": "DONE",
+      "title": "Orders and fabrication commission",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529983462062047232/",
+      "show_in_summary": true,
+      "short_label": "Orders"
+    },
+    "03": {
+      "state": "in-progress",
+      "label": "IN PROGRESS",
+      "title": "Mechanical interfaces and fit against the Fusion assembly",
+      "url": "blog/04-the-weekly-build/index.html#episode-03",
+      "show_in_summary": true,
+      "short_label": "Mechanical fit"
+    },
+    "04": {
+      "state": "in-progress",
+      "label": "IN PROGRESS",
+      "title": "Enclosure fabrication commissioned",
+      "url": "blog/04-the-weekly-build/index.html#episode-04",
+      "show_in_summary": true,
+      "short_label": "Metalwork"
+    },
+    "05": {
+      "state": "in-progress",
+      "label": "IN PROGRESS",
+      "title": "Board bench power characterisation started; assembled supply path pending",
+      "url": "blog/04-the-weekly-build/index.html#episode-05",
+      "show_in_summary": true,
+      "short_label": "Power"
+    },
+    "08": {
+      "state": "planned",
+      "label": "PLANNED",
+      "title": "Thermal validation of the finished enclosure",
+      "url": "blog/04-the-weekly-build/index.html#episode-08",
+      "show_in_summary": false
+    }
+  },
+  "completed_activities": [
+    "Project design and presentation",
+    "Component orders",
+    "Laser cutting and bending commissioned",
+    "Ordered component deliveries",
+    "Open-board electrical and thermal recordings"
+  ],
+  "pending_activities": [
+    "Enclosure delivery and physical fit",
+    "Controlled LLM interruption comparison",
+    "Covered-rover thermal validation"
+  ]
+}

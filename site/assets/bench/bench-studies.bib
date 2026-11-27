@@ -1,0 +1,171 @@
+@techreport{pistella2026bj003,
+  author = {Alessandro Pistella},
+  title = {The first watts: Arduino VENTUNO Q bench power characterisation},
+  number = {BJ-STU-003},
+  institution = {Blackjack engineering notebook},
+  year = {2026},
+  note = {Revision B, local review; measurements captured 25 November 2026 UTC},
+  url = {https://alepistella.github.io/blackjack/blog/05-ventuno-q-power/}
+}
+
+@techreport{pistella2026bj004,
+  author = {Alessandro Pistella},
+  title = {Heat has a location: VENTUNO Q radiometry and enclosure model},
+  number = {BJ-STU-004},
+  institution = {Blackjack engineering notebook},
+  year = {2026},
+  note = {Revision B, local review; measurements captured 25 November 2026 UTC},
+  url = {https://alepistella.github.io/blackjack/blog/06-ventuno-q-thermal/}
+}
+
+@techreport{pistella2026bj005,
+  author = {Alessandro Pistella},
+  title = {How long can Blackjack think: a measured board energy component},
+  number = {BJ-STU-005},
+  institution = {Blackjack engineering notebook},
+  year = {2026},
+  note = {Revision B, local review; measurements captured 25 November 2026 UTC},
+  url = {https://alepistella.github.io/blackjack/blog/07-blackjack-battery/}
+}
+
+@misc{blackjack2026l1,
+  author = {Ling, Samuel J. and Sanny, Jeff and Moebs, William},
+  title = {University Physics, Volume 2},
+  howpublished = {OpenStax, 2016, §9.5, equations 9.12–9.13},
+  url = {https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power},
+  urldate = {2026-11-26},
+  note = {Reference L1. Electrical power P = VI and resistive dissipation P = I²R; integrating these gives energy and pulse conduction loss.}
+}
+
+@misc{blackjack2026l2,
+  author = {Kaknevicius, Alek and Hoover, Adam},
+  title = {Managing Inrush Current},
+  howpublished = {Texas Instruments, SLVA670A, August 2014, revised May 2015, §§1–3},
+  url = {https://www.ti.com/lit/an/slva670a/slva670a.pdf},
+  urldate = {2026-11-26},
+  note = {Reference L2. Capacitive startup current I = C dV/dt, supply-rail depression and the purpose of controlled power application.}
+}
+
+@misc{blackjack2026l3,
+  author = {{Littelfuse}},
+  title = {Fuseology Selection Guide},
+  howpublished = {2014, fuse selection checklist, item 6: Pulses; pulse I²t and repetition},
+  url = {https://www.littelfuse.com/assetdocs/fuseology-selection-guide?assetguid=e0a12d55-c89a-4e06-94e0-9fe3281f889f},
+  urldate = {2026-11-26},
+  note = {Reference L3. Pulse integral and repetition-aware fuse selection; the installed fuse needs its own part-specific curve.}
+}
+
+@misc{blackjack2026l4,
+  author = {Bergman, Theodore L. and Lavine, Adrienne S.},
+  title = {Fundamentals of Heat and Mass Transfer},
+  howpublished = {8th edition, Wiley; §§1.2–1.3, 2.3, 3.1.2–3.1.4, 4.4–4.5 and chapter 6},
+  url = {https://catalogimages.wiley.com/images/db/pdf/9781119320432.toc.pdf},
+  urldate = {2026-11-26},
+  note = {Reference L4. Textbook basis for energy balances, conduction, convection, contact resistance and finite-difference heat equations. Link: publisher front matter and contents, with section locations.}
+}
+
+@misc{blackjack2026l5,
+  author = {{MIT, Unified Engineering}},
+  title = {Thermodynamics and Propulsion: Steady-State One-Dimensional Conduction},
+  howpublished = {§16.3, equations 16.9–16.15},
+  url = {https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node117.html},
+  urldate = {2026-11-26},
+  note = {Reference L5. Fourier conduction and its derivation from conservation of energy.}
+}
+
+@misc{blackjack2026l6,
+  author = {{MIT, Unified Engineering}},
+  title = {Thermodynamics and Propulsion: Thermal Resistance Circuits},
+  howpublished = {§16.4, equations 16.21–16.24},
+  url = {https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node118.html},
+  urldate = {2026-11-26},
+  note = {Reference L6. Thermal-resistance representation, ΔT = Q̇R, and series/parallel heat paths.}
+}
+
+@misc{blackjack2026l7,
+  author = {{FLIR Systems}},
+  title = {Thermographic Measurement Techniques},
+  howpublished = {§18.1: Introduction; §18.2: Emissivity; §18.2.1: measurement procedures},
+  url = {https://support.flir.com/docdownload/assets/web/27eh/en-us/T505000.xml.html},
+  urldate = {2026-11-26},
+  note = {Reference L7. Radiometric temperature calculation, surface emissivity, reflected radiation and the acquisition parameters retained with the images.}
+}
+
+@misc{blackjack2026l8,
+  author = {{ASHRAE}},
+  title = {ASHRAE Handbook: HVAC Systems and Equipment, Chapter 21, Fans},
+  howpublished = {2016 edition, Fan Laws and Fan-System Interaction},
+  url = {https://handbook.ashrae.org/Handbooks/S16/IP/s16_ch21/s16_ch21_ip.aspx},
+  urldate = {2026-11-26},
+  note = {Reference L8. Fan/system operating-point reasoning and speed scaling of flow and pressure under similar flow conditions.}
+}
+
+@misc{blackjack2026l9,
+  author = {{MIT Electric Vehicle Team}},
+  title = {A Guide to Understanding Battery Specifications},
+  howpublished = {December 2008, pp. 1–3: Battery Basics, Battery Condition and Battery Technical Specifications},
+  url = {https://web.mit.edu/evt/summary_battery_specifications.pdf},
+  urldate = {2026-11-26},
+  note = {Reference L9. Definitions of C-rate, Ah, Wh, state of charge, terminal voltage and internal resistance; discharge conditions affect available energy.}
+}
+
+@misc{blackjack2026l10,
+  author = {{NIST/SEMATECH}},
+  title = {e-Handbook of Statistical Methods: How Do You Select an Experimental Design?},
+  howpublished = {§5.3.3, comparative objectives and design selection},
+  url = {https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm},
+  urldate = {2026-11-26},
+  note = {Reference L10. Selection of factors and responses for controlled comparisons; used to structure reduced-load and paired-radio tests.}
+}
+
+@misc{blackjack2026l11,
+  author = {{TRW Systems, prepared for NASA}},
+  title = {Thermal Network Modelling Handbook},
+  howpublished = {1972; NASA-CR-144418 / TRW-14690-H003-RO-00, §2: Thermal Mathematical Modeling},
+  url = {https://ntrs.nasa.gov/citations/19750022410},
+  urldate = {2026-11-26},
+  note = {Reference L11. Thermal nodes, conductors and heat-source networks as an engineering modelling framework. The report supplies the method, rather than board-specific coefficient values.}
+}
+
+@misc{blackjack2026l12,
+  author = {Shewchuk, Jonathan Richard},
+  title = {An Introduction to the Conjugate Gradient Method Without the Agonizing Pain},
+  howpublished = {Carnegie Mellon University, 4 August 1994, §8: The Method of Conjugate Gradients},
+  url = {https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf},
+  urldate = {2026-11-26},
+  note = {Reference L12. Iterative solution of the sparse symmetric positive-definite systems used by the plate solver.}
+}
+
+@techreport{pistella2026bj006,
+ author = {Pistella, Alessandro},
+ title = {Investigating the VENTUNO Q LLM interruptions},
+ institution = {Blackjack engineering notebook},
+ number = {BJ-STU-006},
+ year = {2026},
+ note = {Review draft; baseline recorded 25 November 2026},
+ url = {https://alepistella.github.io/blackjack/blog/08-ventuno-q-service-stops/}
+}
+@techreport{pistella2026bj007,
+ author = {Pistella, Alessandro},
+ title = {VENTUNO Q thermal twin: load, cooling and enclosure},
+ institution = {Blackjack engineering notebook},
+ number = {BJ-STU-007},
+ year = {2026},
+ note = {Review draft, 26 November 2026},
+ url = {https://alepistella.github.io/blackjack/blog/09-ventuno-q-thermal-twin/}
+}
+
+@manual{blackjack2026l13,
+ author = {{U.S. Bureau of Reclamation}},
+ title = {Water Measurement Manual},
+ note = {Reference L13. Chapter 2, section 8; chapter 9, section 5. Orifice-flow and contraction basis},
+ url = {https://www.usbr.gov/tsc/techreferences/mands/wmm/chap02_08.html},
+ urldate = {2026-11-26}
+}
+@manual{blackjack2026noctua,
+ author = {{Noctua}},
+ title = {NF-A4x10 5V PWM specifications},
+ url = {https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications},
+ urldate = {2026-11-26},
+ note = {Reference S14. Catalogue fan endpoints and maximum electrical input}
+}

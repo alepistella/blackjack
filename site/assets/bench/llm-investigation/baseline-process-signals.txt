@@ -1,0 +1,6 @@
+[T+53.224 s] INFO: apport (pid 8704) : called for global pid 7216, signal 6, core limit 18446744073709551615, dump mode 1
+[T+228.855 s] INFO: apport (pid 9896) : called for global pid 8737, signal 6, core limit 18446744073709551615, dump mode 1
+[T+398.030 s] INFO: apport (pid 11123) : called for global pid 9936, signal 6, core limit 18446744073709551615, dump mode 1
+[T+577.755 s] INFO: apport (pid 12518) : called for global pid 11159, signal 6, core limit 18446744073709551615, dump mode 1
+[T+749.385 s] INFO: apport (pid 13663) : called for global pid 12550, signal 6, core limit 18446744073709551615, dump mode 1
+[T+928.567 s] INFO: apport (pid 14860) : called for global pid 13725, signal 6, core limit 18446744073709551615, dump mode 1

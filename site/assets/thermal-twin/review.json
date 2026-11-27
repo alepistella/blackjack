@@ -1,0 +1,188 @@
+{
+  "verification_date": "2026-11-26",
+  "model": "0.2.1",
+  "kind": "Numerical verification, not physical validation",
+  "ambient_C": 19,
+  "heatsink_fan_fraction": 0.37,
+  "results": [
+    {
+      "input_W": 6.45,
+      "sensor_C": 25.466674657992094,
+      "converterTop_C": 37.99022314089154,
+      "hsMean_C": 23.092022132471023,
+      "balance_W": {
+        "input": 6.45,
+        "boardToAir": 2.8384396738529443,
+        "heatsinkToAir": 3.6115603336954845,
+        "gapToBoard": -0.2386187888224116,
+        "residual": 7.548428548886932e-9
+      }
+    },
+    {
+      "input_W": 11.13,
+      "sensor_C": 32.65974165439859,
+      "converterTop_C": 46.56313562487681,
+      "hsMean_C": 27.29964786894042,
+      "balance_W": {
+        "input": 11.13,
+        "boardToAir": 3.8048492537803638,
+        "heatsinkToAir": 7.3251507584111915,
+        "gapToBoard": -0.3246603179664982,
+        "residual": 1.2191554432661178e-8
+      }
+    },
+    {
+      "input_W": 12.7,
+      "sensor_C": 35.07280045447513,
+      "converterTop_C": 49.43908943386253,
+      "hsMean_C": 28.71118043437994,
+      "balance_W": {
+        "input": 12.7,
+        "boardToAir": 4.1290507597980195,
+        "heatsinkToAir": 8.570949255591461,
+        "gapToBoard": -0.3535246771024507,
+        "residual": 1.5389481688998785e-8
+      }
+    },
+    {
+      "input_W": 15.18,
+      "sensor_C": 38.8845111705196,
+      "converterTop_C": 53.98199823613998,
+      "hsMean_C": 30.9408624485774,
+      "balance_W": {
+        "input": 15.18,
+        "boardToAir": 4.641165237785311,
+        "heatsinkToAir": 10.538834779799783,
+        "gapToBoard": -0.3991193335719565,
+        "residual": 1.7585094269634283e-8
+      }
+    },
+    {
+      "input_W": 15.53,
+      "sensor_C": 39.42245421512265,
+      "converterTop_C": 54.62313535889792,
+      "hsMean_C": 31.255535313484295,
+      "balance_W": {
+        "input": 15.53,
+        "boardToAir": 4.713439464626333,
+        "heatsinkToAir": 10.816560559425957,
+        "gapToBoard": -0.4055540633156429,
+        "residual": 2.405229082569349e-8
+      }
+    },
+    {
+      "input_W": 25,
+      "sensor_C": 53.97765602195375,
+      "converterTop_C": 71.97046012948412,
+      "hsMean_C": 39.7696839725367,
+      "balance_W": {
+        "input": 25,
+        "boardToAir": 6.668973383831065,
+        "heatsinkToAir": 18.331026653882745,
+        "gapToBoard": -0.579659465237544,
+        "residual": 3.7713810741024645e-8
+      }
+    }
+  ],
+  "checks": [
+    "Conservation across 5–27 W and fan commands 0, 0.37, 1",
+    "Ambient translation",
+    "Stronger heatsink cooling",
+    "Bay parity with BJ-STU-002 at full fan",
+    "Invalid input rejection"
+  ],
+  "extended_energy_check": {
+    "cases": 69,
+    "watts_range": [
+      5,
+      27
+    ],
+    "heatsink_fan_fractions": [
+      0,
+      0.37,
+      1
+    ],
+    "max_abs_residual_W": 4.258619057395663e-8
+  },
+  "bay_envelope_check": {
+    "cases": 1212,
+    "fan_fraction_step": 0.01,
+    "powers_W": [
+      5,
+      15.53,
+      27
+    ],
+    "grilles": [
+      "slots",
+      "holes"
+    ],
+    "sun": [
+      false,
+      true
+    ],
+    "monotonic_temperature": true,
+    "rule": "Minimum rise of independently calculated passive/forced scenarios; unobstructed passive path assumed",
+    "example": [
+      {
+        "fanSpeed": 0,
+        "temperature": 64.43402368446077,
+        "rise": 45.43402368446077,
+        "airflow": 0.49511342555384963,
+        "heat": 15.53,
+        "mode": "passive-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": null
+      },
+      {
+        "fanSpeed": 0.02,
+        "temperature": 64.43402368446077,
+        "rise": 45.43402368446077,
+        "airflow": 0.49511342555384963,
+        "heat": 15.53,
+        "mode": "passive-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": 561.0538569937669
+      },
+      {
+        "fanSpeed": 0.03,
+        "temperature": 64.43402368446077,
+        "rise": 45.43402368446077,
+        "airflow": 0.49511342555384963,
+        "heat": 15.53,
+        "mode": "passive-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": 374.0359046625112
+      },
+      {
+        "fanSpeed": 0.1,
+        "temperature": 64.43402368446077,
+        "rise": 45.43402368446077,
+        "airflow": 0.49511342555384963,
+        "heat": 15.53,
+        "mode": "passive-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": 112.21077139875338
+      },
+      {
+        "fanSpeed": 0.3,
+        "temperature": 56.40359046625112,
+        "rise": 37.40359046625112,
+        "airflow": 1.2747637469576656,
+        "heat": 15.53,
+        "mode": "forced-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": 37.40359046625112
+      },
+      {
+        "fanSpeed": 1,
+        "temperature": 30.22107713987534,
+        "rise": 11.22107713987534,
+        "airflow": 4.249212489858884,
+        "heat": 15.53,
+        "mode": "forced-scenario",
+        "passiveRise": 45.43402368446077,
+        "forcedRise": 11.22107713987534
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "number": 1,
+      "t": 571.405,
+      "since_previous_s": null,
+      "first_positive_report_s": 586.842,
+      "positive_report_delay_s": 15.437
+    },
+    {
+      "number": 2,
+      "t": 746.934,
+      "since_previous_s": 175.529,
+      "first_positive_report_s": 760.361,
+      "positive_report_delay_s": 13.427
+    },
+    {
+      "number": 3,
+      "t": 916.032,
+      "since_previous_s": 169.098,
+      "first_positive_report_s": 929.992,
+      "positive_report_delay_s": 13.96
+    },
+    {
+      "number": 4,
+      "t": 1095.081,
+      "since_previous_s": 179.049,
+      "first_positive_report_s": 1108.432,
+      "positive_report_delay_s": 13.351
+    },
+    {
+      "number": 5,
+      "t": 1269.138,
+      "since_previous_s": 174.057,
+      "first_positive_report_s": 1287.301,
+      "positive_report_delay_s": 18.163
+    },
+    {
+      "number": 6,
+      "t": 1449.223,
+      "since_previous_s": 180.085,
+      "first_positive_report_s": 1461.164,
+      "positive_report_delay_s": 11.941
+    }
+  ],
+  "configured_cpu_threads": 8,
+  "cpu_usage_zero_report_mean": 98.45833333333333,
+  "zero_report_count": 24,
+  "mean_gap_s": 175.5636,
+  "min_gap_s": 169.098,
+  "max_gap_s": 180.085,
+  "first_since_llm_entry_s": 177.561,
+  "power_drop_W": 2.1849600000000002,
+  "power_drop_pct": 14.072619912509857,
+  "whole_phase_bias_pct": 2.2272502434575623,
+  "apparent_runtime_bias_pct": 2.2779867079564475,
+  "energy_reference_Wh": 3.9894016666666667,
+  "energy_whole_Wh": 3.9005477083333333,
+  "message": "Service interruptions observed under eight CPU workers plus continuous LLM requests; cause and failure-free operating ceiling not identified."
+}

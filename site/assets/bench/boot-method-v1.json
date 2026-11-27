@@ -1,0 +1,50 @@
+{
+  "study": "BJ-STU-003",
+  "update": "2026-11-26",
+  "raw_source": "20261125_232147_2611_BOOT_2MHZ.jls",
+  "raw_bytes": 2567998816,
+  "raw_identity_manifest": "source-manifest.json",
+  "sample_rate_Hz": 2000000,
+  "analogue_bandwidth_Hz": 250000,
+  "reference_path": "Waveshare UPS Module 3S / Ups01 reference schematic, installed assembly match pending",
+  "components": {
+    "R2_ohm": 0.1,
+    "R21_ohm": 0.01,
+    "R22_ohm": 0.01,
+    "protection_sense_parallel_ohm": 0.005,
+    "CDT_C8_uF": 2.2,
+    "tIOV1_min_typ_max_ms": [
+      110,
+      220,
+      330
+    ]
+  },
+  "assessment": "Recorded waveform projected onto reference path; not an assembled battery-fed capture. Crest is acquisition-limited. Integrals describe captured samples.",
+  "files": {
+    "boot-2msps-v1.json": {
+      "bytes": 573767,
+      "sha256": "db448e3f7802cd057504a9f47d1925f8a5d0fac5ca4f81ba06d6c75f2d964606"
+    },
+    "boot-2msps-metrics.json": {
+      "bytes": 8864,
+      "sha256": "71660a96185111f4a8723c509ee25d54017f5c6e440a66421b890e0f39bf9281"
+    },
+    "boot-first-5ms-2msps.csv": {
+      "bytes": 685775,
+      "sha256": "21056ca2166eef54456ba93c317cdb5ab547b9cd3b9f274071b68203739c5d12"
+    },
+    "characterise_boot_2msps.py": {
+      "bytes": 3299,
+      "sha256": "1e89d01494daad8f7a6863e0a9cde5639cc5b1b52a214966f06099cdc7277032"
+    },
+    "boot-2msps-waveforms.png": {
+      "bytes": 238530,
+      "sha256": "1717cf05f36f2f3014845595db4c9b7dd067f6e2748d84eddb30d69301ccafcf"
+    },
+    "boot-2msps-integrals.png": {
+      "bytes": 92128,
+      "sha256": "91c477afb252c2e3e204ecb8709e95ff08adfdc8044a56bc9790dd72f881cc8c"
+    }
+  },
+  "raw_sha256": "596fdbc2a56814755514847ec284b6e8d6118a4958df584cff32a6cd6d389077"
+}

@@ -13,9 +13,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="$title"><meta name="twitter:description" content="$description"><meta name="twitter:image" content="$social_image"><meta name="twitter:image:alt" content="$social_alt">
   <link rel="icon" href="${root}assets/favicon.svg">
-  <link rel="stylesheet" href="${root}assets/style.css?v=20261116-diagram-r2">
+  <link rel="stylesheet" href="${root}assets/style.css?v=${style_version}">
   <link rel="alternate" type="application/rss+xml" title="$name notes" href="${root}feed.xml">
-  <script defer src="${root}assets/site.js"></script>
+  <script defer src="${root}assets/site.js?v=${script_version}"></script>
   $interactive_assets
   $structured_data
 </head>
@@ -24,7 +24,7 @@
   <div class="wrap">
     <header class="masthead">
       <a class="brand" href="${root}index.html">$brand_markup<small>ENGINEERING NOTEBOOK</small></a>
-      <nav aria-label="Main"><a href="${root}blog/01-a-bigger-question/index.html">Episode 01</a><a href="${root}blog/04-the-weekly-build/index.html">Timeline</a><a href="${root}blog/index.html">Notebook</a><a href="$repository">GitHub ↗</a></nav>
+      <nav aria-label="Main"><a href="$latest_work_url">Latest work</a><a href="${root}blog/04-the-weekly-build/index.html">Timeline</a><a href="${root}blog/index.html">Notebook</a><a href="$repository">GitHub ↗</a></nav>
     </header>
     $preview_banner
     <main id="main">$content</main>

@@ -1,0 +1,383 @@
+{
+  "model": "qwen3_4b_instruct_2507",
+  "profiles": [
+    {
+      "run": "original",
+      "phase": "NPU",
+      "selection": "complete-status-intervals",
+      "bins": 23,
+      "seconds": 116.35583,
+      "energy_J": 1359.3493596287726,
+      "estimated_output_units": 1243.0226326,
+      "rounding_low_units": 1238.71932415,
+      "rounding_high_units": 1248.8404241,
+      "delivered_rate_per_s": 10.68294242411403,
+      "mean_input_W": 11.68269230367548,
+      "gross_J_per_output_unit": 1.0935837562228894,
+      "incremental_J_per_output_unit": 0.4771154705010811,
+      "rounding_sensitivity_J_per_unit": [
+        1.08848923641178,
+        1.0973828640007277
+      ],
+      "missing_power_samples": 0
+    },
+    {
+      "run": "original",
+      "phase": "NPU",
+      "selection": "output-at-least-8-per-second",
+      "bins": 15,
+      "seconds": 75.94916599999999,
+      "energy_J": 950.3366671766757,
+      "estimated_output_units": 1178.2725759,
+      "rounding_low_units": 1174.4751176,
+      "rounding_high_units": 1182.0700342,
+      "delivered_rate_per_s": 15.513963325153565,
+      "mean_input_W": 12.512799247547706,
+      "gross_J_per_output_unit": 0.8065507817244919,
+      "incremental_J_per_output_unit": 0.38204963623186083,
+      "rounding_sensitivity_J_per_unit": [
+        0.8039596975485835,
+        0.8091586215284462
+      ],
+      "missing_power_samples": 0
+    },
+    {
+      "run": "original",
+      "phase": "CPU+NPU",
+      "selection": "complete-status-intervals",
+      "bins": 188,
+      "seconds": 960.685179,
+      "energy_J": 14593.605984371472,
+      "estimated_output_units": 10981.516009,
+      "rounding_low_units": 10939.5581578,
+      "rounding_high_units": 11029.55026795,
+      "delivered_rate_per_s": 11.43092060651016,
+      "mean_input_W": 15.190830777219134,
+      "gross_J_per_output_unit": 1.3289245284905244,
+      "incremental_J_per_output_unit": 0.35518538584528514,
+      "rounding_sensitivity_J_per_unit": [
+        1.3231369937882247,
+        1.334021518407131
+      ],
+      "missing_power_samples": 71
+    },
+    {
+      "run": "original",
+      "phase": "CPU+NPU",
+      "selection": "output-at-least-8-per-second",
+      "bins": 150,
+      "seconds": 767.97396,
+      "energy_J": 11917.683906054306,
+      "estimated_output_units": 10709.4578906,
+      "rounding_low_units": 10671.0591926,
+      "rounding_high_units": 10747.8565886,
+      "delivered_rate_per_s": 13.945079453735644,
+      "mean_input_W": 15.518343754851148,
+      "gross_J_per_output_unit": 1.1128185971499827,
+      "incremental_J_per_output_unit": 0.31463491752618045,
+      "rounding_sensitivity_J_per_unit": [
+        1.108842847670215,
+        1.1168229592727585
+      ],
+      "missing_power_samples": 71
+    },
+    {
+      "run": "workaround",
+      "phase": "NPU",
+      "selection": "complete-status-intervals",
+      "bins": 23,
+      "seconds": 115.959853,
+      "energy_J": 1461.9132461879253,
+      "estimated_output_units": 1584.775889,
+      "rounding_low_units": 1579.732941,
+      "rounding_high_units": 1590.57388165,
+      "delivered_rate_per_s": 13.666591048541603,
+      "mean_input_W": 12.607063637687824,
+      "gross_J_per_output_unit": 0.9224731751253475,
+      "incremental_J_per_output_unit": 0.4128830853049458,
+      "rounding_sensitivity_J_per_unit": [
+        0.9191105569213754,
+        0.9254179666991734
+      ],
+      "missing_power_samples": 0
+    },
+    {
+      "run": "workaround",
+      "phase": "NPU",
+      "selection": "output-at-least-8-per-second",
+      "bins": 20,
+      "seconds": 100.85896,
+      "energy_J": 1289.035074148035,
+      "estimated_output_units": 1584.775889,
+      "rounding_low_units": 1579.732941,
+      "rounding_high_units": 1589.818837,
+      "delivered_rate_per_s": 15.712792289351388,
+      "mean_input_W": 12.780570750957922,
+      "gross_J_per_output_unit": 0.8133863488808006,
+      "incremental_J_per_output_unit": 0.3701577214213272,
+      "rounding_sensitivity_J_per_unit": [
+        0.8108062655619641,
+        0.8159829048902735
+      ],
+      "missing_power_samples": 0
+    },
+    {
+      "run": "workaround",
+      "phase": "CPU+NPU",
+      "selection": "complete-status-intervals",
+      "bins": 235,
+      "seconds": 1203.576454,
+      "energy_J": 18916.726546533202,
+      "estimated_output_units": 13021.1341898,
+      "rounding_low_units": 12973.96260375,
+      "rounding_high_units": 13081.3130125,
+      "delivered_rate_per_s": 10.818701335112692,
+      "mean_input_W": 15.717095896704208,
+      "gross_J_per_output_unit": 1.45277103137079,
+      "incremental_J_per_output_unit": 0.39931737135909695,
+      "rounding_sensitivity_J_per_unit": [
+        1.446087753458472,
+        1.4580531117814
+      ],
+      "missing_power_samples": 0
+    },
+    {
+      "run": "workaround",
+      "phase": "CPU+NPU",
+      "selection": "output-at-least-8-per-second",
+      "bins": 181,
+      "seconds": 927.953678,
+      "energy_J": 14485.458634788512,
+      "estimated_output_units": 12972.7497775,
+      "rounding_low_units": 12926.352093599999,
+      "rounding_high_units": 13019.1474614,
+      "delivered_rate_per_s": 13.97995404841749,
+      "mean_input_W": 15.610109618842971,
+      "gross_J_per_output_unit": 1.1166066472593315,
+      "incremental_J_per_output_unit": 0.301367879050506,
+      "rounding_sensitivity_J_per_unit": [
+        1.1126272805293838,
+        1.120614580965998
+      ],
+      "missing_power_samples": 0
+    }
+  ],
+  "runtime_rate": [
+    {
+      "case": "A",
+      "workers": 0,
+      "response_cap": 1024,
+      "exposure_s": 902.296,
+      "snapshots": 24,
+      "last_relative_s": 902.296156,
+      "last_rolling_tokens_per_s": 16.423,
+      "last_rolling_ttft_ms": 18995.063
+    },
+    {
+      "case": "B",
+      "workers": 6,
+      "response_cap": 1024,
+      "exposure_s": 912.166,
+      "snapshots": 20,
+      "last_relative_s": 896.962102,
+      "last_rolling_tokens_per_s": 13.941,
+      "last_rolling_ttft_ms": 21815.195
+    },
+    {
+      "case": "C",
+      "workers": 8,
+      "response_cap": 1024,
+      "exposure_s": 1205.032,
+      "snapshots": 35,
+      "last_relative_s": 1173.759499,
+      "last_rolling_tokens_per_s": 14.98,
+      "last_rolling_ttft_ms": 21028.393
+    },
+    {
+      "case": "D",
+      "workers": 0,
+      "response_cap": 256,
+      "exposure_s": 901.237,
+      "snapshots": 24,
+      "last_relative_s": 901.237338,
+      "last_rolling_tokens_per_s": 17.025,
+      "last_rolling_ttft_ms": 206.335
+    },
+    {
+      "case": "soak",
+      "workers": 8,
+      "response_cap": 1024,
+      "exposure_s": 1811.875,
+      "snapshots": 36,
+      "last_relative_s": 1811.87542,
+      "last_rolling_tokens_per_s": 14.922,
+      "last_rolling_ttft_ms": 21520.306
+    }
+  ],
+  "npu": [
+    {
+      "case": "A",
+      "samples": 156,
+      "median_percent": 93.525,
+      "min_percent": 83.89,
+      "max_percent": 96.33
+    },
+    {
+      "case": "B",
+      "samples": 182,
+      "median_percent": 91.74,
+      "min_percent": 84.25,
+      "max_percent": 95.45
+    },
+    {
+      "case": "D",
+      "samples": 181,
+      "median_percent": 93.61,
+      "min_percent": 82.16,
+      "max_percent": 96.07
+    },
+    {
+      "case": "soak",
+      "samples": 362,
+      "median_percent": 94.32,
+      "min_percent": 85.96,
+      "max_percent": 97.27
+    }
+  ],
+  "sources": [
+    {
+      "id": "original-electrical",
+      "sha256": "00bc6d6a0640d93d2cb03ce156064254a630ea95730553ee1930fcb39025a252",
+      "bytes": 259173184
+    },
+    {
+      "id": "original-application",
+      "sha256": "1e28acab20a79fc27633a0161f5ca033b05ad2d19cc6224d5468545ea2c3a63c",
+      "bytes": 30280
+    },
+    {
+      "id": "workaround-electrical",
+      "sha256": "3950cd3886fe02bbcf113106bd4b366ee3516166bb6eea3da56dc1736b0303e4",
+      "bytes": 218054800
+    },
+    {
+      "id": "workaround-application",
+      "sha256": "d503ef645739ddbdfa3def57076e300767c6268ad5580f115be719ee8a1b1ced",
+      "bytes": 33301
+    },
+    {
+      "id": "runtime-metrics-A",
+      "sha256": "5fae93e78d4c49ee84c207608d0e9ccabb7296c975f362a3fcb1898eef5bf19d",
+      "bytes": 11458
+    },
+    {
+      "id": "runtime-metrics-B",
+      "sha256": "fbc1e56808038461f836d184dd3e6fadad6379c9f23213d0a97c526058e519fb",
+      "bytes": 10249
+    },
+    {
+      "id": "runtime-metrics-C",
+      "sha256": "653337df6d85cf63ff40d47e7f8ac53fb8d19671c1df0d14d90eb53dfa0e9c1f",
+      "bytes": 18215
+    },
+    {
+      "id": "runtime-metrics-D",
+      "sha256": "453227e311cfe38a96d35f6c9986643802117842d6f9292e75f04dd05c696d47",
+      "bytes": 12016
+    },
+    {
+      "id": "runtime-metrics-soak",
+      "sha256": "6d18a9f7844fc5f813df76b03825603e68ded93840500a403c88c8030e87b6da",
+      "bytes": 16783
+    },
+    {
+      "id": "accelerator-resource-receipts",
+      "sha256": "1742e6733e79ab9993274cc2b6b1f606384df9582c909b09a443f1192d97f26f",
+      "bytes": 518039
+    }
+  ],
+  "method": {
+    "electrical": "Raw 10 kHz finite-sample Joulescope integrals on UTC-aligned application reporting intervals. No cross-run watt/rate division.",
+    "output": "The stress app counts yielded text chunks. Output counts are reconstructed as reported rate times the interval between Docker log receipts; rates are rounded to 0.1/s. They are delivered-output units, not independently tokenized vocabulary IDs.",
+    "rounding": "Bounds vary each printed rate by +/-0.05/s. They show rounding sensitivity, not confidence or complete uncertainty; application-to-log timing differences are not independently measured.",
+    "native_rate": "The runner counts streaming items and times first-to-last generation; its API reports a rolling mean over up to 100 successful requests, including warm-up. This is separate from Turn COMPLETED, which estimates words times 1.3.",
+    "energy_per_token": "Joules per delivered output unit is measured-system energy divided by reconstructed client stream count. It is an estimate of output-token cost for this stream, not a tokenizer-exact NPU-only joule/token benchmark.",
+    "incremental": "Reference power is the same recording's IDLE phase for LLM-only and CPU phase for CPU+LLM. Subtraction is an attribution model, not a direct NPU power rail measurement.",
+    "NPU": "App Lab max_percent is max(Q6,HVX,HMX), not an average occupancy of the whole accelerator. NPU observations belong to their recorded trials, not retroactively to the earlier electrical run."
+  },
+  "implementation_sha256": {
+    "openapi_server/managers/metrics_manager.py": "aa11658b3c741b226a82a112c317f93bc5a619d457ffb27e97ca09362c637449",
+    "openapi_server/session/token_counter.py": "44933bb5641f9734ffec49e83e35bc0b47f5b206ecf59b1c7da29aefe6f7a472"
+  },
+  "npu_metric_source": {
+    "commit": "3542814b62266a3ac12cd66a538f8b63efd81098",
+    "path": "internal/orchestrator/resources/npu.go",
+    "sha256": "4de85b89cd90ac57ce0388a5845eecbcb707715e0dc698a0d3ffdb6cabbf1139"
+  },
+  "derived_artifacts": [
+    {
+      "file": "README.txt",
+      "bytes": 2177,
+      "sha256": "43016b9662834d1f90b140d1b9c88425ddc45e613b52482781202be662c4ebcf"
+    },
+    {
+      "file": "delivered-energy.svg",
+      "bytes": 21210,
+      "sha256": "c8551258737371c9fd69eade5c0bc40c9ae64833706953b51a88f686160d06d0"
+    },
+    {
+      "file": "example-output-window.jls",
+      "bytes": 636208,
+      "sha256": "88fc28d8343ce87b877d7b843be289e327dca04a11caafb941370f128e7fca49"
+    },
+    {
+      "file": "jls-excerpts.json",
+      "bytes": 5760,
+      "sha256": "05afed052c08e0b8bae017b8e46d365dd0fea328c5ada38981e05166864036f4"
+    },
+    {
+      "file": "method-example.svg",
+      "bytes": 61829,
+      "sha256": "7cf023467921cd6c1ec791400cc02bb3fa6ffe592a21f0946f50d516fe290dd8"
+    },
+    {
+      "file": "npu-activity.csv",
+      "bytes": 18622,
+      "sha256": "3a7515b5cef905931fc312ffba3759fb740d59ef3400d6f20bd7c191ae95c70f"
+    },
+    {
+      "file": "original-interruption.jls",
+      "bytes": 2736920,
+      "sha256": "a5f966b3b2da441977002e04a5391df1af6692f7f7892b13e7ac3f47c08723f1"
+    },
+    {
+      "file": "reproduce.py",
+      "bytes": 1425,
+      "sha256": "ec36231f69e3bf853d9d85184ab207c11f32e1f74076b98742c46d16c5c41cd0"
+    },
+    {
+      "file": "runtime-throughput.csv",
+      "bytes": 5791,
+      "sha256": "c992232f54838b6f53ce227f5499572fe473c3495dde58f08ebbd2bc08fae647"
+    },
+    {
+      "file": "throughput-bins.csv",
+      "bytes": 71986,
+      "sha256": "11abbb68cb4eaf8b6686ac731af3b12ef991a0b8bbbc4e395657dfb9044ab2ff"
+    },
+    {
+      "file": "verify_jls.py",
+      "bytes": 1994,
+      "sha256": "b086027526181d26cba3288996607655e616eb299dc0395cd0b908fabeb2257a"
+    },
+    {
+      "file": "workaround-maintenance.jls",
+      "bytes": 1877728,
+      "sha256": "48eea64a55a9ade18d4dde97d1a0e5e867d810af7ce38b9c2850f76370961eef"
+    }
+  ],
+  "time_reference": {
+    "throughput_bins": "Seconds from that electrical recording's combined-phase start; negative values are its preceding LLM phase.",
+    "runtime_and_NPU": "Seconds from each identified verification window's start."
+  }
+}

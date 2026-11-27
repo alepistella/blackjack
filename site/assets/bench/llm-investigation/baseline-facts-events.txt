@@ -1,0 +1,12 @@
+[T+56.977 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+56.993 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-73d85cd3d7714cbf-facts: Error executing request: LLM subprocess error: LLM process socket closed
+[T+232.397 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+232.407 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-21a419a034a8487e-facts: Error executing request: LLM subprocess error: LLM process socket closed
+[T+401.617 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+401.627 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-43f5bbe3e90c40ec-facts: Error executing request: LLM subprocess error: LLM process socket closed
+[T+580.664 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+580.669 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-2dcb7d67e4ee49bd-facts: Error executing request: LLM subprocess error: LLM process socket closed
+[T+754.725 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+754.725 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-a14174c97fcc40f6-facts: Error executing request: LLM subprocess error: LLM process socket closed
+[T+934.813 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Error in reader thread: LLM process socket closed
+[T+934.819 s] ERROR - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-8c369cbe262b4c0f-facts: Error executing request: LLM subprocess error: LLM process socket closed

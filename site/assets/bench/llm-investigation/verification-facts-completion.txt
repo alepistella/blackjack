@@ -1,0 +1,4 @@
+[T+27.855 s] INFO - openapi_server.impl.genie_wrapper.inference_process_manager - Event event-81f180430e264786-facts: Sent EXECUTE command
+[T+27.858 s] INFO - openapi_server.impl.genie_wrapper.inference_process_manager - [LLM-PROC] - llm_process - INFO - [event-81f180430e264786-facts]   Sampling: temp=0.7, top_p=0.9, top_k=1
+[T+37.408 s] INFO - openapi_server.events.text_conversation_event - Event event-81f180430e264786: extracted 6 facts (6 total in store)
+[T+37.409 s] INFO - openapi_server.impl.genie_wrapper.inference_process_manager - [LLM-PROC] - llm_process - INFO - [event-81f180430e264786-facts] LLM execution completed

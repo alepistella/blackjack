@@ -1,0 +1,13 @@
+Third-party source notice
+
+The two-line sampling-argument comparison in BJ-STU-006 is from
+text_conversation_event.py, service 1.5.0.
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+License: BSD-3-Clause-Clear. The complete license is included alongside this notice.
+Source repository: https://git.codelinaro.org/clo/le/solutions-microservices
+Revision: 5f2865445101c75915c5a435b2b9aa893bc4099c
+Path: microservices/llm-vlm/chatcompletions/src/web-api/openapi_server/events/text_conversation_event.py
+
+Only the before/after argument is reproduced. The complete third-party source
+is not included in this evidence package. Its license is separate from the
+Blackjack repository license.

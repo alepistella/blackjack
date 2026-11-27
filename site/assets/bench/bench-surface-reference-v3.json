@@ -1,0 +1,22 @@
+{
+  "file": "FLIR0220.jpg",
+  "purpose": "Environmental surface reference on the bench, as stated by the operator",
+  "camera_spot_C": 15.3,
+  "camera_box_min_C": 14.5,
+  "camera_box_max_C": 17.1,
+  "derived_roi_pixels_xyxy": [
+    54,
+    41,
+    106,
+    80
+  ],
+  "derived_roi_mean_C": 15.109507778859829,
+  "derived_roi_min_C": 14.393354342917178,
+  "derived_roi_max_C": 16.92797877372368,
+  "fixed_display_range_C": [
+    10,
+    25
+  ],
+  "ambient_air_reported_C": 19,
+  "interpretation": "Surface reference, not a measurement of board temperature or calibrated air temperature."
+}

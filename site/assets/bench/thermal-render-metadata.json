@@ -1,0 +1,530 @@
+{
+  "FLIR0181.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      39.22916806180257
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0182.jpg": {
+    "embedded_range_C": [
+      18.1172561843116,
+      40.35516545680258
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0183.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      41.47063872573051
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0184.jpg": {
+    "embedded_range_C": [
+      18.1172561843116,
+      41.47063872573051
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0185.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      41.26227567363344
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0186.jpg": {
+    "embedded_range_C": [
+      19.525754595328294,
+      40.35516545680258
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0187.jpg": {
+    "embedded_range_C": [
+      15.370995550342684,
+      42.43827197325368
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0188.jpg": {
+    "embedded_range_C": [
+      16.862692472950016,
+      40.35516545680258
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0189.jpg": {
+    "embedded_range_C": [
+      18.1172561843116,
+      39.26451774403023
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0190.jpg": {
+    "embedded_range_C": [
+      17.036692486923357,
+      39.65266924118748
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0191.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      32.27181299224145
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0192.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      42.57587649787837
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0193.jpg": {
+    "embedded_range_C": [
+      18.1172561843116,
+      42.57587649787837
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0194.jpg": {
+    "embedded_range_C": [
+      16.731988818560183,
+      38.092344748321125
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0195.jpg": {
+    "embedded_range_C": [
+      16.731988818560183,
+      42.57587649787837
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0196.jpg": {
+    "embedded_range_C": [
+      17.036692486923357,
+      32.234243782327496
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0197.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      32.27181299224145
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0198.jpg": {
+    "embedded_range_C": [
+      16.819144024019238,
+      39.12305555112039
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0199.jpg": {
+    "embedded_range_C": [
+      16.819144024019238,
+      41.43593658721949
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0200.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      40.39018176250954
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0201.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      32.27181299224145
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0202.jpg": {
+    "embedded_range_C": [
+      16.731988818560183,
+      46.89982630220237
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0203.jpg": {
+    "embedded_range_C": [
+      18.074260569134708,
+      51.08015684573729
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0204.jpg": {
+    "embedded_range_C": [
+      16.775576147489232,
+      53.12078365227177
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0205.jpg": {
+    "embedded_range_C": [
+      16.731988818560183,
+      51.08015684573729
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0206.jpg": {
+    "embedded_range_C": [
+      15.724053589718324,
+      39.193807808526344
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0207.jpg": {
+    "embedded_range_C": [
+      15.370995550342684,
+      47.924878035528934
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0208.jpg": {
+    "embedded_range_C": [
+      16.731988818560183,
+      38.83962178825669
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0209.jpg": {
+    "embedded_range_C": [
+      12.498641293526589,
+      39.863854038739305
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0210.jpg": {
+    "embedded_range_C": [
+      12.589731900334073,
+      39.72310591115854
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0211.jpg": {
+    "embedded_range_C": [
+      9.5357135149398,
+      28.372300548151088
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0212.jpg": {
+    "embedded_range_C": [
+      9.5357135149398,
+      33.46741752392586
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0213.jpg": {
+    "embedded_range_C": [
+      9.5357135149398,
+      32.234243782327496
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0214.jpg": {
+    "embedded_range_C": [
+      8.01765377641783,
+      43.70522490725864
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0215.jpg": {
+    "embedded_range_C": [
+      10.982704667924054,
+      36.94437972402244
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0216.jpg": {
+    "embedded_range_C": [
+      11.029006401134609,
+      35.82135176604271
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0217.jpg": {
+    "embedded_range_C": [
+      11.029006401134609,
+      34.65047009527166
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0218.jpg": {
+    "embedded_range_C": [
+      9.5357135149398,
+      28.372300548151088
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0219.jpg": {
+    "embedded_range_C": [
+      9.5357135149398,
+      32.234243782327496
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0220.jpg": {
+    "embedded_range_C": [
+      10.982704667924054,
+      31.78242220788775
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0221.jpg": {
+    "embedded_range_C": [
+      12.453062870300698,
+      32.27181299224145
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0222.jpg": {
+    "embedded_range_C": [
+      12.498641293526589,
+      33.46741752392586
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0223.jpg": {
+    "embedded_range_C": [
+      11.029006401134609,
+      42.57587649787837
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0224.jpg": {
+    "embedded_range_C": [
+      11.352473628949667,
+      40.39018176250954
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0225.jpg": {
+    "embedded_range_C": [
+      11.029006401134609,
+      31.025275469805536
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0226.jpg": {
+    "embedded_range_C": [
+      13.945650233873153,
+      40.35516545680258
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0227.jpg": {
+    "embedded_range_C": [
+      13.945650233873153,
+      40.35516545680258
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  },
+  "FLIR0228.jpg": {
+    "embedded_range_C": [
+      12.498641293526589,
+      32.08384022075626
+    ],
+    "native_thermal_pixels": [
+      160,
+      120
+    ],
+    "clean_render": "embedded palette; optical edge emphasis0.35, metadata registration; no camera annotations"
+  }
+}

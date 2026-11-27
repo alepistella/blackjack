@@ -1,0 +1,261 @@
+{
+  "model_version": "0.2.1",
+  "date": "2026-11-26",
+  "parameters": {
+    "kt_pcb": {
+      "value": 0.045,
+      "unit": "W/K",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "h_pcb": {
+      "value": 22,
+      "unit": "W/(m² K)",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "h_gap": {
+      "value": 9,
+      "unit": "W/(m² K)",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "g_bga": {
+      "value": 500,
+      "unit": "W/(m² K)",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "kt_hs": {
+      "value": 0.8,
+      "unit": "W/K",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "R_jh": {
+      "value": 0.45,
+      "unit": "K/W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "R_die": {
+      "value": 0.25,
+      "unit": "K/W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "G_hs_nat": {
+      "value": 0.21,
+      "unit": "W/K",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "G_hs_max": {
+      "value": 1.7,
+      "unit": "W/K",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_usb": {
+      "value": 0.75,
+      "unit": "W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_pcie": {
+      "value": 0.7,
+      "unit": "W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_phy": {
+      "value": 0.3,
+      "unit": "W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_wifi": {
+      "value": 0.35,
+      "unit": "W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_mcu": {
+      "value": 0.15,
+      "unit": "W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "q_misc": {
+      "value": 0.45,
+      "unit": "W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "buck_c0": {
+      "value": 1.2,
+      "unit": "W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "buck_c1": {
+      "value": 0.09,
+      "unit": "W/W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "ind_share": {
+      "value": 0.35,
+      "unit": "fraction",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "patch": {
+      "value": 40,
+      "unit": "mm",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "R_top": {
+      "value": 5,
+      "unit": "K/W",
+      "basis": "Assumed effective model parameter",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "R_top_buck": {
+      "value": 8,
+      "unit": "K/W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    },
+    "R_top_ind": {
+      "value": 10,
+      "unit": "K/W",
+      "basis": "Bench-informed selected effective coefficient",
+      "method_reference": [
+        "L4",
+        "L6",
+        "L11"
+      ],
+      "board_specific_literature_value": false
+    }
+  },
+  "selection_basis": "Measured total board power and approximate observed surface/thermal-zone ranges. These values specify the current model; no pointwise fit objective or independently mapped ROI residual dataset is assigned.",
+  "measured_inputs": {
+    "power_profiles": "../bench/bench-data-v1.json",
+    "thermal_frames": "../bench/thermal-summary.csv",
+    "thermal_zones": "../bench/app-status.csv"
+  },
+  "fan_rule": {
+    "type": "Passive/forced scenario envelope",
+    "selection": "Minimum temperature rise of independently calculated passive and forced scenarios",
+    "assumption": "Unobstructed passive ventilation remains available",
+    "interpretation": "A selected scenario rule, not summed mixed convection or a measured low-speed fan response"
+  },
+  "references": "../../blog/09-ventuno-q-thermal-twin/#sources"
+}

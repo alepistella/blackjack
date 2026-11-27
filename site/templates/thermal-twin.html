@@ -1,0 +1,38 @@
+<section class="twin-app" data-thermal-twin aria-label="Interactive reduced-order thermal model"><div class="twin-workbench-head"><div><span class="kicker">Steady-state model / core 0.2.1</span><h3>VENTUNO Q / thermal workbench</h3><p id="twin-state" role="status">Preparing model</p></div><button type="button" id="twin-export">Export scenario ↓</button></div><div class="twin-metrics"><div><span>Model / air around board</span><strong id="twin-air">-</strong></div><div><span>Model / module-zone proxy</span><strong id="twin-zone">-</strong></div><div><span>Model / converter top</span><strong id="twin-hot">-</strong></div></div><div id="twin-fallback" hidden><p>WebGL is unavailable. The model method and reference table below remain readable.</p></div><div class="grid">
+<div>
+<div class="stage" id="stage">
+<canvas id="gl" tabindex="0" role="img" aria-label="Computed thermal field on the VENTUNO Q and Blackjack geometry. Arrow keys rotate; plus and minus zoom; Home resets the view."></canvas><div id="twin-loading" role="status">Preparing the model…</div>
+<div class="views"><button data-view="iso" aria-pressed="true">Rover</button><button data-view="board">Board</button><button data-view="top">Top</button><button data-view="side">Low angle</button></div>
+<div class="twin-camera-tools"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="twin-fullscreen" type="button" aria-label="Toggle fullscreen">Expand</button></div><div class="legend"><div class="bar" id="bar"></div><div class="ticks" id="ticks"></div></div>
+<div id="twin-limit-status" class="twin-limit-status" data-level="warning" hidden><button id="twin-limit-button" type="button" aria-label="Board-air temperature warning" aria-describedby="twin-limit-tooltip"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="twin-limit-shape" d="M10.3 4a2 2 0 0 1 3.4 0l8 13.9a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z"/><path class="twin-limit-mark" d="M12 9v4.5"/><circle class="twin-limit-mark" cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg></button><span id="twin-limit-tooltip" class="twin-limit-tooltip" role="tooltip"><strong id="twin-limit-title"></strong><span id="twin-limit-detail"></span></span></div><div id="tags"></div><div class="probe" id="probe"></div>
+</div>
+<p class="note">Drag to rotate · tap or hover to sample the model field · use the view buttons or keyboard to reset. The probe samples board and fin planes; it does not identify arbitrary solid surfaces. Grey geometry is not thermally solved. <span id="geomnote"></span></p>
+</div>
+<div>
+<div class="panel">
+<h3>Boundary conditions</h3>
+<div class="row"><label for="watts">Board input power <output id="o_watts"></output></label><input type="range" id="watts" min="5" max="27" step="0.01" value="15.53">
+<div class="presets" id="presets"></div></div>
+<div class="chk"><input type="checkbox" id="auto" checked><label for="auto">Assumed fan controller / 38.5 °C zone proxy. Fan speed was not measured.</label></div>
+<div class="row"><label for="fan">Heatsink fan command <output id="o_fan"></output></label><input type="range" id="fan" min="0" max="100" step="1" value="35"></div>
+<div class="row"><label for="amb" id="l_amb">Room air <output id="o_amb"></output></label><input type="range" id="amb" min="0" max="45" step="0.5" value="19"></div>
+<div class="chk"><input type="checkbox" id="rover" checked><label for="rover">Show rover geometry</label></div>
+<div class="sep"></div>
+<div class="chk"><input type="checkbox" id="cover" checked><label for="cover">Cover fitted / BJ-STU-002 bay-air estimate. Untick for the open-board case.</label></div>
+<div id="coverbox">
+<div class="row"><label for="cutaxis">Cover display <output id="o_cut"></output></label><select id="cutaxis"><option value="ghost">Whole, as an outline with faint surfaces</option><option value="x">Section across: open towards the converter side</option><option value="y">Section lengthwise: open towards one wheel side</option><option value="solid">Whole and solid</option></select><input aria-label="Section position in millimetres" type="range" id="cut" min="-105" max="105" step="1" value="-20" style="margin-top:6px" disabled></div>
+<div class="row"><label for="bayfan">Bay exhaust fan command <output id="o_bay"></output></label><input type="range" id="bayfan" min="0" max="100" step="1" value="100"></div>
+<p class="note">Bay fan command is a speed proxy for fan-law scaling. The model selects the lower temperature of the passive and forced-flow scenarios, assuming the passive vent path remains available.</p><div class="row"><label for="grille">Exhaust opening pattern</label><select id="grille"><option value="slots">Seven slots / selected design</option><option value="holes">37 round holes / earlier design</option></select></div>
+<div class="row"><label for="extra">Other heat inside the bay <output id="o_extra"></output></label><input type="range" id="extra" min="0" max="15" step="0.5" value="0"></div>
+<div class="chk"><input type="checkbox" id="sun"><label for="sun">Direct sun on the cover (+12 W, study case)</label></div>
+</div>
+<p id="twin-warning" class="twin-scale-warning" hidden>Values exceed the colour scale. Select 15-85 °C or automatic range.</p><div class="row"><label for="scale">Colour scale</label><select id="scale"><option value="15,55">15 to 55 °C (same as the infrared viewer)</option><option value="15,85" selected>15 to 85 °C</option><option value="auto">Automatic: air to hottest point (changes with the inputs)</option></select></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>Computed values</h3>
+<table><caption>Computed temperatures with bench-informed comparison targets for the open-board presets.</caption><thead><tr><th scope="col">Location</th><th scope="col">Model</th><th scope="col">Comparison target</th></tr></thead><tbody id="res"></tbody></table>
+<p class="note" id="flow" style="margin-top:10px"></p>
+</div>
+</div>
+</div>
+<p class="twin-balance-note">Numerical energy-balance residual: <output id="twin-balance">-</output>. Energy conservation check for the selected model scenario.</p><noscript><p>The interactive 3D model requires JavaScript. Method, measured references and limitations remain available below.</p></noscript></section>

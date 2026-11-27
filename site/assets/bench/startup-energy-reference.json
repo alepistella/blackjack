@@ -1,0 +1,10 @@
+{
+  "source": "power-1s.csv",
+  "start_s": 0,
+  "end_s_exclusive": 140,
+  "definition": "Operator initial boot interval; post-boot mission duration begins after this energy allowance.",
+  "dc_in_Wh": 0.259974475,
+  "planner_default_mWh": 260,
+  "rounding": "Nearest whole mWh",
+  "external_efficiency": "Applied once upstream of DC IN"
+}

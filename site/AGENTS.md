@@ -23,6 +23,10 @@ Read `../docs/site-identity/IDENTITY.md`, `../docs/site-identity/EDITORIAL.md`, 
 6. Use one h1, meaningful h2 IDs, descriptive links, image alternatives, dimensions and captions. Tables need units, captions and header cells. Use visible focus, keyboard operability and non-colour distinctions. Keep body contrast at least WCAG AA where tested.
 7. Respect existing media rights. Do not invent a font name for a raster wordmark. Do not upscale or redraw the Blackjack mark as if it were an approved vector. Preserve its aspect ratio, counters, cuts and finish.
 
+## Published-content boundary / owner rule
+
+Instructions and feedback apply to NEW, unpublished work by default. Do not edit already published studies, articles or their published content unless Alessandro explicitly requests that change. Broad requests such as “review everything”, “fix the tone”, or “make it consistent” do not expand the scope to published material. Preserve historical wording, dates and future-tense plans as recorded. Before editing a shared template, component or asset, check whether it changes published content; keep the change scoped to the new work unless explicitly authorised otherwise. Do not retroactively apply a new preference to older publications.
+
 ## Content rules
 
 Public prose is English unless requested otherwise. Working instructions can be Italian. Write as an experienced engineer explaining a concrete choice to a peer. No em dashes, self-congratulation, sensational comparisons, unsupported superlatives, recruitment pitches or claims of novelty without evidence.

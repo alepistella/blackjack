@@ -1,0 +1,9 @@
+id,label,start,end,seconds,mean_W,block_p05_W,block_p95_W,sample_peak_W,mean_A,mean_V,energy_Wh,cpu_mean,temp_max
+idle_pre_connection,Linux idle / before connection,100,130,30,6.55676,5.9415,7.7054,12.1347,0.52132,12.5775,0.05464,,
+idle_connected,Linux idle / connected session,165,195,30,6.45301,5.993,7.2869,10.4515,0.51304,12.578,0.053775,,
+app_idle,Stress app idle,250,270,20,6.55684,6.1157,7.2637,10.9478,0.52133,12.5773,0.036427,5.25,31.9
+cpu,"CPU / SHA-256, eight threads",285,385,100,11.13179,10.8766,11.5268,16.2367,0.8868,12.5528,0.309216,99.2,39.0
+llm,"LLM / Qwen, after loading",430,510,80,12.69856,12.1022,13.4122,23.6494,1.01251,12.5429,0.28219,11.6,38.8
+combined,CPU + LLM / complete interval,540,1465,925,15.18051,11.5554,15.8792,27.7851,1.21241,12.5224,3.900548,94.8,43.7
+post_stop,Idle / after Stop,1510,1640,130,6.47636,5.9982,7.4974,11.6675,0.51522,12.5703,0.233868,,
+linux_off,Linux stopped / supply present,1720,1860,140,1.75791,1.7531,1.7641,8.4294,0.13961,12.5916,0.068363,,

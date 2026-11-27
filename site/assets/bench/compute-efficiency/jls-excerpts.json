@@ -1,0 +1,150 @@
+{
+  "excerpts": [
+    {
+      "file": "example-output-window.jls",
+      "original_recording_id": "workaround-electrical",
+      "original_sha256": "3950cd3886fe02bbcf113106bd4b366ee3516166bb6eea3da56dc1736b0303e4",
+      "start_s": 62.360691,
+      "end_s": 67.434986,
+      "time_reference": "Seconds from the source combined-phase start. Extract UTC is rebased to a neutral 2000-01-01 epoch; it is not the acquisition date.",
+      "signals": [
+        {
+          "name": "current",
+          "units": "A",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3495642,
+          "original_end_sample_exclusive": 3546378,
+          "samples": 50736,
+          "float32_sha256": "72c5aca0a90a8a6a5eb10fcff44f6bcb8b1e53f68f5a9a24d3e064c1314ef795",
+          "missing": 0
+        },
+        {
+          "name": "voltage",
+          "units": "V",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3495642,
+          "original_end_sample_exclusive": 3546378,
+          "samples": 50736,
+          "float32_sha256": "6f685f368ec1d22b2020a2f8ec75924fb6f1399bcf3a14ed6cf45ec8bbc58350",
+          "missing": 0
+        },
+        {
+          "name": "power",
+          "units": "W",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3495642,
+          "original_end_sample_exclusive": 3546378,
+          "samples": 50736,
+          "float32_sha256": "ff47c1a207362c405e48815a30bd4d3d6c5fd59f7a2a27730cde747215562a45",
+          "missing": 0
+        }
+      ],
+      "bytes": 636208,
+      "sha256": "88fc28d8343ce87b877d7b843be289e327dca04a11caafb941370f128e7fca49",
+      "energy_J": 78.77003890686035,
+      "application_interval": {
+        "run": "workaround",
+        "phase": "CPU+NPU",
+        "start_s": 62.360691,
+        "end_s": 67.434986,
+        "duration_s": 5.074295,
+        "stream_rate_per_s": 14.8,
+        "estimated_output_units": 75.09956600000001,
+        "rounding_low_units": 74.84585125000001,
+        "rounding_high_units": 75.35328075000001,
+        "energy_J": 78.77003890686035,
+        "reference_power_W": 11.397000518047857,
+        "incremental_energy_J": 20.938296163132698,
+        "finite_power_samples": 50736.0,
+        "missing_power_samples": 0.0
+      }
+    },
+    {
+      "file": "original-interruption.jls",
+      "original_recording_id": "original-electrical",
+      "original_sha256": "00bc6d6a0640d93d2cb03ce156064254a630ea95730553ee1930fcb39025a252",
+      "start_s": 48.0,
+      "end_s": 70.0,
+      "time_reference": "Seconds from the source combined-phase start. Extract UTC is rebased to a neutral 2000-01-01 epoch; it is not the acquisition date.",
+      "signals": [
+        {
+          "name": "current",
+          "units": "A",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 5617969,
+          "original_end_sample_exclusive": 5837792,
+          "samples": 219823,
+          "float32_sha256": "3597340c2b3c7181287811a07b2086b89e5a5d333555d5f7002ae0535321753b",
+          "missing": 0
+        },
+        {
+          "name": "voltage",
+          "units": "V",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 5617969,
+          "original_end_sample_exclusive": 5837792,
+          "samples": 219823,
+          "float32_sha256": "0bbe13ef881f040216a333273c46d99b198e67cbe783e21ddca2fc1c2a9ac90e",
+          "missing": 0
+        },
+        {
+          "name": "power",
+          "units": "W",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 5617969,
+          "original_end_sample_exclusive": 5837792,
+          "samples": 219823,
+          "float32_sha256": "30a56470c219a717826d4e35f71ed5d22b55b26a03aea286e67f888e640cbd50",
+          "missing": 0
+        }
+      ],
+      "bytes": 2736920,
+      "sha256": "a5f966b3b2da441977002e04a5391df1af6692f7f7892b13e7ac3f47c08723f1",
+      "energy_J": 281.35941710271834
+    },
+    {
+      "file": "workaround-maintenance.jls",
+      "original_recording_id": "workaround-electrical",
+      "original_sha256": "3950cd3886fe02bbcf113106bd4b366ee3516166bb6eea3da56dc1736b0303e4",
+      "start_s": 26.715597,
+      "end_s": 41.782979,
+      "time_reference": "Seconds from the source combined-phase start. Extract UTC is rebased to a neutral 2000-01-01 epoch; it is not the acquisition date.",
+      "signals": [
+        {
+          "name": "current",
+          "units": "A",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3139234,
+          "original_end_sample_exclusive": 3289890,
+          "samples": 150656,
+          "float32_sha256": "0b2ab710f8f627c4607cc13bad36b166cff97ca337ca09273aa790ee4d2029bd",
+          "missing": 0
+        },
+        {
+          "name": "voltage",
+          "units": "V",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3139234,
+          "original_end_sample_exclusive": 3289890,
+          "samples": 150656,
+          "float32_sha256": "15c020e2b7b31f238d29e4c8caee2826a3f3100f91d05a44fbe63d1b7939a8b3",
+          "missing": 0
+        },
+        {
+          "name": "power",
+          "units": "W",
+          "sample_rate_Hz": 10000,
+          "original_first_sample": 3139234,
+          "original_end_sample_exclusive": 3289890,
+          "samples": 150656,
+          "float32_sha256": "d063f9ce386ba106140713ff39cde9ad134b17b19c0d171f0e86eec6dde1859c",
+          "missing": 0
+        }
+      ],
+      "bytes": 1877728,
+      "sha256": "48eea64a55a9ade18d4dde97d1a0e5e867d810af7ce38b9c2850f76370961eef",
+      "energy_J": 246.86531153554915
+    }
+  ],
+  "verification": "Every extracted float32 sample was read back and compared byte-for-byte with the original arrays. No resampling or interpolation. Wall-clock UTC mappings and device serial are deliberately omitted."
+}

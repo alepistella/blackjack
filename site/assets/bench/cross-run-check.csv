@@ -1,0 +1,7 @@
+run,source,window_s,interpretation,mean_W,sampling,phase_alignment
+2,20261125_182201_2511.jls,90-210,idle,6.3197,10 kHz raw,Power plateaus; no application console for run 2
+2,20261125_182201_2511.jls,390-480,CPU plateau,10.8518,10 kHz raw,Power plateaus; no application console for run 2
+2,20261125_182201_2511.jls,540-610,LLM plateau,12.5166,10 kHz raw,Power plateaus; no application console for run 2
+2,20261125_182201_2511.jls,630-900,combined plateau incl. interruptions,15.325,10 kHz raw,Power plateaus; no application console for run 2
+1,20261125_010345-JS110.csv,0-240,late combined workload,15.8651,0.5 s statistical exports,Seconds from CSV start; partial recording only
+1,20261125_010345-JS110.csv,320-400,after stop,6.5003,0.5 s statistical exports,Seconds from CSV start; partial recording only
