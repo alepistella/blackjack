@@ -1,12 +1,12 @@
 # Source record and rights
 
-Kit version: **1.0 / 15 November 2026**. Prepared locally in Tank, outside the project repositories.
+Kit version: **1.0 / 15 November 2026**. Source references updated 30 November 2026. Author: Alessandro Pistella.
 
 ## Visual references
 
-- Existing dum-e site: `Documents/Curriculum/ROS/CLAUDE/dum-e/pages/style.css` and `pages/index.html`. Source for the editorial typography, light palette, proportions and shared author links. The original site has not been modified.
-- Existing dum-e kit: `Documents/Curriculum/ROS/CLAUDE/dum-e/brand/`. Source for the identity separation and existing web colours. Its physical-sticker instructions are not imported into this web starter.
-- Blackjack project README: `Tank/blackjack/blackjack/README.md`. Source for the cautious project summary and current design/integration stage. No unpublished private test results are used in the example pages.
+- Existing [dum-e website](https://alepistella.github.io/dum-e/): stylesheet and home page. Source for the editorial typography, light palette, proportions and shared author links. The original site has not been modified.
+- Existing dum-e visual identity, by Alessandro Pistella. Source for the identity separation and existing web colours. Its physical-sticker instructions are not imported into this web starter.
+- [Blackjack project README](../../README.md). Source for the project summary and design/integration stage used by kit version 1.0. No unpublished private test results are used in the example pages.
 - `blackjack_render_assembled.jpg`, copied byte-for-byte into `starter/assets/images/blackjack-rover.jpg`. Existing CAD-based render, not a physical-test photograph.
 - `blackjack-lettering-spray.png`, copied byte-for-byte into `starter/assets/images/blackjack-lettering.png`. Existing selected wordmark. See BLACKJACK_WORDMARK.md for the lettering's provenance and font status.
 

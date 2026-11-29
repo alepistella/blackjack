@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: g Pages: 1 -->
+<svg width="387pt" height="343pt"
+ viewBox="0.00 0.00 387.40 343.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 318.2)">
+<title>g</title>
+<polygon fill="#ffffff" stroke="transparent" points="-25.2,25.2 -25.2,-318.2 362.2,-318.2 362.2,25.2 -25.2,25.2"/>
+<text text-anchor="start" x="8" y="-280.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-weight="bold" font-size="12.00" fill="#111714">BLACKJACK ROVER / COORDINATE FRAMES</text>
+<text text-anchor="start" x="8" y="-270.8" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="9.00" fill="#55615a">REP 105. Solid: static transform. Dashed: dynamic transform.</text>
+<text text-anchor="start" x="162" y="-259.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12.00" fill="#111714"> </text>
+<!-- base_footprint -->
+<g id="node1" class="node">
+<title>base_footprint</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="197,-180 92,-180 92,-144 197,-144 197,-180"/>
+<text text-anchor="middle" x="144.5" y="-159.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">base_footprint</text>
+</g>
+<!-- base_link -->
+<g id="node2" class="node">
+<title>base_link</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="182,-108 107,-108 107,-72 182,-72 182,-108"/>
+<text text-anchor="middle" x="144.5" y="-87.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">base_link</text>
+</g>
+<!-- base_footprint&#45;&gt;base_link -->
+<g id="edge1" class="edge">
+<title>base_footprint&#45;&gt;base_link</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M144.5,-143.7C144.5,-134.8 144.5,-123.82 144.5,-114.2"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="146.6,-114.1 144.5,-108.1 142.4,-114.1 146.6,-114.1"/>
+</g>
+<!-- imu_link -->
+<g id="node3" class="node">
+<title>imu_link</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="69,-36 0,-36 0,0 69,0 69,-36"/>
+<text text-anchor="middle" x="34.5" y="-15.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">imu_link</text>
+</g>
+<!-- base_link&#45;&gt;imu_link -->
+<g id="edge2" class="edge">
+<title>base_link&#45;&gt;imu_link</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M117.59,-71.88C102.28,-62.13 82.99,-49.86 66.85,-39.59"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="67.7,-37.64 61.51,-36.19 65.45,-41.18 67.7,-37.64"/>
+</g>
+<!-- left_track_link -->
+<g id="node4" class="node">
+<title>left_track_link</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="200,-36 89,-36 89,0 200,0 200,-36"/>
+<text text-anchor="middle" x="144.5" y="-15.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">left_track_link</text>
+</g>
+<!-- base_link&#45;&gt;left_track_link -->
+<g id="edge3" class="edge">
+<title>base_link&#45;&gt;left_track_link</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M144.5,-71.7C144.5,-62.8 144.5,-51.82 144.5,-42.2"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="146.6,-42.1 144.5,-36.1 142.4,-42.1 146.6,-42.1"/>
+</g>
+<!-- right_track_link -->
+<g id="node5" class="node">
+<title>right_track_link</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="337,-36 220,-36 220,0 337,0 337,-36"/>
+<text text-anchor="middle" x="278.5" y="-15.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">right_track_link</text>
+</g>
+<!-- base_link&#45;&gt;right_track_link -->
+<g id="edge4" class="edge">
+<title>base_link&#45;&gt;right_track_link</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M177.28,-71.88C196.26,-61.96 220.25,-49.43 240.11,-39.05"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="241.25,-40.83 245.59,-36.19 239.3,-37.11 241.25,-40.83"/>
+</g>
+<!-- odom -->
+<g id="node6" class="node">
+<title>odom</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="171.5,-252 117.5,-252 117.5,-216 171.5,-216 171.5,-252"/>
+<text text-anchor="middle" x="144.5" y="-231.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">odom</text>
+</g>
+<!-- odom&#45;&gt;base_footprint -->
+<g id="edge5" class="edge">
+<title>odom&#45;&gt;base_footprint</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M144.5,-215.7C144.5,-206.8 144.5,-195.82 144.5,-186.2"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="146.6,-186.1 144.5,-180.1 142.4,-186.1 146.6,-186.1"/>
+</g>
+</g>
+</svg>

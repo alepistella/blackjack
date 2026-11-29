@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Alessandro Pistella
+  SPDX-License-Identifier: Apache-2.0
+
+  Model of the Blackjack Rover on the Waveshare UGV02 base.
+
+  Frames (BJ-ICD-001 chapter 3.4, REP 103 and REP 105): x forward, y left, z up.
+    base_footprint   projection of the rover on the ground, under the centre of the tracks
+    base_link        body of the rover, at the height of the track axles
+    imu_link         inertial unit of the driver board
+    left_track_link, right_track_link   the two tracks, as continuous joints
+
+  The track width is the one the odometry uses (BJ-SRS-ODO-003). The other
+  dimensions are for display; the pose and the axes of imu_link are to be
+  measured on the rover (BJ-SRS-001 chapter 8) and are the identity until then.
+-->
+<robot name="blackjack" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="track_width" value="0.172"/>
+  <xacro:property name="drive_wheel_diameter" value="0.080"/>
+  <xacro:property name="body_length" value="0.230"/>
+  <xacro:property name="body_width" value="0.130"/>
+  <xacro:property name="body_height" value="0.070"/>
+  <xacro:property name="track_length" value="0.230"/>
+  <xacro:property name="track_belt_width" value="0.040"/>
+
+  <material name="body"><color rgba="0.10 0.10 0.11 1.0"/></material>
+  <material name="track"><color rgba="0.03 0.03 0.03 1.0"/></material>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+      <material name="body"/>
+    </visual>
+    <collision>
+      <geometry><box size="${body_length} ${track_width + track_belt_width} ${body_height}"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${drive_wheel_diameter / 2.0}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_link"/>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:macro name="track" params="side sign">
+    <link name="${side}_track_link">
+      <visual>
+        <geometry><box size="${track_length} ${track_belt_width} ${drive_wheel_diameter}"/></geometry>
+        <material name="track"/>
+      </visual>
+    </link>
+    <joint name="${side}_track_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_track_link"/>
+      <origin xyz="0 ${sign * track_width / 2.0} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:track side="left" sign="1"/>
+  <xacro:track side="right" sign="-1"/>
+
+</robot>

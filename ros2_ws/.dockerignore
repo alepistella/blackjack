@@ -1,0 +1,9 @@
+# Only the sources and the files of the image enter the build.
+*
+!src
+!docker
+**/__pycache__
+**/.pytest_cache
+**/build
+**/install
+**/log

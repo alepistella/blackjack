@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: g Pages: 1 -->
+<svg width="455pt" height="183pt"
+ viewBox="0.00 0.00 455.40 183.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 158.2)">
+<title>g</title>
+<polygon fill="#ffffff" stroke="transparent" points="-25.2,25.2 -25.2,-158.2 430.2,-158.2 430.2,25.2 -25.2,25.2"/>
+<text text-anchor="start" x="8" y="-120.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-weight="bold" font-size="12.00" fill="#111714">STATE MACHINE / StdioChannel</text>
+<text text-anchor="start" x="8" y="-110.8" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="9.00" fill="#55615a">declared transitions. Orange: states of this machine. Grey: common states.</text>
+<text text-anchor="start" x="198.5" y="-99.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12.00" fill="#111714"> </text>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="132,-64 78,-64 78,-28 132,-28 132,-64"/>
+<text text-anchor="start" x="98.5" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">10</text>
+<text text-anchor="start" x="89.5" y="-38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">SETUP</text>
+</g>
+<!-- 20 -->
+<g id="node2" class="node">
+<title>20</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="222,-64 168,-64 168,-28 222,-28 222,-64"/>
+<text text-anchor="start" x="188.5" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">20</text>
+<text text-anchor="start" x="182.5" y="-38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">IDLE</text>
+</g>
+<!-- 10&#45;&gt;20 -->
+<g id="edge1" class="edge">
+<title>10&#45;&gt;20</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M132.4,-46C141.62,-46 152.08,-46 161.72,-46"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="161.92,-48.1 167.92,-46 161.92,-43.9 161.92,-48.1"/>
+</g>
+<!-- 30 -->
+<g id="node3" class="node">
+<title>30</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="324,-92 261,-92 261,-56 324,-56 324,-92"/>
+<text text-anchor="start" x="286" y="-77" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">30</text>
+<text text-anchor="start" x="271" y="-66" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">RECEIVE</text>
+</g>
+<!-- 20&#45;&gt;30 -->
+<g id="edge2" class="edge">
+<title>20&#45;&gt;30</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M222.1,-46.88C232.16,-49.1 243.85,-52.35 254.74,-55.9"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="254.34,-57.98 260.69,-57.9 255.67,-54 254.34,-57.98"/>
+</g>
+<!-- 40 -->
+<g id="node4" class="node">
+<title>40</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="327,-36 258,-36 258,0 327,0 327,-36"/>
+<text text-anchor="start" x="286" y="-21" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">40</text>
+<text text-anchor="start" x="268" y="-10" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">TRANSMIT</text>
+</g>
+<!-- 20&#45;&gt;40 -->
+<g id="edge3" class="edge">
+<title>20&#45;&gt;40</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M222.1,-31.58C231.33,-28.2 241.93,-24.89 252.03,-22.17"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="252.62,-24.19 257.9,-20.65 251.56,-20.13 252.62,-24.19"/>
+</g>
+<!-- 30&#45;&gt;20 -->
+<g id="edge4" class="edge">
+<title>30&#45;&gt;20</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M260.69,-72.03C250.19,-69.51 238.42,-66.08 227.84,-62.45"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="228.45,-60.44 222.1,-60.42 227.05,-64.4 228.45,-60.44"/>
+</g>
+<!-- 40&#45;&gt;20 -->
+<g id="edge5" class="edge">
+<title>40&#45;&gt;20</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M257.9,-35.05C248.17,-38.33 237.57,-41.41 227.95,-43.76"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="227.46,-41.71 222.1,-45.12 228.42,-45.8 227.46,-41.71"/>
+</g>
+</g>
+</svg>

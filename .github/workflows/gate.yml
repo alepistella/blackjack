@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Continuous integration of the robot software (REP 2004, requirement 2.iii).
+# Every change request and every push to main runs:
+#   gate       the quality gate of the host: format, lint, types, tests with
+#              branch coverage, coverage floor, sketch tests, page, traceability,
+#              licence lines, reference manual up to date
+#   ros-tests  the tests that need ROS 2, in the test image of the container
+#   origin     every commit of a change request carries a Signed-off-by line
+#   windows-ros  the four packages built on Windows with ROS 2 Jazzy (RoboStack) and
+#              the tests of the nodes there
+#   windows    the tests of the machines and of the models on Windows: the part
+#              of the software that does not need ROS 2 (first step towards the
+#              tier 1 platform Windows of REP 2000)
+name: gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: quality gate (host)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: tools of the gate
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends graphviz lcov
+          python -m pip install --upgrade pip
+          python -m pip install pytest pytest-cov coverage pyyaml 'ruff==0.17.6' mypy cpplint \
+            flake8 flake8-quotes flake8-docstrings flake8-import-order flake8-builtins \
+            flake8-comprehensions
+          npm install --global typescript@5
+      - name: quality gate
+        run: bash ros2_ws/tools/quality_gate.sh
+      - name: coverage of the host tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-output
+          path: ros2_ws/build_gate/
+          if-no-files-found: ignore
+
+  ros-tests:
+    name: tests on ROS 2 (test image)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the test image and run every test in it
+        run: sh ros2_ws/tools/run_ros_tests.sh "$RUNNER_TEMP/ros_tests.log"
+      - name: result
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/ros_tests.log"
+          {
+            echo '### Coverage of blackjack_base in the test image (lines and branches)'
+            echo '```'
+            grep -E '^(Name|TOTAL)' "$RUNNER_TEMP/ros_tests.log" || echo 'no coverage table in the log'
+            grep -E '(passed|failed)' "$RUNNER_TEMP/ros_tests.log" | tail -1
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^BUILD_EXIT=0$' "$RUNNER_TEMP/ros_tests.log"
+          grep -q '^TEST_EXIT=0$' "$RUNNER_TEMP/ros_tests.log"
+
+  windows:
+    name: machines and models (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: tools of the tests
+        run: python -m pip install pytest pytest-cov
+      - name: tests that need no ROS 2
+        working-directory: ros2_ws/src/blackjack_base
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q -p no:cacheprovider test
+
+  windows-ros:
+    # The four packages built with colcon on Windows against ROS 2 Jazzy from
+    # the RoboStack channel, then the tests of the nodes that do not need a
+    # Linux device. A condition like the other jobs since 2026-11-29, after
+    # three green runs in a row.
+    name: packages and nodes on ROS 2 (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: cmd /C call {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: ros
+          init-shell: cmd.exe
+          cache-environment: true
+          create-args: >-
+            -c conda-forge -c robostack-jazzy
+            ros-jazzy-ros-base ros-jazzy-robot-state-publisher ros-jazzy-xacro
+            ros-jazzy-robot-localization ros-jazzy-imu-filter-madgwick
+            ros-jazzy-rosbridge-server ros-jazzy-tf2-ros
+            colcon-common-extensions compilers cmake ninja pkg-config
+            pytest msgpack-python
+      - name: build of the four packages
+        working-directory: ros2_ws
+        run: |
+          call micromamba activate ros
+          colcon build --merge-install --event-handlers console_cohesion+
+      - name: model and launch file are read without error
+        working-directory: ros2_ws
+        run: |
+          call micromamba activate ros
+          call install\setup.bat
+          xacro src\blackjack_description\urdf\blackjack.urdf.xacro > %RUNNER_TEMP%\blackjack.urdf
+          ros2 launch blackjack_bringup blackjack.launch.py --show-args
+      - name: tests of the nodes
+        working-directory: ros2_ws
+        run: |
+          call micromamba activate ros
+          call install\setup.bat
+          set ROS_DOMAIN_ID=99
+          set ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+          python -m pytest -q -p no:cacheprovider src\blackjack_base\test
+
+  origin:
+    name: origin of the contributor (DCO)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: every commit of the change request is signed off
+        run: |
+          missing=0
+          for commit in $(git rev-list "origin/${{ github.base_ref }}..HEAD"); do
+            if ! git log -1 --format=%B "$commit" | grep -q '^Signed-off-by: '; then
+              echo "no Signed-off-by line: $(git log -1 --format='%h %s' "$commit")"
+              missing=1
+            fi
+          done
+          exit $missing

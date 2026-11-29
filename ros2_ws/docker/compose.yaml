@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# The Blackjack ROS 2 system on the board (BJ-SRS-DEP-006, DEP-007, DEP-010, LCM-013).
+#
+#   start:  docker compose -f docker/compose.yaml up -d
+#   stop:   docker compose -f docker/compose.yaml down
+#   with the simulated link, on any host:  BJ_SIM=true docker compose -f docker/compose.yaml up
+#
+# The sketch runs only while its App Lab application runs: start the console
+# application first, in mode ROS, so that it leaves the link (BJ-ICD-001 chapter 5).
+
+services:
+  blackjack:
+    image: blackjack/ros:0.1.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: runtime
+    command:
+      - ros2
+      - launch
+      - blackjack_bringup
+      - blackjack.launch.py
+      - namespace:=${BJ_NAMESPACE:-blackjack}
+      - sim:=${BJ_SIM:-false}
+      - gateway:=${BJ_GATEWAY:-true}
+    # Fast DDS finds the processes of the same host through shared memory:
+    # the containers of the system share network and IPC with the host.
+    network_mode: host
+    ipc: host
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - /var/run/arduino-router.sock:/var/run/arduino-router.sock
+      # Joystick devices of Linux, for the gamepad (BJ-SRS-PAD-001). The folder and not one
+      # device: the gamepad may be plugged after the start (BJ-SRS-PAD-002).
+      - /dev/input:/dev/input:ro
+      # Red LED of the board for the refusals of the gamepad (BJ-SRS-PAD-016).
+      - type: bind
+        source: "/sys/devices/platform/cci1_i2c1_gpio/i2c-13/13-0022/leds/pca963x:red"
+        target: /run/blackjack/lamp_red
+    device_cgroup_rules:
+      - "c 13:* r"
+    # Group of the router socket on the board (arduino-router, 127).
+    group_add:
+      - "${BJ_ROUTER_GID:-127}"
+      # Group of the LEDs of the board (gpiod, 985).
+      - "${BJ_LED_GID:-985}"
+    environment:
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-21}"
+      RMW_IMPLEMENTATION: "${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: "${ROS_AUTOMATIC_DISCOVERY_RANGE:-SUBNET}"
+    restart: unless-stopped
+    # A small init as first process passes the stop signal on; the launch system
+    # ends its processes in order on SIGINT, and each of them stops its machines.
+    init: true
+    stop_signal: SIGINT
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "/entrypoint.sh", "ros2", "run", "blackjack_base", "health", "--ros-args", "-r", "__ns:=/${BJ_NAMESPACE:-blackjack}"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

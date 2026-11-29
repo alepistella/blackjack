@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Alessandro Pistella
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blackjack Console</title>
+    <link rel="icon" href="img/blackjack-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="console.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img
+          src="img/blackjack-lettering.png"
+          alt="Blackjack"
+          onerror="
+            this.style.display = 'none';
+            document.getElementById('brandText').style.display = 'block';
+          "
+        />
+        <div id="brandText" class="brand-text">BLACKJACK</div>
+        <div class="eyebrow">Bench console 0.5.0</div>
+      </div>
+      <div class="top-fields">
+        <div class="field">
+          <label class="eyebrow" for="ns">Namespace</label>
+          <div class="row">
+            <input id="ns" type="text" spellcheck="false" autocomplete="off" /><button
+              id="nsSet"
+              class="btn small"
+            >
+              Set
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="eyebrow">Mode</span>
+          <div class="row seg">
+            <button class="btn small on" id="modeDirect">Direct</button
+            ><button class="btn small" id="modeRos" title="Command the robot through ROS 2">
+              ROS
+            </button>
+          </div>
+          <span class="mono small" id="modeNote"></span>
+        </div>
+        <div class="field">
+          <span class="eyebrow">Console</span>
+          <div class="pill" id="pillSocket">offline</div>
+        </div>
+        <div class="field">
+          <span class="eyebrow">Rover feedback</span>
+          <div class="pill" id="pillRover">no data</div>
+        </div>
+        <div class="field">
+          <span class="eyebrow">Link frames</span>
+          <div class="mono" id="linkCount">rx 0 / tx 0</div>
+        </div>
+      </div>
+      <div class="estop-box">
+        <button id="estop" class="estop">Emergency stop</button>
+        <button id="reset" class="btn small">Release</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="col">
+        <div class="panel" id="telemetryPanel">
+          <h2><span class="eyebrow">01</span> Telemetry</h2>
+          <div id="domains" class="domains">
+            <div class="empty">No feedback from the rover yet.</div>
+          </div>
+          <div class="note" id="powerNote">
+            L and R are the speeds as the base reports them, in steps of 0.19 m/s: they read 0 at
+            low speed while the odometers move. Current and power are measured on the base (INA219) but firmware 0.93 sends the voltage
+            only.
+          </div>
+        </div>
+      </section>
+
+      <section class="col wide">
+        <div class="panel">
+          <h2>
+            <span class="eyebrow">02</span> Pose from the odometers
+            <span class="h-actions"
+              ><button id="poseReset" class="btn small">Reset pose</button
+              ><button id="trailClear" class="btn small">Clear trail</button></span
+            >
+          </h2>
+          <div class="view-wrap">
+            <canvas id="view"></canvas>
+            <div class="view-note eyebrow">
+              <span id="viewNote">Grid 0.2 m. Drag to orbit, wheel to zoom.</span>
+            </div>
+            <div class="readout mono" id="poseText">
+              x 0.000 m y 0.000 m heading 0.0 deg travelled 0.000 m
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2><span class="eyebrow">03</span> Drive</h2>
+          <div class="drive">
+            <div class="pad">
+              <button class="key" data-x="1" data-z="1" title="Forward, turning left">Q</button>
+              <button class="key" data-x="1" data-z="0" title="Forward">W</button>
+              <button class="key" data-x="1" data-z="-1" title="Forward, turning right">E</button>
+              <button class="key" data-x="0" data-z="1" title="Turn left on the spot">A</button>
+              <button class="key stop" id="stopBtn">Stop</button>
+              <button class="key" data-x="0" data-z="-1" title="Turn right on the spot">D</button>
+              <button
+                class="key"
+                data-x="-1"
+                data-z="1"
+                title="Backward, turning counter-clockwise"
+              >
+                Z
+              </button>
+              <button class="key" data-x="-1" data-z="0" title="Backward">S</button>
+              <button class="key" data-x="-1" data-z="-1" title="Backward, turning clockwise">
+                C
+              </button>
+            </div>
+            <div class="sliders">
+              <label class="eyebrow"
+                >Linear speed <span class="mono" id="linV">0.10 m/s</span></label
+              >
+              <input type="range" id="lin" min="0.02" max="0.50" step="0.01" value="0.10" />
+              <label class="eyebrow"
+                >Angular speed <span class="mono" id="angV">0.50 rad/s</span></label
+              >
+              <input type="range" id="ang" min="0.10" max="2.00" step="0.05" value="0.50" />
+              <label class="check"
+                ><input type="checkbox" id="armed" /> Armed: keys Q W E, A D, Z S C and the pad send
+                motion</label
+              >
+              <div class="note">
+                A command is renewed 10 times a second while a key is held and a stop is sent on
+                release. The corner keys combine the linear and the angular speed: the rover follows
+                an arc.
+              </div>
+            </div>
+            <div class="rawcmd">
+              <label class="eyebrow" for="rawIn">Raw command, one JSON object</label>
+              <div class="row">
+                <input
+                  id="rawIn"
+                  type="text"
+                  class="mono"
+                  spellcheck="false"
+                  value='{"T":126}'
+                /><button id="rawSend" class="btn">Send</button>
+              </div>
+              <div class="presets" id="presets"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="col">
+        <div class="panel">
+          <h2>
+            <span class="eyebrow">04</span> Machines
+            <span class="h-actions"
+              ><button
+                id="restartFailed"
+                class="btn small"
+                title="Restart from INIT the machines stopped in FAILURE"
+              >
+                Restart failed
+              </button></span
+            >
+          </h2>
+          <table class="machines" id="machines">
+            <tbody>
+              <tr>
+                <td class="empty">Waiting for the application.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2><span class="eyebrow">05</span> LED matrix</h2>
+          <div class="anims" id="anims"></div>
+          <label class="eyebrow">Brightness <span class="mono" id="brightV">-</span></label>
+          <input type="range" id="bright" min="0" max="7" step="1" value="5" />
+          <div class="mono small" id="mcuText">microcontroller: no status</div>
+        </div>
+        <div class="panel">
+          <h2>
+            <span class="eyebrow">06</span> Command replies
+            <span class="h-actions"
+              ><button class="btn small" data-clear="replies">Clear</button></span
+            >
+          </h2>
+          <div class="log short" id="replies"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="logs">
+      <div class="panel">
+        <h2>
+          <span class="eyebrow">07</span> Raw link
+          <span class="h-actions"
+            ><label class="check"><input type="checkbox" id="rawHideFb" /> Hide feedback 1001</label
+            ><button class="btn small" data-pause="raw">Pause</button
+            ><button class="btn small" data-clear="raw">Clear</button></span
+          >
+        </h2>
+        <div class="log" id="raw"></div>
+      </div>
+      <div class="panel">
+        <h2>
+          <span class="eyebrow">08</span> Application log, raw
+          <span class="h-actions"
+            ><input
+              id="logFilter"
+              type="text"
+              class="mono filter"
+              placeholder="filter"
+              spellcheck="false"
+            /><button class="btn small" data-pause="applog">Pause</button
+            ><button class="btn small" data-clear="applog">Clear</button></span
+          >
+        </h2>
+        <div class="log" id="applog"></div>
+      </div>
+    </section>
+
+    <script src="libs/socket.io.min.js"></script>
+    <script src="rover_model.js"></script>
+    <script type="module" src="console.js"></script>
+  </body>
+</html>

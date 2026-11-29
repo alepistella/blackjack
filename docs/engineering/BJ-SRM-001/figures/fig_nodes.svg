@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: g Pages: 1 -->
+<svg width="970pt" height="411pt"
+ viewBox="0.00 0.00 970.40 411.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 386.2)">
+<title>g</title>
+<polygon fill="#ffffff" stroke="transparent" points="-25.2,25.2 -25.2,-386.2 945.2,-386.2 945.2,25.2 -25.2,25.2"/>
+<text text-anchor="start" x="8" y="-348.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-weight="bold" font-size="12.00" fill="#111714">BLACKJACK ROVER / COMPUTATION GRAPH</text>
+<text text-anchor="start" x="8" y="-338.8" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="9.00" fill="#55615a">recorded from the rover, system_graph_2026&#45;11&#45;28.json. Orange: nodes of this project. &quot;&gt; page&quot;: read by the page through the gateway. Dashed: no node of the robot reads it.</text>
+<text text-anchor="start" x="456" y="-327.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12.00" fill="#111714"> </text>
+<!-- /blackjack/base_driver -->
+<g id="node1" class="node">
+<title>/blackjack/base_driver</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="414,-167.5 327,-167.5 327,-131.5 414,-131.5 414,-167.5"/>
+<text text-anchor="middle" x="370.5" y="-147" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">base_driver</text>
+</g>
+<!-- t/blackjack/base_driver/transition_event -->
+<g id="node9" class="node">
+<title>t/blackjack/base_driver/transition_event</title>
+<text text-anchor="middle" x="513.5" y="-234.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">base_driver/transition_event</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/base_driver/transition_event -->
+<g id="edge1" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/base_driver/transition_event</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M386.04,-167.7C400.48,-184.51 424.15,-208.88 450,-222.5 456.46,-225.9 463.71,-228.48 470.93,-230.43"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="470.63,-232.52 476.96,-231.93 471.65,-228.44 470.63,-232.52"/>
+</g>
+<!-- t/blackjack/battery_state -->
+<g id="node10" class="node">
+<title>t/blackjack/battery_state</title>
+<text text-anchor="middle" x="513.5" y="-205.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">battery_state &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/battery_state -->
+<g id="edge2" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/battery_state</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M399.24,-167.66C413.84,-176.54 432.35,-186.74 450,-193.5 458.94,-196.92 468.95,-199.63 478.28,-201.71"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="477.99,-203.8 484.3,-202.99 478.87,-199.69 477.99,-203.8"/>
+</g>
+<!-- t/blackjack/imu/base_orientation -->
+<g id="node16" class="node">
+<title>t/blackjack/imu/base_orientation</title>
+<text text-anchor="middle" x="513.5" y="-176.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">imu/base_orientation &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/imu/base_orientation -->
+<g id="edge9" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/imu/base_orientation</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M414.19,-158.28C436.96,-162.96 464.34,-168.59 484.42,-172.72"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="484.1,-174.8 490.4,-173.95 484.95,-170.69 484.1,-174.8"/>
+</g>
+<!-- t/blackjack/imu/data_raw -->
+<g id="node18" class="node">
+<title>t/blackjack/imu/data_raw</title>
+<text text-anchor="middle" x="513.5" y="-89.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">imu/data_raw &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/imu/data_raw -->
+<g id="edge11" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/imu/data_raw</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M399.24,-131.34C413.84,-122.46 432.35,-112.26 450,-105.5 458.94,-102.08 468.95,-99.37 478.28,-97.29"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="478.87,-99.31 484.3,-96.01 477.99,-95.2 478.87,-99.31"/>
+</g>
+<!-- t/blackjack/imu/mag -->
+<g id="node19" class="node">
+<title>t/blackjack/imu/mag</title>
+<text text-anchor="middle" x="513.5" y="-118.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">imu/mag &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/imu/mag -->
+<g id="edge14" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/imu/mag</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M414.19,-140.72C436.96,-136.04 464.34,-130.41 484.42,-126.28"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="484.95,-128.31 490.4,-125.05 484.1,-124.2 484.95,-128.31"/>
+</g>
+<!-- t/blackjack/joint_states -->
+<g id="node20" class="node">
+<title>t/blackjack/joint_states</title>
+<text text-anchor="middle" x="513.5" y="-2.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">joint_states</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/joint_states -->
+<g id="edge15" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/joint_states</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M377.09,-131.49C386.95,-102.85 410.24,-47.23 450,-18.5 458.66,-12.24 469.64,-8.71 479.96,-6.74"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="480.36,-8.8 485.94,-5.75 479.68,-4.65 480.36,-8.8"/>
+</g>
+<!-- t/blackjack/link/raw -->
+<g id="node21" class="node">
+<title>t/blackjack/link/raw</title>
+<text text-anchor="middle" x="513.5" y="-60.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">link/raw &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/link/raw -->
+<g id="edge17" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/link/raw</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M386.04,-131.3C400.48,-114.49 424.15,-90.12 450,-76.5 456.46,-73.1 463.71,-70.52 470.93,-68.57"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="471.65,-70.56 476.96,-67.07 470.63,-66.48 471.65,-70.56"/>
+</g>
+<!-- t/blackjack/link/status -->
+<g id="node22" class="node">
+<title>t/blackjack/link/status</title>
+<text text-anchor="middle" x="513.5" y="-31.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">link/status &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/link/status -->
+<g id="edge18" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/link/status</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M380.41,-131.24C392.73,-108.01 417.22,-68.4 450,-47.5 455.13,-44.23 460.93,-41.71 466.87,-39.78"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="467.67,-41.74 472.84,-38.04 466.49,-37.71 467.67,-41.74"/>
+</g>
+<!-- t/blackjack/odometry/wheel -->
+<g id="node28" class="node">
+<title>t/blackjack/odometry/wheel</title>
+<text text-anchor="middle" x="513.5" y="-292.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">odometry/wheel &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/odometry/wheel -->
+<g id="edge24" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/odometry/wheel</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M377.09,-167.51C386.95,-196.15 410.24,-251.77 450,-280.5 454.28,-283.59 459.11,-286.01 464.16,-287.91"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="463.79,-290.01 470.15,-289.91 465.12,-286.02 463.79,-290.01"/>
+</g>
+<!-- t/blackjack/wheel_odometry -->
+<g id="node32" class="node">
+<title>t/blackjack/wheel_odometry</title>
+<text text-anchor="middle" x="513.5" y="-263.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">wheel_odometry &#160;&gt; page</text>
+</g>
+<!-- /blackjack/base_driver&#45;&gt;t/blackjack/wheel_odometry -->
+<g id="edge29" class="edge">
+<title>/blackjack/base_driver&#45;&gt;t/blackjack/wheel_odometry</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M380.41,-167.76C392.73,-190.99 417.22,-230.6 450,-251.5 455.13,-254.77 460.93,-257.29 466.87,-259.22"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="466.49,-261.29 472.84,-260.96 467.67,-257.26 466.49,-261.29"/>
+</g>
+<!-- /blackjack/ekf_node -->
+<g id="node2" class="node">
+<title>/blackjack/ekf_node</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="721,-166.5 652,-166.5 652,-130.5 721,-130.5 721,-166.5"/>
+<text text-anchor="middle" x="686.5" y="-146" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">ekf_node</text>
+</g>
+<!-- t/blackjack/odometry/filtered -->
+<g id="node27" class="node">
+<title>t/blackjack/odometry/filtered</title>
+<text text-anchor="middle" x="852.5" y="-139.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">odometry/filtered &#160;&gt; page</text>
+</g>
+<!-- /blackjack/ekf_node&#45;&gt;t/blackjack/odometry/filtered -->
+<g id="edge23" class="edge">
+<title>/blackjack/ekf_node&#45;&gt;t/blackjack/odometry/filtered</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M721.08,-147.07C740.78,-146.23 766.29,-145.14 789.52,-144.15"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="789.78,-146.24 795.68,-143.88 789.6,-142.04 789.78,-146.24"/>
+</g>
+<!-- t/diagnostics -->
+<g id="node33" class="node">
+<title>t/diagnostics</title>
+<text text-anchor="middle" x="852.5" y="-168.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">/diagnostics</text>
+</g>
+<!-- /blackjack/ekf_node&#45;&gt;t/diagnostics -->
+<g id="edge30" class="edge">
+<title>/blackjack/ekf_node&#45;&gt;t/diagnostics</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M721.08,-153.01C749.66,-156.84 790.46,-162.31 818.78,-166.11"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="818.76,-168.23 824.99,-166.94 819.32,-164.06 818.76,-168.23"/>
+</g>
+<!-- t/tf -->
+<g id="node34" class="node">
+<title>t/tf</title>
+<text text-anchor="middle" x="852.5" y="-67.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">/tf</text>
+</g>
+<!-- /blackjack/ekf_node&#45;&gt;t/tf -->
+<g id="edge32" class="edge">
+<title>/blackjack/ekf_node&#45;&gt;t/tf</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M721.01,-138.31C733.78,-133.62 748.12,-127.34 760,-119.5 778.89,-107.04 776.32,-94.67 796,-83.5 809.58,-75.79 827.4,-72.27 839.14,-70.7"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="839.56,-72.77 845.27,-69.99 839.07,-68.6 839.56,-72.77"/>
+</g>
+<!-- /blackjack/gamepad -->
+<g id="node3" class="node">
+<title>/blackjack/gamepad</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="110,-225.5 47,-225.5 47,-189.5 110,-189.5 110,-225.5"/>
+<text text-anchor="middle" x="78.5" y="-205" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">gamepad</text>
+</g>
+<!-- t/blackjack/gamepad/state -->
+<g id="node15" class="node">
+<title>t/blackjack/gamepad/state</title>
+<text text-anchor="middle" x="236.5" y="-205.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">gamepad/state</text>
+</g>
+<!-- /blackjack/gamepad&#45;&gt;t/blackjack/gamepad/state -->
+<g id="edge8" class="edge">
+<title>/blackjack/gamepad&#45;&gt;t/blackjack/gamepad/state</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M110.32,-207.5C136.3,-207.5 173.46,-207.5 200.54,-207.5"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="200.85,-209.6 206.85,-207.5 200.85,-205.4 200.85,-209.6"/>
+</g>
+<!-- /blackjack/imu_filter_madgwick -->
+<g id="node4" class="node">
+<title>/blackjack/imu_filter_madgwick</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="754,-109.5 619,-109.5 619,-73.5 754,-73.5 754,-109.5"/>
+<text text-anchor="middle" x="686.5" y="-89" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">imu_filter_madgwick</text>
+</g>
+<!-- t/blackjack/imu/data -->
+<g id="node17" class="node">
+<title>t/blackjack/imu/data</title>
+<text text-anchor="middle" x="852.5" y="-96.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">imu/data</text>
+</g>
+<!-- /blackjack/imu_filter_madgwick&#45;&gt;t/blackjack/imu/data -->
+<g id="edge10" class="edge">
+<title>/blackjack/imu_filter_madgwick&#45;&gt;t/blackjack/imu/data</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M754.21,-94.35C780.18,-95.46 808.27,-96.66 827.57,-97.48"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="827.67,-99.58 833.75,-97.74 827.85,-95.39 827.67,-99.58"/>
+</g>
+<!-- /blackjack/imu_filter_madgwick&#45;&gt;t/tf -->
+<g id="edge33" class="edge">
+<title>/blackjack/imu_filter_madgwick&#45;&gt;t/tf</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M754.21,-82.55C785.83,-78.31 820.61,-73.64 838.8,-71.2"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="839.45,-73.23 845.12,-70.36 838.9,-69.07 839.45,-73.23"/>
+</g>
+<!-- /blackjack/mcu -->
+<g id="node5" class="node">
+<title>/blackjack/mcu</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="713.5,-260.5 659.5,-260.5 659.5,-224.5 713.5,-224.5 713.5,-260.5"/>
+<text text-anchor="middle" x="686.5" y="-240" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">mcu</text>
+</g>
+<!-- t/blackjack/emergency -->
+<g id="node14" class="node">
+<title>t/blackjack/emergency</title>
+<text text-anchor="middle" x="852.5" y="-284.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">emergency &#160;&gt; page</text>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/blackjack/emergency -->
+<g id="edge7" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/blackjack/emergency</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.76,-249.94C735.71,-256.12 767.85,-265.06 796,-272.5 806.09,-275.17 817.24,-278 826.88,-280.42"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="826.64,-282.52 832.97,-281.94 827.66,-278.45 826.64,-282.52"/>
+</g>
+<!-- t/blackjack/log -->
+<g id="node23" class="node">
+<title>t/blackjack/log</title>
+<text text-anchor="middle" x="852.5" y="-255.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">log &#160;&gt; page</text>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/blackjack/log -->
+<g id="edge19" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/blackjack/log</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.85,-244.91C743.1,-247.59 790.23,-251.9 821.04,-254.71"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="821.19,-256.84 827.35,-255.29 821.57,-252.65 821.19,-256.84"/>
+</g>
+<!-- t/blackjack/machine_states -->
+<g id="node24" class="node">
+<title>t/blackjack/machine_states</title>
+<text text-anchor="middle" x="852.5" y="-226.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">machine_states &#160;&gt; page</text>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/blackjack/machine_states -->
+<g id="edge20" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/blackjack/machine_states</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.85,-240.25C735.99,-238.36 768.37,-235.6 796.17,-233.22"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="796.59,-235.29 802.39,-232.69 796.24,-231.11 796.59,-235.29"/>
+</g>
+<!-- t/blackjack/mcu/status -->
+<g id="node25" class="node">
+<title>t/blackjack/mcu/status</title>
+<text text-anchor="middle" x="852.5" y="-197.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">mcu/status &#160;&gt; page</text>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/blackjack/mcu/status -->
+<g id="edge21" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/blackjack/mcu/status</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.85,-235.59C745.46,-227.3 797.98,-213.53 828.18,-205.61"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="829,-207.57 834.27,-204.02 827.93,-203.51 829,-207.57"/>
+</g>
+<!-- t/blackjack/mcu/transition_event -->
+<g id="node26" class="node">
+<title>t/blackjack/mcu/transition_event</title>
+<text text-anchor="middle" x="852.5" y="-313.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">mcu/transition_event</text>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/blackjack/mcu/transition_event -->
+<g id="edge22" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/blackjack/mcu/transition_event</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.79,-259.24C735.23,-272.28 766.64,-290.03 796,-301.5 804.19,-304.7 813.34,-307.36 821.82,-309.47"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="821.82,-311.63 828.14,-310.98 822.79,-307.54 821.82,-311.63"/>
+</g>
+<!-- /blackjack/mcu&#45;&gt;t/diagnostics -->
+<g id="edge31" class="edge">
+<title>/blackjack/mcu&#45;&gt;t/diagnostics</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M713.92,-226.51C735.43,-214.02 766.88,-196.92 796,-185.5 805.07,-181.94 815.29,-178.92 824.47,-176.53"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="825.02,-178.56 830.33,-175.06 824,-174.49 825.02,-178.56"/>
+</g>
+<!-- /blackjack/robot_state_publisher -->
+<g id="node6" class="node">
+<title>/blackjack/robot_state_publisher</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="760,-36.5 613,-36.5 613,-0.5 760,-0.5 760,-36.5"/>
+<text text-anchor="middle" x="686.5" y="-16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">robot_state_publisher</text>
+</g>
+<!-- t/blackjack/robot_description -->
+<g id="node29" class="node">
+<title>t/blackjack/robot_description</title>
+<text text-anchor="middle" x="852.5" y="-2.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">robot_description</text>
+</g>
+<!-- /blackjack/robot_state_publisher&#45;&gt;t/blackjack/robot_description -->
+<g id="edge26" class="edge">
+<title>/blackjack/robot_state_publisher&#45;&gt;t/blackjack/robot_description</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M760.39,-12.28C776.56,-10.9 793.2,-9.48 807.77,-8.23"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="808.08,-10.31 813.88,-7.71 807.72,-6.13 808.08,-10.31"/>
+</g>
+<!-- /blackjack/robot_state_publisher&#45;&gt;t/tf -->
+<g id="edge34" class="edge">
+<title>/blackjack/robot_state_publisher&#45;&gt;t/tf</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M745.78,-36.62C779.86,-47.22 819.92,-59.68 839.5,-65.77"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="838.96,-67.8 845.32,-67.58 840.21,-63.79 838.96,-67.8"/>
+</g>
+<!-- t/tf_static -->
+<g id="node35" class="node">
+<title>t/tf_static</title>
+<text text-anchor="middle" x="852.5" y="-31.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">/tf_static</text>
+</g>
+<!-- /blackjack/robot_state_publisher&#45;&gt;t/tf_static -->
+<g id="edge35" class="edge">
+<title>/blackjack/robot_state_publisher&#45;&gt;t/tf_static</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M760.39,-25.17C782.64,-27.2 805.79,-29.32 823.19,-30.91"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="823.16,-33.02 829.33,-31.47 823.54,-28.83 823.16,-33.02"/>
+</g>
+<!-- /blackjack/rosbridge_websocket -->
+<g id="node7" class="node">
+<title>/blackjack/rosbridge_websocket</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="146,-167.5 11,-167.5 11,-131.5 146,-131.5 146,-167.5"/>
+<text text-anchor="middle" x="78.5" y="-147" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">rosbridge_websocket</text>
+</g>
+<!-- t/blackjack/client_count -->
+<g id="node11" class="node">
+<title>t/blackjack/client_count</title>
+<text text-anchor="middle" x="236.5" y="-176.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">client_count</text>
+</g>
+<!-- /blackjack/rosbridge_websocket&#45;&gt;t/blackjack/client_count -->
+<g id="edge3" class="edge">
+<title>/blackjack/rosbridge_websocket&#45;&gt;t/blackjack/client_count</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M146.11,-161.88C166.61,-165.69 188.19,-169.71 205.01,-172.83"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="204.7,-174.91 210.98,-173.94 205.46,-170.78 204.7,-174.91"/>
+</g>
+<!-- t/blackjack/cmd_vel -->
+<g id="node12" class="node">
+<title>t/blackjack/cmd_vel</title>
+<text text-anchor="middle" x="236.5" y="-147.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">cmd_vel</text>
+</g>
+<!-- /blackjack/rosbridge_websocket&#45;&gt;t/blackjack/cmd_vel -->
+<g id="edge4" class="edge">
+<title>/blackjack/rosbridge_websocket&#45;&gt;t/blackjack/cmd_vel</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M146.11,-149.5C170.6,-149.5 196.61,-149.5 214.23,-149.5"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="214.32,-151.6 220.32,-149.5 214.32,-147.4 214.32,-151.6"/>
+</g>
+<!-- t/blackjack/connected_clients -->
+<g id="node13" class="node">
+<title>t/blackjack/connected_clients</title>
+<text text-anchor="middle" x="236.5" y="-118.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">connected_clients</text>
+</g>
+<!-- /blackjack/rosbridge_websocket&#45;&gt;t/blackjack/connected_clients -->
+<g id="edge6" class="edge">
+<title>/blackjack/rosbridge_websocket&#45;&gt;t/blackjack/connected_clients</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M146.11,-137.12C166.61,-133.31 188.19,-129.29 205.01,-126.17"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="205.46,-128.22 210.98,-125.06 204.7,-124.09 205.46,-128.22"/>
+</g>
+<!-- /blackjack/supervisor -->
+<g id="node8" class="node">
+<title>/blackjack/supervisor</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="119,-281.5 38,-281.5 38,-245.5 119,-245.5 119,-281.5"/>
+<text text-anchor="middle" x="78.5" y="-261" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">supervisor</text>
+</g>
+<!-- t/blackjack/supervisor/state -->
+<g id="node31" class="node">
+<title>t/blackjack/supervisor/state</title>
+<text text-anchor="middle" x="236.5" y="-261.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#111714">supervisor/state &#160;&gt; page</text>
+</g>
+<!-- /blackjack/supervisor&#45;&gt;t/blackjack/supervisor/state -->
+<g id="edge28" class="edge">
+<title>/blackjack/supervisor&#45;&gt;t/blackjack/supervisor/state</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M119.27,-263.5C136.38,-263.5 156.76,-263.5 175.63,-263.5"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="175.97,-265.6 181.97,-263.5 175.97,-261.4 175.97,-265.6"/>
+</g>
+<!-- t/blackjack/cmd_vel&#45;&gt;/blackjack/base_driver -->
+<g id="edge5" class="edge">
+<title>t/blackjack/cmd_vel&#45;&gt;/blackjack/base_driver</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M252.64,-149.5C269.25,-149.5 296.75,-149.5 320.91,-149.5"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="320.97,-151.6 326.97,-149.5 320.97,-147.4 320.97,-151.6"/>
+</g>
+<!-- t/blackjack/imu/data_raw&#45;&gt;/blackjack/ekf_node -->
+<g id="edge12" class="edge">
+<title>t/blackjack/imu/data_raw&#45;&gt;/blackjack/ekf_node</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M538.77,-96.01C550.44,-98.42 564.57,-101.67 577,-105.5 580.6,-106.61 616.57,-120.92 646.13,-132.73"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="645.59,-134.78 651.94,-135.05 647.15,-130.88 645.59,-134.78"/>
+</g>
+<!-- t/blackjack/imu/data_raw&#45;&gt;/blackjack/imu_filter_madgwick -->
+<g id="edge13" class="edge">
+<title>t/blackjack/imu/data_raw&#45;&gt;/blackjack/imu_filter_madgwick</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M559.43,-91.5C575.79,-91.5 594.72,-91.5 612.87,-91.5"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="612.99,-93.6 618.99,-91.5 612.99,-89.4 612.99,-93.6"/>
+</g>
+<!-- t/blackjack/joint_states&#45;&gt;/blackjack/robot_state_publisher -->
+<g id="edge16" class="edge">
+<title>t/blackjack/joint_states&#45;&gt;/blackjack/robot_state_publisher</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M541.22,-6.69C558.97,-8.14 583.27,-10.13 606.88,-12.06"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="606.71,-14.16 612.86,-12.55 607.05,-9.97 606.71,-14.16"/>
+</g>
+<!-- t/blackjack/odometry/wheel&#45;&gt;/blackjack/ekf_node -->
+<g id="edge25" class="edge">
+<title>t/blackjack/odometry/wheel&#45;&gt;/blackjack/ekf_node</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M557.64,-289.92C564.57,-287.8 571.32,-284.78 577,-280.5 603.68,-260.39 592.36,-240.78 613,-214.5 625.75,-198.26 642.7,-182.6 657,-170.61"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="658.45,-172.13 661.73,-166.68 655.77,-168.89 658.45,-172.13"/>
+</g>
+<!-- t/blackjack/set_pose -->
+<g id="node30" class="node">
+<title>t/blackjack/set_pose</title>
+<text text-anchor="middle" x="513.5" y="-147.6" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="8.00" fill="#55615a">set_pose</text>
+</g>
+<!-- t/blackjack/set_pose&#45;&gt;/blackjack/ekf_node -->
+<g id="edge27" class="edge">
+<title>t/blackjack/set_pose&#45;&gt;/blackjack/ekf_node</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" stroke-dasharray="5,2" d="M532.16,-149.4C558.78,-149.24 609.88,-148.94 645.76,-148.73"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="645.83,-150.83 651.82,-148.7 645.81,-146.63 645.83,-150.83"/>
+</g>
+</g>
+</svg>

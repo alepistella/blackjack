@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: g Pages: 1 -->
+<svg width="662pt" height="183pt"
+ viewBox="0.00 0.00 662.40 183.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 158.2)">
+<title>g</title>
+<polygon fill="#ffffff" stroke="transparent" points="-25.2,25.2 -25.2,-158.2 637.2,-158.2 637.2,25.2 -25.2,25.2"/>
+<text text-anchor="start" x="8" y="-120.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-weight="bold" font-size="12.00" fill="#111714">STATE MACHINE / BridgeLink</text>
+<text text-anchor="start" x="8" y="-110.8" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="9.00" fill="#55615a">declared transitions. Orange: states of this machine. Grey: common states.</text>
+<text text-anchor="start" x="198.5" y="-99.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12.00" fill="#111714"> </text>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="54,-64 0,-64 0,-28 54,-28 54,-64"/>
+<text text-anchor="start" x="20.5" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">10</text>
+<text text-anchor="start" x="11.5" y="-38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">SETUP</text>
+</g>
+<!-- 15 -->
+<g id="node2" class="node">
+<title>15</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="195,-64 90,-64 90,-28 195,-28 195,-64"/>
+<text text-anchor="start" x="136" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">15</text>
+<text text-anchor="start" x="100" y="-38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">WAIT_FOR_LINUX</text>
+</g>
+<!-- 10&#45;&gt;15 -->
+<g id="edge2" class="edge">
+<title>10&#45;&gt;15</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M54.04,-46C62.9,-46 73.2,-46 83.54,-46"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="83.63,-48.1 89.63,-46 83.63,-43.9 83.63,-48.1"/>
+</g>
+<!-- 20 -->
+<g id="node3" class="node">
+<title>20</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="285,-64 231,-64 231,-28 285,-28 285,-64"/>
+<text text-anchor="start" x="251.5" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">20</text>
+<text text-anchor="start" x="245.5" y="-38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">IDLE</text>
+</g>
+<!-- 15&#45;&gt;20 -->
+<g id="edge3" class="edge">
+<title>15&#45;&gt;20</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M195.27,-46C205.24,-46 215.43,-46 224.57,-46"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="224.72,-48.1 230.72,-46 224.72,-43.9 224.72,-48.1"/>
+</g>
+<!-- merged -->
+<g id="node4" class="node">
+<title>merged</title>
+<polygon fill="#f3f5f1" stroke="#d9641a" stroke-width="2.5" points="612,-92 321,-92 321,0 612,0 612,-92"/>
+<text text-anchor="start" x="331" y="-79" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">7 states entered from IDLE, each back to IDLE</text>
+<text text-anchor="start" x="331" y="-69" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">25</text>
+<text text-anchor="start" x="344" y="-69" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> GUARD_BASE</text>
+<text text-anchor="start" x="331" y="-59" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">30</text>
+<text text-anchor="start" x="344" y="-59" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> FORWARD_TO_LINUX</text>
+<text text-anchor="start" x="331" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">35</text>
+<text text-anchor="start" x="344" y="-49" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> FILTER_LINE</text>
+<text text-anchor="start" x="331" y="-39" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">40</text>
+<text text-anchor="start" x="344" y="-39" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> RUN_COMMAND</text>
+<text text-anchor="start" x="331" y="-29" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">50</text>
+<text text-anchor="start" x="344" y="-29" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> SEND_STATUS</text>
+<text text-anchor="start" x="331" y="-19" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">55</text>
+<text text-anchor="start" x="344" y="-19" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> SEND_LOG</text>
+<text text-anchor="start" x="331" y="-9" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">60</text>
+<text text-anchor="start" x="344" y="-9" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714"> BRIDGE_RECOVERY</text>
+</g>
+<!-- 20&#45;&gt;merged -->
+<g id="edge1" class="edge">
+<title>20&#45;&gt;merged</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M291.25,-46C298.19,-46 305.95,-46 314.24,-46"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="291.15,-43.9 285.15,-46 291.15,-48.1 291.15,-43.9"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="314.69,-48.1 320.69,-46 314.69,-43.9 314.69,-48.1"/>
+</g>
+</g>
+</svg>

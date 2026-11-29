@@ -1,0 +1,6 @@
+name: Blackjack Console
+description: "Bench console of the Blackjack Rover: link to the UGV02 base through the microcontroller, telemetry, commands, logs and LED matrix animations."
+ports: []
+bricks:
+- arduino:web_ui: {}
+icon: 🛰️
