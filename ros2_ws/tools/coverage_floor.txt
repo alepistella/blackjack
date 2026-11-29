@@ -1,0 +1,23 @@
+# Floors of the coverage of the tests (BJ-SDP-PRC-002).
+# path [least % of lines] [least % of branches]; 100 100 when not given.
+# A path that ends with a slash is a folder, counted as a whole.
+
+# The folders of the package that hold no ROS code.
+blackjack_base/core/      90 80
+blackjack_base/channels/  90 80
+blackjack_base/machines/  90 80
+blackjack_base/models/    90 80
+
+# The part of the ROS folder that imports no ROS, tested on the host. The nodes
+# themselves are measured in the test image (89 % of lines on 2026-11-28).
+blackjack_base/ros/log_sink.py
+blackjack_base/sim/      90 80
+
+# Modules written after the specification: fully covered.
+blackjack_base/models/conversion.py
+blackjack_base/models/command_limits.py
+blackjack_base/models/differential_odometry.py
+blackjack_base/models/gyro_offset.py
+blackjack_base/models/accel_level.py
+blackjack_base/machines/gamepad.py
+blackjack_base/machines/board_lamp.py

@@ -14,6 +14,14 @@ The current design work covers mechanical packaging, the target ROS 2 architectu
 
 *Blackjack Rover design render with the optional roof turret.*
 
+## Software release 0.9.0
+
+Four ROS 2 Jazzy packages provide the rover driver, interfaces, robot model and bringup. The release includes the App Lab console, microcontroller firmware 0.6.2, the tests and the engineering documents used by the quality gate. The four packages declare REP 2004 Quality Level 4; the requirement-by-requirement table is [below](#quality-of-the-ros-2-packages-rep-2004).
+
+The release was loaded on the VENTUNO Q with the rover base switched off. The recorded checks cover node startup, firmware identification, configuration and health reporting. Earlier revisions were exercised on the stand; motion, stop behaviour and floor odometry for this exact release remain hardware acceptance checks.
+
+[Driver and tests](ros2_ws/src/blackjack_base/) · [Console and firmware](apps/blackjack-console/) · [Software reference manual](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) · [Contributing and test commands](CONTRIBUTING.md)
+
 ## System architecture
 
 Bring-up starts with the stock UGV02 drive electronics and the front depth camera. The first mechanical build already provides for GNSS RTK and LTE, whose commissioning follows the base checks. The VENTUNO Q is the target host for the robotics software and the USB serial interface to the motor controller. Keeping that boundary explicit makes it possible to bring up and diagnose the drive interface before introducing navigation.
@@ -69,6 +77,39 @@ Each deliverable has a reference appropriate to its discipline. Before release, 
 | ROS 2 interfaces | [REP 103](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst) and [REP 105](https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst) | Establish units, axis conventions and the roles of frames such as `base_link` and `odom`. |
 
 The engineering record distinguishes manufacturer data, CAD measurements, calculations and physical test results. I set the requirements, make the engineering decisions and review releases. I use AI tools to assist with modelling, analysis and documentation.
+
+## Quality of the ROS 2 packages (REP 2004)
+
+The four packages are at version 0.9.0 and claim **Quality Level 4**. REP 2004 asks for a stable version from Level 3 upwards; version 1.0.0 follows the test of the rover on the floor. The table tells, for each requirement of REP 2004, the highest level whose text each package satisfies today. The reasons, row by row, are in the quality declaration of each package.
+
+| Requirement | `blackjack_base` | `blackjack_interfaces` | `blackjack_description` | `blackjack_bringup` |
+|---|---|---|---|---|
+| 1.i Version scheme | Level 1 | Level 1 | Level 1 | Level 1 |
+| 1.ii Version stability | Level 4 only | Level 4 only | Level 4 only | Level 4 only |
+| 1.iii Public interface declared | Level 1 | Level 1 | Level 1 | Level 1 |
+| 1.iv Stability of the interface | Level 1 from 1.0.0 | Level 1 from 1.0.0 | Level 1 from 1.0.0 | Level 1 from 1.0.0 |
+| 1.v Binary interface | not applicable | Level 1 from 1.0.0 | not applicable | not applicable |
+| 2.i Change requests | not yet Level 3 | not yet Level 3 | not yet Level 3 | not yet Level 3 |
+| 2.ii Origin of the contributions | Level 1 | Level 1 | Level 1 | Level 1 |
+| 2.iii Peer review | Level 2 | Level 2 | Level 2 | Level 2 |
+| 2.iv Continuous integration | Level 2 | Level 2 | Level 2 | Level 2 |
+| 2.v Documentation of a change | Level 1 | Level 1 | Level 1 | Level 1 |
+| 3.i Documentation of each feature | Level 1 | Level 1 | Level 1 | Level 1 |
+| 3.ii Documentation of the public interface | Level 2 | Level 1 | Level 1 | Level 1 |
+| 3.iii Licence | Level 1 | Level 1 | Level 1 | Level 1 |
+| 3.iv Copyright | Level 1 | Level 1 | Level 1 | Level 1 |
+| 3.v Quality declaration | Level 2 | Level 2 | Level 2 | Level 2 |
+| 4.i Tests of the features | Level 2 | Level 1 | Level 2 | Level 2 |
+| 4.ii Tests of the public interface | Level 2 | Level 1 | Level 2 | Level 2 |
+| 4.iii Coverage | Level 2 | not applicable | not applicable | Level 3 |
+| 4.iv Performance | Level 2 | not applicable | not applicable | Level 2 |
+| 4.v Style and static analysis | Level 1 | Level 3 | Level 3 | Level 2 |
+| 5.i ROS dependencies | Level 3 | Level 1 | Level 3 | Level 3 |
+| 5.iii Other dependencies | Level 3 | Level 1 | Level 1 | Level 3 |
+| 6 Platforms | Level 2, the Linux devices of the rover apart | Level 1: built on the three tier 1 platforms | Level 1: built on the three tier 1 platforms | not yet Level 4: the launch is tested on two of the three tier 1 platforms |
+| 7 Security | Level 2 | Level 2 | Level 2 | Level 2 |
+
+Declarations: [blackjack_base](ros2_ws/src/blackjack_base/QUALITY_DECLARATION.md), [blackjack_interfaces](ros2_ws/src/blackjack_interfaces/QUALITY_DECLARATION.md), [blackjack_description](ros2_ws/src/blackjack_description/QUALITY_DECLARATION.md), [blackjack_bringup](ros2_ws/src/blackjack_bringup/QUALITY_DECLARATION.md).
 
 ## Related ROS 2 work
 

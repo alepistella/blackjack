@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: g Pages: 1 -->
+<svg width="455pt" height="127pt"
+ viewBox="0.00 0.00 455.40 127.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 102.2)">
+<title>g</title>
+<polygon fill="#ffffff" stroke="transparent" points="-25.2,25.2 -25.2,-102.2 430.2,-102.2 430.2,25.2 -25.2,25.2"/>
+<text text-anchor="start" x="8" y="-64.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-weight="bold" font-size="12.00" fill="#111714">STATE MACHINE / SimLink</text>
+<text text-anchor="start" x="8" y="-54.8" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="9.00" fill="#55615a">declared transitions. Orange: states of this machine. Grey: common states.</text>
+<text text-anchor="start" x="198.5" y="-43.4" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12.00" fill="#111714"> </text>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="184.5,-36 130.5,-36 130.5,0 184.5,0 184.5,-36"/>
+<text text-anchor="start" x="151" y="-21" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">10</text>
+<text text-anchor="start" x="142" y="-10" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">SETUP</text>
+</g>
+<!-- 20 -->
+<g id="node2" class="node">
+<title>20</title>
+<polygon fill="#f3f5f1" stroke="#34423a" stroke-width="1.5" points="274.5,-36 220.5,-36 220.5,0 274.5,0 274.5,-36"/>
+<text text-anchor="start" x="241" y="-21" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#55615a">20</text>
+<text text-anchor="start" x="235" y="-10" font-family="ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.00" fill="#111714">IDLE</text>
+</g>
+<!-- 10&#45;&gt;20 -->
+<g id="edge1" class="edge">
+<title>10&#45;&gt;20</title>
+<path fill="none" stroke="#55615a" stroke-width="1.2" d="M184.9,-18C194.12,-18 204.58,-18 214.22,-18"/>
+<polygon fill="#55615a" stroke="#55615a" stroke-width="1.2" points="214.42,-20.1 220.42,-18 214.42,-15.9 214.42,-20.1"/>
+</g>
+</g>
+</svg>

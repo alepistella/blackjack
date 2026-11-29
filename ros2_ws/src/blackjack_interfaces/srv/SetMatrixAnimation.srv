@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Select the animation of the LED matrix (BJ-SRS-MCU-001).
+# name: off, solid, scan, pulse, rain, radar, link.
+
+string name
+---
+bool success
+string message

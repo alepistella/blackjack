@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Alessandro Pistella
+  SPDX-License-Identifier: Apache-2.0
+-->
+<package format="3">
+  <name>blackjack_bringup</name>
+  <version>0.9.0</version>
+  <description>Launch files and parameters of the Blackjack Rover system.</description>
+  <maintainer email="alepistella@users.noreply.github.com">Alessandro Pistella</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>blackjack_base</exec_depend>
+  <exec_depend>blackjack_description</exec_depend>
+  <exec_depend>imu_filter_madgwick</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

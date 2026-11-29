@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Parameters of the Blackjack system (BJ-ICD-001 chapters 3.5 and 3.6).
+# The names begin with /** so that they hold in whatever namespace the robot
+# is started (BJ-SRS-SAF-013).
+
+/**/base_driver:
+  ros__parameters:
+    # Defaults of BJ-ICD-001 3.5 are in the node; only what the bench changed is here.
+    use_stamped_cmd_vel: true
+    publish_tf: false          # the fused odometry publishes odom to base_footprint
+    # D-132: a spin on the spot may use the whole range of the tracks (0.5 m/s each).
+    max_angular_speed: 5.8
+
+/**/mcu:
+  ros__parameters:
+    start_animation: scan
+
+# Gamepad (BJ-SRS-PAD): defaults of BJ-ICD-001 are in the node; the controller of the
+# bench is a DragonRise 0079:181c, START (arm) is button 11, SELECT (stop) is button 10.
+/**/gamepad:
+  ros__parameters:
+    device: /dev/input/js0
+    # Red LED of the board, mounted by the compose file: 5 flashes when arming is refused.
+    refusal_lamp: /run/blackjack/lamp_red/brightness
+    # D-132: as the limit of the driver above.
+    max_angular: 5.8
+
+/**/supervisor:
+  ros__parameters:
+    nodes: [mcu, base_driver]
+    max_restarts: 3
+    restart_window: 60.0
+    # false: the nodes are wanted active from the start. While the console owns
+    # the link (mode DIRECT) the channel manager waits for it, with no error,
+    # and takes it as soon as it is free.
+    start_released: false
+
+# Roll and pitch for display only; not used by the fusion (BJ-SRS-ODO-017).
+/**/imu_filter_madgwick:
+  ros__parameters:
+    use_mag: false
+    publish_tf: false
+    world_frame: enu
+    fixed_frame: odom
+
+# Fused odometry in the plane (BJ-SRS-ODO-011): linear speed and yaw rate of the
+# wheel odometry, yaw rate of the inertial unit. No absolute pose, no
+# orientation, no magnetometer.
+/**/ekf_node:
+  ros__parameters:
+    frequency: 20.0
+    two_d_mode: true
+    publish_tf: true
+    world_frame: odom
+    odom_frame: odom
+    base_link_frame: base_footprint
+    odom0: odometry/wheel
+    #        x      y      z      roll   pitch  yaw    vx     vy     vz     vroll  vpitch vyaw   ax     ay     az
+    odom0_config: [false, false, false, false, false, false, true,  false, false, false, false, true,  false, false, false]
+    odom0_queue_size: 5
+    imu0: imu/data_raw
+    imu0_config:  [false, false, false, false, false, false, false, false, false, false, false, true,  false, false, false]
+    imu0_queue_size: 5
+    imu0_remove_gravitational_acceleration: false

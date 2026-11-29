@@ -1,0 +1,716 @@
+{
+ "nodes": [
+  {
+   "name": "/blackjack/base_driver",
+   "pub": [
+    "/blackjack/base_driver/transition_event",
+    "/blackjack/battery_state",
+    "/blackjack/imu/base_orientation",
+    "/blackjack/imu/data_raw",
+    "/blackjack/imu/mag",
+    "/blackjack/joint_states",
+    "/blackjack/link/raw",
+    "/blackjack/link/status",
+    "/blackjack/odometry/wheel",
+    "/blackjack/wheel_odometry",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "sub": [
+    "/blackjack/cmd_vel"
+   ],
+   "srv": [
+    "/blackjack/base_driver/change_state",
+    "/blackjack/base_driver/get_available_states",
+    "/blackjack/base_driver/get_available_transitions",
+    "/blackjack/base_driver/get_state",
+    "/blackjack/base_driver/get_transition_graph",
+    "/blackjack/base_driver/reset_odometry",
+    "/blackjack/base_driver/set_level"
+   ]
+  },
+  {
+   "name": "/blackjack/ekf_node",
+   "pub": [
+    "/blackjack/odometry/filtered",
+    "/diagnostics",
+    "/parameter_events",
+    "/rosout",
+    "/tf"
+   ],
+   "sub": [
+    "/blackjack/imu/data_raw",
+    "/blackjack/odometry/wheel",
+    "/blackjack/set_pose",
+    "/parameter_events"
+   ],
+   "srv": [
+    "/blackjack/enable",
+    "/blackjack/reset",
+    "/blackjack/set_pose",
+    "/blackjack/toggle"
+   ]
+  },
+  {
+   "name": "/blackjack/gamepad",
+   "pub": [
+    "/blackjack/gamepad/state",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "sub": [],
+   "srv": []
+  },
+  {
+   "name": "/blackjack/imu_filter_madgwick",
+   "pub": [
+    "/blackjack/imu/data",
+    "/parameter_events",
+    "/rosout",
+    "/tf"
+   ],
+   "sub": [
+    "/blackjack/imu/data_raw",
+    "/parameter_events"
+   ],
+   "srv": []
+  },
+  {
+   "name": "/blackjack/mcu",
+   "pub": [
+    "/blackjack/emergency",
+    "/blackjack/log",
+    "/blackjack/machine_states",
+    "/blackjack/mcu/status",
+    "/blackjack/mcu/transition_event",
+    "/diagnostics",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "sub": [],
+   "srv": [
+    "/blackjack/emergency/release",
+    "/blackjack/emergency/request",
+    "/blackjack/mcu/change_state",
+    "/blackjack/mcu/get_available_states",
+    "/blackjack/mcu/get_available_transitions",
+    "/blackjack/mcu/get_state",
+    "/blackjack/mcu/get_transition_graph",
+    "/blackjack/mcu/set_animation",
+    "/blackjack/mcu/set_brightness"
+   ]
+  },
+  {
+   "name": "/blackjack/robot_state_publisher",
+   "pub": [
+    "/blackjack/robot_description",
+    "/parameter_events",
+    "/rosout",
+    "/tf",
+    "/tf_static"
+   ],
+   "sub": [
+    "/blackjack/joint_states",
+    "/parameter_events"
+   ],
+   "srv": []
+  },
+  {
+   "name": "/blackjack/rosbridge_websocket",
+   "pub": [
+    "/blackjack/client_count",
+    "/blackjack/cmd_vel",
+    "/blackjack/connected_clients",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "sub": [
+    "/blackjack/battery_state",
+    "/blackjack/emergency",
+    "/blackjack/imu/base_orientation",
+    "/blackjack/imu/data_raw",
+    "/blackjack/imu/mag",
+    "/blackjack/link/raw",
+    "/blackjack/link/status",
+    "/blackjack/log",
+    "/blackjack/machine_states",
+    "/blackjack/mcu/status",
+    "/blackjack/odometry/filtered",
+    "/blackjack/odometry/wheel",
+    "/blackjack/supervisor/state",
+    "/blackjack/wheel_odometry"
+   ],
+   "srv": []
+  },
+  {
+   "name": "/blackjack/supervisor",
+   "pub": [
+    "/blackjack/supervisor/state",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "sub": [],
+   "srv": [
+    "/blackjack/supervisor/release_link",
+    "/blackjack/supervisor/restart_failed",
+    "/blackjack/supervisor/take_link"
+   ]
+  },
+  {
+   "name": "/blackjack/transform_listener_impl_aaaad72d03e0",
+   "pub": [
+    "/rosout"
+   ],
+   "sub": [
+    "/parameter_events",
+    "/tf",
+    "/tf_static"
+   ],
+   "srv": []
+  }
+ ],
+ "topics": {
+  "/blackjack/base_driver/transition_event": {
+   "type": "lifecycle_msgs/msg/TransitionEvent",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/battery_state": {
+   "type": "sensor_msgs/msg/BatteryState",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/client_count": {
+   "type": "std_msgs/msg/Int32",
+   "pubs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/cmd_vel": {
+   "type": "geometry_msgs/msg/TwistStamped",
+   "pubs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "subs": [
+    "/blackjack/base_driver"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/connected_clients": {
+   "type": "rosbridge_msgs/msg/ConnectedClients",
+   "pubs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/emergency": {
+   "type": "std_msgs/msg/Bool",
+   "pubs": [
+    "/blackjack/mcu"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/gamepad/state": {
+   "type": "blackjack_interfaces/msg/GamepadState",
+   "pubs": [
+    "/blackjack/gamepad"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/imu/base_orientation": {
+   "type": "sensor_msgs/msg/Imu",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "BEST_EFFORT",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/imu/data": {
+   "type": "sensor_msgs/msg/Imu",
+   "pubs": [
+    "/blackjack/imu_filter_madgwick"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/imu/data_raw": {
+   "type": "sensor_msgs/msg/Imu",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/ekf_node",
+    "/blackjack/imu_filter_madgwick",
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "BEST_EFFORT",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/imu/mag": {
+   "type": "sensor_msgs/msg/MagneticField",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "BEST_EFFORT",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/joint_states": {
+   "type": "sensor_msgs/msg/JointState",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/robot_state_publisher"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/link/raw": {
+   "type": "blackjack_interfaces/msg/LinkLine",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/link/status": {
+   "type": "blackjack_interfaces/msg/LinkStatus",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/log": {
+   "type": "blackjack_interfaces/msg/LogLine",
+   "pubs": [
+    "/blackjack/mcu"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/machine_states": {
+   "type": "blackjack_interfaces/msg/MachineStates",
+   "pubs": [
+    "/blackjack/mcu"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/mcu/status": {
+   "type": "blackjack_interfaces/msg/McuStatus",
+   "pubs": [
+    "/blackjack/mcu"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/mcu/transition_event": {
+   "type": "lifecycle_msgs/msg/TransitionEvent",
+   "pubs": [
+    "/blackjack/mcu"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/odometry/filtered": {
+   "type": "nav_msgs/msg/Odometry",
+   "pubs": [
+    "/blackjack/ekf_node"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/odometry/wheel": {
+   "type": "nav_msgs/msg/Odometry",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/ekf_node",
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "BEST_EFFORT",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/blackjack/robot_description": {
+   "type": "std_msgs/msg/String",
+   "pubs": [
+    "/blackjack/robot_state_publisher"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/set_pose": {
+   "type": "geometry_msgs/msg/PoseWithCovarianceStamped",
+   "pubs": [],
+   "subs": [
+    "/blackjack/ekf_node"
+   ],
+   "rel": "",
+   "dur": "",
+   "depth": 0
+  },
+  "/blackjack/supervisor/state": {
+   "type": "std_msgs/msg/String",
+   "pubs": [
+    "/blackjack/supervisor"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/blackjack/wheel_odometry": {
+   "type": "blackjack_interfaces/msg/WheelOdometry",
+   "pubs": [
+    "/blackjack/base_driver"
+   ],
+   "subs": [
+    "/blackjack/rosbridge_websocket"
+   ],
+   "rel": "BEST_EFFORT",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/diagnostics": {
+   "type": "diagnostic_msgs/msg/DiagnosticArray",
+   "pubs": [
+    "/blackjack/ekf_node",
+    "/blackjack/mcu"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/parameter_events": {
+   "type": "rcl_interfaces/msg/ParameterEvent",
+   "pubs": [
+    "/blackjack/base_driver",
+    "/blackjack/ekf_node",
+    "/blackjack/gamepad",
+    "/blackjack/imu_filter_madgwick",
+    "/blackjack/mcu",
+    "/blackjack/robot_state_publisher",
+    "/blackjack/rosbridge_websocket",
+    "/blackjack/supervisor",
+    "/doc_probe"
+   ],
+   "subs": [
+    "/blackjack/ekf_node",
+    "/blackjack/imu_filter_madgwick",
+    "/blackjack/robot_state_publisher",
+    "/blackjack/transform_listener_impl_aaaad72d03e0"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/rosout": {
+   "type": "rcl_interfaces/msg/Log",
+   "pubs": [
+    "/blackjack/base_driver",
+    "/blackjack/ekf_node",
+    "/blackjack/gamepad",
+    "/blackjack/imu_filter_madgwick",
+    "/blackjack/mcu",
+    "/blackjack/robot_state_publisher",
+    "/blackjack/rosbridge_websocket",
+    "/blackjack/supervisor",
+    "/blackjack/transform_listener_impl_aaaad72d03e0",
+    "/doc_probe"
+   ],
+   "subs": [],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  },
+  "/tf": {
+   "type": "tf2_msgs/msg/TFMessage",
+   "pubs": [
+    "/blackjack/ekf_node",
+    "/blackjack/imu_filter_madgwick",
+    "/blackjack/robot_state_publisher"
+   ],
+   "subs": [
+    "/blackjack/transform_listener_impl_aaaad72d03e0",
+    "/doc_probe"
+   ],
+   "rel": "RELIABLE",
+   "dur": "VOLATILE",
+   "depth": 0
+  },
+  "/tf_static": {
+   "type": "tf2_msgs/msg/TFMessage",
+   "pubs": [
+    "/blackjack/robot_state_publisher"
+   ],
+   "subs": [
+    "/blackjack/transform_listener_impl_aaaad72d03e0",
+    "/doc_probe"
+   ],
+   "rel": "RELIABLE",
+   "dur": "TRANSIENT_LOCAL",
+   "depth": 0
+  }
+ },
+ "params": {
+  "/blackjack/base_driver": {
+   "accel_covariance": 0.01,
+   "accel_level_at_start": true,
+   "accel_level_spread": 0.5,
+   "accel_scale": 0.001197100830078125,
+   "base_frame": "base_footprint",
+   "battery_error_voltage": 9.9,
+   "battery_warn_voltage": 10.5,
+   "command_max_age": 0.5,
+   "command_rate": 10.0,
+   "command_timeout": 0.5,
+   "drive_wheel_diameter": 0.08,
+   "feedback_interval_ms": 50,
+   "gyro_covariance": 0.0004,
+   "gyro_offset_estimation": true,
+   "gyro_offset_limit": 0.05,
+   "gyro_offset_settle": 0.5,
+   "gyro_offset_spread": 0.2,
+   "gyro_offset_window": 2.0,
+   "gyro_scale": 0.0010642251536550791,
+   "imu_frame": "imu_link",
+   "link_lost_after": 1.0,
+   "mag_scale": 1.5e-07,
+   "max_angular_speed": 5.8,
+   "max_linear_speed": 0.5,
+   "max_track_speed": 0.5,
+   "metres_per_count": 0.01,
+   "odom_frame": "odom",
+   "pose_covariance_per_metre_xy": 0.001,
+   "pose_covariance_per_metre_yaw": 0.01,
+   "publish_tf": false,
+   "start_type_description_service": true,
+   "track_width": 0.172,
+   "twist_covariance_angular": 0.09,
+   "twist_covariance_linear": 0.0025,
+   "twist_window": 0.2,
+   "use_sim_time": false,
+   "use_stamped_cmd_vel": true,
+   "volts_per_count": 0.01
+  },
+  "/blackjack/ekf_node": {},
+  "/blackjack/gamepad": {
+   "angular_axis": 0,
+   "angular_sign": -1.0,
+   "arm_button": 11,
+   "dead_zone": 0.3,
+   "device": "/dev/input/js0",
+   "idle_timeout": 60.0,
+   "linear_axis": 1,
+   "linear_sign": -1.0,
+   "max_angular": 5.8,
+   "max_linear": 0.5,
+   "refusal_lamp": "/run/blackjack/lamp_red/brightness",
+   "silence_timeout": 0.0,
+   "start_type_description_service": true,
+   "stop_button": 10,
+   "use_sim_time": false
+  },
+  "/blackjack/imu_filter_madgwick": {
+   "constant_dt": 0.0,
+   "declination": 0.0,
+   "fixed_frame": "odom",
+   "gain": 0.1,
+   "mag_bias_x": 0.0,
+   "mag_bias_y": 0.0,
+   "mag_bias_z": 0.0,
+   "orientation_stddev": 0.0,
+   "publish_debug_topics": false,
+   "publish_tf": false,
+   "qos_overrides./parameter_events.publisher.depth": 1000,
+   "qos_overrides./parameter_events.publisher.durability": "volatile",
+   "qos_overrides./parameter_events.publisher.history": "keep_last",
+   "qos_overrides./parameter_events.publisher.reliability": "reliable",
+   "qos_overrides./tf.publisher.depth": 100,
+   "qos_overrides./tf.publisher.durability": "volatile",
+   "qos_overrides./tf.publisher.history": "keep_last",
+   "qos_overrides./tf.publisher.reliability": "reliable",
+   "remove_gravity_vector": false,
+   "reverse_tf": false,
+   "start_type_description_service": true,
+   "stateless": false,
+   "use_mag": false,
+   "use_sim_time": false,
+   "world_frame": "enu",
+   "yaw_offset": 0.0,
+   "zeta": 0.0
+  },
+  "/blackjack/mcu": {
+   "start_animation": "scan",
+   "start_type_description_service": true,
+   "use_sim_time": false
+  },
+  "/blackjack/robot_state_publisher": {
+   "frame_prefix": "",
+   "ignore_timestamp": false,
+   "publish_frequency": 20.0,
+   "qos_overrides./blackjack/joint_states.subscription.depth": 5,
+   "qos_overrides./blackjack/joint_states.subscription.history": "keep_last",
+   "qos_overrides./blackjack/joint_states.subscription.reliability": "best_effort",
+   "qos_overrides./parameter_events.publisher.depth": 1000,
+   "qos_overrides./parameter_events.publisher.durability": "volatile",
+   "qos_overrides./parameter_events.publisher.history": "keep_last",
+   "qos_overrides./parameter_events.publisher.reliability": "reliable",
+   "qos_overrides./tf.publisher.depth": 100,
+   "qos_overrides./tf.publisher.durability": "volatile",
+   "qos_overrides./tf.publisher.history": "keep_last",
+   "qos_overrides./tf.publisher.reliability": "reliable",
+   "qos_overrides./tf_static.publisher.depth": 1,
+   "qos_overrides./tf_static.publisher.history": "keep_last",
+   "qos_overrides./tf_static.publisher.reliability": "reliable",
+   "robot_description": "<?xml version=\"1.0\" ?>\n<!-- =================================================================================== -->\n<!-- |    This document was autogenerated by xacro from /opt/blackjack/share/blackjack_description/urdf/blackjack.urdf.xacro | -->\n<!-- |    EDITING THIS FILE BY HAND IS NOT RECOMMENDED                                 | -->\n<!-- =================================================================================== -->\n<!--\n  SPDX-FileCopyrightText: 2026 Alessandro Pistella\n  SPDX-License-Identifier: Apache-2.0\n\n  Model of the Blackjack Rover on the Waveshare UGV02 base.\n\n  Frames (BJ-ICD-001 chapter 3.4, REP 103 and REP 105): x forward, y left, z up.\n    base_footprint   projection of the rover on the ground, under the centre of the tracks\n    base_link        body of the rover, at the height of the track axles\n    imu_link         inertial unit of the driver board\n    left_track_link, right_track_link   the two tracks, as continuous joints\n\n  The track width is the one the odometry uses (BJ-SRS-ODO-003). The other\n  dimensions are for display; the pose and the axes of imu_link are to be\n  measured on the rover (BJ-SRS-001 chapter 8) and are the identity until then.\n-->\n<robot name=\"blackjack\">\n  <material name=\"body\">\n    <color rgba=\"0.10 0.10 0.11 1.0\"/>\n  </material>\n  <material name=\"track\">\n    <color rgba=\"0.03 0.03 0.03 1.0\"/>\n  </material>\n  <link name=\"base_footprint\"/>\n  <link name=\"base_link\">\n    <visual>\n      <geometry>\n        <box size=\"0.23 0.13 0.07\"/>\n      </geometry>\n      <material name=\"body\"/>\n    </visual>\n    <collision>\n      <geometry>\n        <box size=\"0.23 0.212 0.07\"/>\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"base_joint\" type=\"fixed\">\n    <parent link=\"base_footprint\"/>\n    <child link=\"base_link\"/>\n    <origin rpy=\"0 0 0\" xyz=\"0 0 0.04\"/>\n  </joint>\n  <link name=\"imu_link\"/>\n  <joint name=\"imu_joint\" type=\"fixed\">\n    <parent link=\"base_link\"/>\n    <child link=\"imu_link\"/>\n    <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n  </joint>\n  <link name=\"left_track_link\">\n    <visual>\n      <geometry>\n        <box size=\"0.23 0.04 0.08\"/>\n      </geometry>\n      <material name=\"track\"/>\n    </visual>\n  </link>\n  <joint name=\"left_track_joint\" type=\"continuous\">\n    <parent link=\"base_link\"/>\n    <child link=\"left_track_link\"/>\n    <origin rpy=\"0 0 0\" xyz=\"0 0.086 0\"/>\n    <axis xyz=\"0 1 0\"/>\n  </joint>\n  <link name=\"right_track_link\">\n    <visual>\n      <geometry>\n        <box size=\"0.23 0.04 0.08\"/>\n      </geometry>\n      <material name=\"track\"/>\n    </visual>\n  </link>\n  <joint name=\"right_track_joint\" type=\"continuous\">\n    <parent link=\"base_link\"/>\n    <child link=\"right_track_link\"/>\n    <origin rpy=\"0 0 0\" xyz=\"0 -0.086 0\"/>\n    <axis xyz=\"0 1 0\"/>\n  </joint>\n</robot>\n",
+   "start_type_description_service": true,
+   "use_sim_time": false
+  },
+  "/blackjack/rosbridge_websocket": {
+   "actions_glob": "",
+   "actual_port": 9090,
+   "address": "",
+   "binary_encoder_type": "default",
+   "bson_only_mode": false,
+   "call_services_in_new_thread": true,
+   "certfile": "",
+   "default_call_service_timeout": 5.0,
+   "delay_between_messages": 0.0,
+   "fragment_timeout": 600,
+   "incoming_queue_size": 1000,
+   "keyfile": "",
+   "max_message_size": 1000000,
+   "port": 9090,
+   "retry_startup_delay": 2.0,
+   "send_action_goals_in_new_thread": true,
+   "services_glob": "['/blackjack/emergency/request', '/blackjack/emergency/release', '/blackjack/base_driver/reset_odometry', '/blackjack/mcu/set_animation', '/blackjack/mcu/set_brightness', '/blackjack/supervisor/restart_failed', '/blackjack/supervisor/release_link', '/blackjack/supervisor/take_link']",
+   "start_type_description_service": true,
+   "topics_glob": "['/blackjack/cmd_vel', '/blackjack/wheel_odometry', '/blackjack/odometry/wheel', '/blackjack/odometry/filtered', '/blackjack/joint_states', '/blackjack/imu/data_raw', '/blackjack/imu/mag', '/blackjack/imu/base_orientation', '/blackjack/imu/data', '/blackjack/battery_state', '/blackjack/link/raw', '/blackjack/link/status', '/blackjack/mcu/status', '/blackjack/emergency', '/blackjack/machine_states', '/blackjack/log', '/blackjack/supervisor/state', '/diagnostics']",
+   "topics_pub_glob": "",
+   "topics_sub_glob": "",
+   "unregister_timeout": 10.0,
+   "url_path": "/",
+   "use_compression": false,
+   "use_events_executor": false,
+   "use_sim_time": false,
+   "websocket_ping_interval": 0.0,
+   "websocket_ping_timeout": 30.0,
+   "write_queue_size": 1000
+  },
+  "/blackjack/supervisor": {
+   "max_restarts": 3,
+   "nodes": [
+    "mcu",
+    "base_driver"
+   ],
+   "restart_window": 60.0,
+   "start_released": false,
+   "start_type_description_service": true,
+   "use_sim_time": false
+  },
+  "/blackjack/transform_listener_impl_aaaad72d03e0": {}
+ },
+ "tf": [
+  [
+   "base_footprint",
+   "base_link",
+   true
+  ],
+  [
+   "base_link",
+   "imu_link",
+   true
+  ],
+  [
+   "base_link",
+   "left_track_link",
+   false
+  ],
+  [
+   "base_link",
+   "right_track_link",
+   false
+  ],
+  [
+   "odom",
+   "base_footprint",
+   false
+  ]
+ ]
+}
