@@ -56,19 +56,22 @@ def system():  # noqa: ANN201
 @pytest.mark.req('BJ-SRS-LNK-006', 'BJ-SRS-DRV-009', 'BJ-SRS-LNK-007')
 def test_a_silent_base_is_a_lost_link_and_its_return_is_taken(system: System) -> None:
     """No feedback for 1 s: link lost, no motion sent; feedback back: operation again."""
-    system.drive(0.3, 0.0, 0.5)
+    assert system.drive_until(0.3, 0.0, lambda: bool(moving_lines(system, 0)))
     system.sim.feedback_on = False
     assert system.spin(3.0, lambda: link(system, 'link_lost'))
-    since = len(system.sim.to_base)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    refused = system.process.driver.machine.commands_refused
     system.drive(0.3, 0.0, 1.0)
+    assert system.spin(1.0, lambda: system.process.driver.machine.commands_refused > refused)
     assert not moving_lines(system, since)
     system.sim.feedback_on = True
     assert system.spin(10.0, lambda: not link(system, 'link_lost'))
     assert system.spin(8.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    since = len(system.sim.to_base)
-    system.drive(0.3, 0.0, 1.0)
-    assert moving_lines(system, since)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    assert system.drive_until(0.3, 0.0, lambda: bool(moving_lines(system, since)))
 
 
 @pytest.mark.req('BJ-SRS-LNK-007')
@@ -82,9 +85,9 @@ def test_a_base_that_stays_silent_ends_in_failure_and_the_machine_starts_again(
     system.sim.feedback_on = True
     assert system.spin(20.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    since = len(system.sim.to_base)
-    system.drive(0.3, 0.0, 1.0)
-    assert moving_lines(system, since)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    assert system.drive_until(0.3, 0.0, lambda: bool(moving_lines(system, since)))
 
 
 @pytest.mark.req('BJ-SRS-SAF-015', 'BJ-SRS-DRV-009')
@@ -93,16 +96,19 @@ def test_a_silent_sketch_is_taken_as_a_set_stop_latch(system: System) -> None:
     assert system.spin(3.0, lambda: system.last('emergency').data is False)
     system.sim.sketch_on = False
     assert system.spin(4.0, lambda: system.last('emergency').data is True)
-    since = len(system.sim.to_base)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    refused = system.process.driver.machine.commands_refused
     system.drive(0.3, 0.0, 1.0)
+    assert system.spin(1.0, lambda: system.process.driver.machine.commands_refused > refused)
     assert not moving_lines(system, since)
     system.sim.sketch_on = True
     assert system.spin(6.0, lambda: system.last('emergency').data is False)
     assert system.spin(10.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    since = len(system.sim.to_base)
-    system.drive(0.3, 0.0, 1.0)
-    assert moving_lines(system, since)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    assert system.drive_until(0.3, 0.0, lambda: bool(moving_lines(system, since)))
 
 
 @pytest.mark.req('BJ-SRS-DIA-006', 'BJ-SRS-DRV-009')
@@ -111,16 +117,19 @@ def test_a_low_battery_locks_the_motion(system: System) -> None:
     system.sim.battery_volts = 9.5
     assert system.spin(8.0, lambda: link(system, 'battery_lock'))
     assert system.last('battery_state').voltage == pytest.approx(9.5, abs=0.1)
-    since = len(system.sim.to_base)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    refused = system.process.driver.machine.commands_refused
     system.drive(0.3, 0.0, 1.0)
+    assert system.spin(1.0, lambda: system.process.driver.machine.commands_refused > refused)
     assert not moving_lines(system, since)
     system.sim.battery_volts = 12.2
     assert system.spin(10.0, lambda: not link(system, 'battery_lock'))
     assert system.spin(10.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    since = len(system.sim.to_base)
-    system.drive(0.3, 0.0, 1.0)
-    assert moving_lines(system, since)
+    system.sim.to_base.clear()  # start a fresh observation window, not a bounded-ring index
+    since = 0
+    assert system.drive_until(0.3, 0.0, lambda: bool(moving_lines(system, since)))
 
 
 @pytest.mark.req('BJ-SRS-ODO-018', 'BJ-SRS-ODO-020', 'BJ-SRS-ODO-021')

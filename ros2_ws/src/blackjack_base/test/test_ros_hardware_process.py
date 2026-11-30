@@ -131,6 +131,17 @@ class System:
             self.stamped.publish(message)
             self.spin(0.1)
 
+    def drive_until(self, linear: float, angular: float, until: Callable[[], bool]) -> bool:
+        """Renew a command until its observed effect, within the discovery/queue budget."""
+        # A Windows CI run entered MOVING before its queued line reached the
+        # simulated base. These integration checks await delivery, not a fixed
+        # one-second pause. The 3 s budget includes DDS discovery and queued
+        # channel work; it is not a hardware command-latency acceptance limit.
+        end = time.monotonic() + 3.0
+        while time.monotonic() < end and not until():
+            self.drive(linear, angular, 0.1)
+        return until()
+
     def call(self, kind: Any, name: str, request: Any) -> Any:
         """Call a service of the process and return its response."""
         client = self.observer.create_client(kind, name)
@@ -241,6 +252,11 @@ def test_active_nodes_publish_everything_the_base_sends(system: System) -> None:
 def test_a_velocity_command_moves_the_rover_and_the_odometry_follows(system: System) -> None:
     """Stamped commands at 10 Hz: pose and twist follow; silence brings zero speed."""
     system.activate()
+    # Start the measurement after command delivery, not publisher startup.
+    # Keep the same two-second displacement and tolerance on every platform.
+    assert system.drive_until(
+        0.3, 0.0, lambda: abs(system.last('odometry/wheel').twist.twist.linear.x - 0.3) < 0.06
+    )
     start = system.last('odometry/wheel').pose.pose.position.x
     system.drive(0.3, 0.0, 2.0)
     pose = system.last('odometry/wheel')
@@ -250,9 +266,14 @@ def test_a_velocity_command_moves_the_rover_and_the_odometry_follows(system: Sys
     system.spin(1.0)
     assert system.sim.to_base[-1] in ({'T': 13, 'X': 0.0, 'Z': 0.0}, {'T': 126})
     assert system.last('odometry/wheel').twist.twist.linear.x == pytest.approx(0.0, abs=0.01)
+    assert system.drive_until(
+        0.0, 1.0, lambda: abs(system.last('odometry/wheel').twist.twist.angular.z - 1.0) < 0.1
+    )
+    initial = system.last('odometry/wheel').pose.pose.orientation
+    initial_yaw = 2.0 * math.atan2(initial.z, initial.w)
     system.drive(0.0, 1.0, 1.0)
     turned = system.last('odometry/wheel').pose.pose.orientation
-    assert 2.0 * math.atan2(turned.z, turned.w) == pytest.approx(1.0, abs=0.25)
+    assert 2.0 * math.atan2(turned.z, turned.w) - initial_yaw == pytest.approx(1.0, abs=0.25)
 
 
 @pytest.mark.req('BJ-SRS-DRV-004', 'BJ-SRS-DRV-005', 'BJ-SRS-DRV-013')
