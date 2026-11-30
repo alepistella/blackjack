@@ -4,7 +4,7 @@
 |---|---|
 | Document | BJ-SRM-001 |
 | Title | Blackjack Rover - Software reference manual of the base and console software |
-| Revision | 0.2.1 |
+| Revision | 0.2.2 |
 | Date | 2026-11-30 |
 | Status | DRAFT |
 | Prepared by | AI agent of the project, on the direction of Alessandro Pistella |
@@ -18,6 +18,7 @@
 | 0.1.0 | 2026-11-29 | First issue. Tables and figures generated from the graph recorded on the rover on 2026-11-28, from the state file of the machines and from the manifests of the packages. |
 | 0.2.0 | 2026-11-29 | Chapters 13 to 15 added: public interface and version policy, features with the tests that cover them (generated), platforms and dependencies. Known limits brought up to date. |
 | 0.2.1 | 2026-11-30 | Chapter 15.1: what was seen on Windows with ROS 2 Jazzy in the continuous integration (build of the four packages, tests of the nodes). Known limits corrected to match. |
+| 0.2.2 | 2026-11-30 | Align the firmware and console release check with the recorded 0.6.2 deployment and the confirmed visual matrix check; distinguish these from the remaining motion and floor tests. |
 
 ## 1. Purpose and reader
 
@@ -424,7 +425,7 @@ Every test names the requirements it verifies; the tool `bj_trace` fails when a 
 3. The sketch limits linear and angular speed separately, not the speed of one track.
 4. No absolute position, no navigation, no perception: this manual covers the base and the console.
 5. Versions are below 1.0.0: interfaces may still change, and each change is recorded in BJ-ICD-001 (chapter 13).
-6. Firmware 0.6.2 of the sketch and the page of the console of 2026-11-29 are in the sources and tested on the host; the board ran firmware 0.6.1 at the last bench.
+6. Firmware 0.6.2 and the console page were compiled and loaded on the VENTUNO Q on 2026-11-29. The release check recorded firmware identification, node startup, configuration and health reporting with the UGV02 base switched off. The matrix animation was also checked visually. Motion, the stop behaviour of this exact firmware revision and floor odometry remain separate hardware acceptance checks.
 
 ## 13. Public interface and version policy
 
