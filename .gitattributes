@@ -1,0 +1,7 @@
+# Repository language statistics describe the rover software.
+# The engineering website is documentation; keep its source available.
+site/** linguist-documentation=true
+
+# Geometry data exported from CAD and the bundled third-party library.
+apps/blackjack-console/assets/rover_model.js linguist-generated=true
+apps/blackjack-console/assets/libs/** linguist-vendored=true
