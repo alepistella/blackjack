@@ -15,6 +15,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 from typing import Callable
@@ -79,8 +80,11 @@ class LaunchedRobot:
     def __init__(self, namespace: str, *arguments: str) -> None:
         command = ['ros2', 'launch', 'blackjack_bringup', 'blackjack.launch.py']
         command += ['sim:=true', 'namespace:=' + namespace, *arguments]
+        # Keep child diagnostics without a pipe that could fill and block it.
+        # Pytest prints this captured output when a launch test fails.
+        self.launch_log = tempfile.TemporaryFile(mode='w+t', encoding='utf-8')
         self.process = subprocess.Popen(  # noqa: S603
-            command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True
+            command, stdout=self.launch_log, stderr=subprocess.STDOUT, start_new_session=True
         )
         self.observer = rclpy.create_node('observer', namespace=namespace)
         self.executor = SingleThreadedExecutor()
@@ -142,6 +146,9 @@ class LaunchedRobot:
         except subprocess.TimeoutExpired:
             os.killpg(self.process.pid, signal.SIGKILL)
             self.process.wait(timeout=10)
+        self.launch_log.seek(0)
+        print(self.launch_log.read())
+        self.launch_log.close()
         self.executor.remove_node(self.observer)
         self.observer.destroy_node()
 
