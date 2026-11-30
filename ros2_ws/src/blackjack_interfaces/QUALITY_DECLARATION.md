@@ -1,6 +1,6 @@
 # Quality declaration of `blackjack_interfaces`
 
-This document declares the quality of the package `blackjack_interfaces`, version 0.9.0, against the requirements of REP 2004 (package quality categories). Date of the declaration: 2026-11-29.
+This document declares the quality of the package `blackjack_interfaces`, version 0.9.0, against the requirements of REP 2004 (package quality categories). Date of the declaration: 2026-11-30.
 
 ## Claim
 
@@ -8,7 +8,7 @@ The package claims **Quality Level 4**.
 
 It claims no more because REP 2004 asks for a stable version, 1.0.0 or above, from Level 3 upwards, and this version is 0.9.0. Version 1.0.0 is released after the test of the rover on the floor (BJ-SRS-ODO-016). The table below tells, requirement by requirement, what the package does today and the highest level whose text it satisfies, so that the claim can be raised by evidence and not by intention.
 
-What separates the package from Level 3 today: the stable version and the pull requests enforced on the main branch. Its dependencies are all of Level 1: after those two points nothing in the text of Level 2 is left open.
+What separates the package from Level 3 today: the stable version. Its dependencies are all of Level 1: after that point nothing in the text of Level 2 is left open.
 
 ## Requirements of REP 2004
 
@@ -19,7 +19,7 @@ What separates the package from Level 3 today: the stable version and the pull r
 | 1.iii | Public interface declared | every message and service definition of the package (BJ-SRM-001 chapter 13) | Level 1 |
 | 1.iv | Stability of the interface | policy written in BJ-SRM-001 chapter 13: from 1.0.0 no breaking change inside a ROS distribution without a major version; below 1.0.0 a minor version may change the interface, and the change is recorded | Level 1 from 1.0.0 |
 | 1.v | Binary interface | generated code only; it changes only when a definition changes | Level 1 from 1.0.0 |
-| 2.i | Change requests | until this release the changes were committed on the main branch by the one maintainer, each with the quality gate passed. `CONTRIBUTING.md` states the rule from this release on: every change through a pull request. The rule is not yet enforced by a protection of the branch | not yet Level 3 |
+| 2.i | Change requests | `main` in the public release repository requires a pull request and all five checks of `gate`, including DCO and Windows ROS 2 tests. The rule also applies to administrators; force pushes and branch deletion are disabled | Level 1 |
 | 2.ii | Origin of the contributions | Developer Certificate of Origin: a `Signed-off-by` line on every commit from 2026-11-29; the continuous integration refuses a pull request with a commit that lacks it | Level 1 |
 | 2.iii | Peer review | one maintainer: no second reviewer. Not asked below Level 1 | Level 2 |
 | 2.iv | Continuous integration | workflow `gate` at every push and pull request: quality gate of the host, every test on ROS 2 in the test image, tests on Windows | Level 2 |
