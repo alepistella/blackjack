@@ -1,6 +1,6 @@
 # Quality declaration of `blackjack_bringup`
 
-This document declares the quality of the package `blackjack_bringup`, version 0.9.0, against the requirements of REP 2004 (package quality categories). Date of the declaration: 2026-11-29.
+This document declares the quality of the package `blackjack_bringup`, version 0.9.0, against the requirements of REP 2004 (package quality categories). Date of the declaration: 2026-11-30.
 
 ## Claim
 
@@ -36,7 +36,7 @@ What separates the package from Level 3 today: the stable version, the pull requ
 | 4.v | Style and static analysis | the launch file is checked by ruff, flake8 with the ROS 2 rules and the gate | Level 2 |
 | 5.i | ROS dependencies | `blackjack_base`, `blackjack_description`; `launch_ros`, `robot_state_publisher` and `xacro`, which declare no level; as options of the launch file `robot_localization` and `imu_filter_madgwick` (no level declared) and `rosbridge_server` (Level 3). Table in BJ-SRM-001 chapter 15.2 | Level 3 |
 | 5.iii | Other dependencies | the container engine of the board, outside the package | Level 3 |
-| 6 | Platforms | every test on Ubuntu 24.04 amd64 (continuous integration) and on arm64 (the rover). Windows: the package builds and the launch file and the model are read without error (job `windows-ros`, seen on 2026-11-29); the system tests of the launch are not run on Windows | not yet Level 4: the launch is tested on two of the three tier 1 platforms |
+| 6 | Platforms | every test on Ubuntu 24.04 amd64 (continuous integration) and on arm64 (the rover). Windows: the package builds and the launch file and the model are read without error (job `windows-ros`, seen on 2026-11-29); the system tests of the launch are not run on Windows | Linux launch tested; Windows build, model and launch-argument checks passed; full Windows launch not exercised |
 | 7 | Security | `SECURITY.md` at the root of the repository: private report, acknowledgement in 7 days, assessment in 30, correction or written reason in 90 | Level 2 |
 
 ## What is not claimed

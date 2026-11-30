@@ -6,7 +6,7 @@
 
 The Qualcomm Dragonwing IQ8 (QCS8275) brings Linux and a dedicated neural processing unit to a mobile platform, alongside an STM32H5 for real-time control. Blackjack uses a stock Waveshare UGV02 as the integration platform. The larger question is what neural models can do when they can observe, retain context, interpret an instruction and act through a physical robot. The first chapter establishes the platform and a recorded robotics baseline. Later experiments will investigate perception, interaction, task planning and bounded neural control, with workload support, latency, energy and thermal limits measured rather than inferred from the compute rating. [VENTUNO Q hardware reference](https://docs.arduino.cc/hardware/ventuno-q/).
 
-The current design work covers mechanical packaging, the target ROS 2 architecture and a schematic-based power study. The UGV02 provides a drivetrain, motor controller and battery module, with manufacturer CAD for the mounting interface. Reusing that base focuses the initial integration on mounting the board, powering it from the rover battery and connecting ROS 2 to the motor controller. [Mounting rationale](docs/DESIGN_RATIONALE.md#nothing-drilled-in-the-chassis).
+The mechanical design and power studies now have a software counterpart: a ROS 2 base with supervised startup, explicit command ownership and recovery. The UGV02 provides a drivetrain, motor controller and battery module, with manufacturer CAD for the mounting interface. Reusing that base focuses the initial integration on mounting the board, powering it from the rover battery and connecting ROS 2 to the motor controller. [Mounting rationale](docs/DESIGN_RATIONALE.md#nothing-drilled-in-the-chassis).
 
 [Weekly engineering notebook](https://alepistella.github.io/blackjack/) · [System architecture](#system-architecture) · [Design rationale](docs/DESIGN_RATIONALE.md) · [Power supply study](studies/BJ-STU-001_power_supply_study.md) · [Build roadmap](ROADMAP.md)
 
@@ -16,19 +16,23 @@ The current design work covers mechanical packaging, the target ROS 2 architectu
 
 ## Software release 0.9.0
 
-Four ROS 2 Jazzy packages provide the rover driver, interfaces, robot model and bringup. The release includes the App Lab console, microcontroller firmware 0.6.2, the tests and the engineering documents used by the quality gate. The four packages declare REP 2004 Quality Level 4; the requirement-by-requirement table is [below](#quality-of-the-ros-2-packages-rep-2004).
+The software gives the platform a controlled path from a console command to the base. A supervisor manages the ROS 2 hardware nodes and hands ownership of the link between the App Lab console and the ROS 2 stack. System tests exercise loss of feedback, a silent sketch and a low battery, alongside normal operation.
 
-The release was loaded on the VENTUNO Q with the rover base switched off. The recorded checks cover node startup, firmware identification, configuration and health reporting. Earlier revisions were exercised on the stand; motion, stop behaviour and floor odometry for this exact release remain hardware acceptance checks.
+Four ROS 2 Jazzy packages provide the driver, interfaces, robot model and bringup. The release includes the App Lab console and microcontroller firmware 0.6.2. On a clean clone, the quality gate passes all eleven steps; the ROS 2 test image reports 236 passed and 1 skipped, with 92% combined line and branch coverage for `blackjack_base`. The firmware/Python header comparison skipped in that image runs successfully in the full-tree gate. [Repeat the checks](CONTRIBUTING.md).
+
+The four packages declare REP 2004 Quality Level 4; the requirement-by-requirement table is [below](#quality-of-the-ros-2-packages-rep-2004).
+
+The release was loaded on the VENTUNO Q with the rover base switched off. The recorded checks cover node startup, firmware identification, configuration and health reporting. The matrix animation has also been checked visually. Earlier revisions were exercised on the stand; motion, stop behaviour and floor odometry for this exact release remain hardware acceptance checks.
 
 [Driver and tests](ros2_ws/src/blackjack_base/) · [Console and firmware](apps/blackjack-console/) · [Software reference manual](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) · [Contributing and test commands](CONTRIBUTING.md)
 
 ## System architecture
 
-Bring-up starts with the stock UGV02 drive electronics and the front depth camera. The first mechanical build already provides for GNSS RTK and LTE, whose commissioning follows the base checks. The VENTUNO Q is the target host for the robotics software and the USB serial interface to the motor controller. Keeping that boundary explicit makes it possible to bring up and diagnose the drive interface before introducing navigation.
+The initial architecture below sets out the platform and its expansion interfaces. The first mechanical build already provides for GNSS RTK and LTE, whose commissioning follows the base checks. Software 0.9.0 implements the base link through the VENTUNO Q's two processors: Linux/ROS 2 uses Router Bridge to reach the STM32H5 sketch, which relays JSON commands and feedback over UART D1/D0 to the stock UGV02 controller. This keeps ownership, supervision and the microcontroller watchdog explicit before navigation is introduced. [Current software graph and interfaces](docs/engineering/BJ-SRM-001/BJ-SRM-001_Software_Reference_Manual.md#3-the-system-in-one-page).
 
 ![Target architecture showing the depth camera, GNSS RTK and LTE connections to the Dragonwing IQ8, the UGV02 motor controller and the STM32H5 experiment for heading control and GNSS timing](docs/images/architecture.svg)
 
-**Host and base interface.** The software design starts with the VENTUNO Q Ubuntu and Arduino App Lab workflows, Qualcomm AI Hub model assets and ROS 2 Jazzy. Qualcomm AI Engine Direct (QNN), QRB ROS packages and Qualcomm Intelligent Robotics (QIR) SDK components enter through a board/OS/release compatibility check. The current QRB inference README lists IQ-9075 EVK, and the July 2026 QIR SDK 2.6.1 notes do not include IQ8 Beta EVK for that release; those references are not evidence of out-of-box VENTUNO Q support. [Software architecture and benchmark protocol](https://alepistella.github.io/blackjack/blog/02-inside-blackjack/#software-stack). The base node is designed to translate velocity commands into the UGV02 controller's JSON protocol over USB serial. Its design uses wheel encoder feedback for odometry and publishes IMU data from the controller. Wheel slip during skid steering makes odometry accuracy a validation item, particularly in turns. This gives teleoperation and navigation a common drive interface, with the chassis protocol contained in the base node.
+**Host and base interface.** The software design starts with the VENTUNO Q Ubuntu and Arduino App Lab workflows, Qualcomm AI Hub model assets and ROS 2 Jazzy. Qualcomm AI Engine Direct (QNN), QRB ROS packages and Qualcomm Intelligent Robotics (QIR) SDK components enter through a board/OS/release compatibility check. The current QRB inference README lists IQ-9075 EVK, and the July 2026 QIR SDK 2.6.1 notes do not include IQ8 Beta EVK for that release; those references are not evidence of out-of-box VENTUNO Q support. [Software architecture and benchmark protocol](https://alepistella.github.io/blackjack/blog/02-inside-blackjack/#software-stack). The implemented base node translates velocity commands into the UGV02 controller's JSON protocol through Router Bridge and the microcontroller UART relay. It uses wheel encoder feedback for odometry and publishes IMU data from the controller. Wheel slip during skid steering makes odometry accuracy a validation item, particularly in turns. This gives teleoperation and navigation a common drive interface, with the chassis protocol contained in the base node.
 
 **Perception and compute.** The front depth camera supplies range data over USB. Checking that stream separately from navigation makes it possible to distinguish a sensor or driver fault from a mapping or localisation fault. The first workload selected for the NPU is camera-based object detection as a ROS 2 node. To characterise it on the rover, the test plan calls for recording the model and runtime configuration, latency from image receipt to detection publication, and board input power with the drive stack running. [Bring-up sequence and extensions](ROADMAP.md).
 
@@ -80,18 +84,18 @@ The engineering record distinguishes manufacturer data, CAD measurements, calcul
 
 ## Engineering manuals
 
-The public manuals connect the rover's requirements, interfaces, implementation and verification. Each link opens the PDF edition; the Markdown sources are available in [docs/engineering](docs/engineering/).
+The public manuals connect the rover's requirements, interfaces, implementation and verification. Both formats are linked below: Markdown for reading and inspecting the source on GitHub, PDF for a paginated edition. The source documents also support the traceability and reference-manual checks.
 
-| Manual | Contents |
-|---|---|
-| [Software reference manual - BJ-SRM-001](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) | Packages, nodes, topics, parameters, frames and state machines. |
-| [Concept of operations - BJ-CON-001](docs/engineering/BJ-CON-001_Concept_of_Operations.pdf) | Operating modes, user interactions and rover scenarios. |
-| [Software requirements - BJ-SRS-001](docs/engineering/BJ-SRS-001_Software_Requirements_Specification.pdf) | Identified requirements and their verification methods. |
-| [Interface control document - BJ-ICD-001](docs/engineering/BJ-ICD-001_Interface_Control_Document.pdf) | Messages, services, protocols, units and interfaces. |
-| [Hazard analysis and software FMEA - BJ-HAZ-001](docs/engineering/BJ-HAZ-001_Hazard_Analysis_and_Software_FMEA.pdf) | Hazards, failure modes and the controls used to contain them. |
-| [Verification and validation plan - BJ-VVP-001](docs/engineering/BJ-VVP-001_Verification_and_Validation_Plan.pdf) | Test procedures and acceptance criteria. |
-| [Software development plan - BJ-SDP-001](docs/engineering/BJ-SDP-001_Software_Development_Plan.pdf) | Development process, change control and quality checks. |
-| [Anomaly log - BJ-ANM-001](docs/engineering/BJ-ANM-001_Anomaly_Log.pdf) | Recorded observations, investigations and corrective changes. |
+| Manual | Formats | Contents |
+|---|---|---|
+| Software reference manual - BJ-SRM-001 | [Markdown](docs/engineering/BJ-SRM-001/BJ-SRM-001_Software_Reference_Manual.md) · [PDF](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) | Packages, nodes, topics, parameters, frames and state machines. |
+| Concept of operations - BJ-CON-001 | [Markdown](docs/engineering/BJ-CON-001/BJ-CON-001_Concept_of_Operations.md) · [PDF](docs/engineering/BJ-CON-001_Concept_of_Operations.pdf) | Operating modes, user interactions and rover scenarios. |
+| Software requirements - BJ-SRS-001 | [Markdown](docs/engineering/BJ-SRS-001/BJ-SRS-001_Software_Requirements_Specification.md) · [PDF](docs/engineering/BJ-SRS-001_Software_Requirements_Specification.pdf) | Identified requirements and their verification methods. |
+| Interface control document - BJ-ICD-001 | [Markdown](docs/engineering/BJ-ICD-001/BJ-ICD-001_Interface_Control_Document.md) · [PDF](docs/engineering/BJ-ICD-001_Interface_Control_Document.pdf) | Messages, services, protocols, units and interfaces. |
+| Hazard analysis and software FMEA - BJ-HAZ-001 | [Markdown](docs/engineering/BJ-HAZ-001/BJ-HAZ-001_Hazard_Analysis_and_Software_FMEA.md) · [PDF](docs/engineering/BJ-HAZ-001_Hazard_Analysis_and_Software_FMEA.pdf) | Hazards, failure modes and the controls used to contain them. |
+| Verification and validation plan - BJ-VVP-001 | [Markdown](docs/engineering/BJ-VVP-001/BJ-VVP-001_Verification_and_Validation_Plan.md) · [PDF](docs/engineering/BJ-VVP-001_Verification_and_Validation_Plan.pdf) | Test procedures and acceptance criteria. |
+| Software development plan - BJ-SDP-001 | [Markdown](docs/engineering/BJ-SDP-001/BJ-SDP-001_Software_Development_Plan.md) · [PDF](docs/engineering/BJ-SDP-001_Software_Development_Plan.pdf) | Development process, change control and quality checks. |
+| Anomaly log - BJ-ANM-001 | [Markdown](docs/engineering/BJ-ANM-001/BJ-ANM-001_Anomaly_Log.md) · [PDF](docs/engineering/BJ-ANM-001_Anomaly_Log.pdf) | Recorded observations, investigations and corrective changes. |
 
 ## Quality of the ROS 2 packages (REP 2004)
 
@@ -121,7 +125,7 @@ The four packages are at version 0.9.0 and claim **Quality Level 4**. REP 2004 a
 | 4.v Style and static analysis | Level 1 | Level 3 | Level 3 | Level 2 |
 | 5.i ROS dependencies | Level 3 | Level 1 | Level 3 | Level 3 |
 | 5.iii Other dependencies | Level 3 | Level 1 | Level 1 | Level 3 |
-| 6 Platforms | Level 2, the Linux devices of the rover apart | Level 1: built on the three tier 1 platforms | Level 1: built on the three tier 1 platforms | not yet Level 4: the launch is tested on two of the three tier 1 platforms |
+| 6 Platforms | Level 2, the Linux devices of the rover apart | Level 1: built on the three tier 1 platforms | Level 1: built on the three tier 1 platforms | Linux launch tested; Windows build, model and launch-argument checks passed; full Windows launch not exercised |
 | 7 Security | Level 2 | Level 2 | Level 2 | Level 2 |
 
 Declarations: [blackjack_base](ros2_ws/src/blackjack_base/QUALITY_DECLARATION.md), [blackjack_interfaces](ros2_ws/src/blackjack_interfaces/QUALITY_DECLARATION.md), [blackjack_description](ros2_ws/src/blackjack_description/QUALITY_DECLARATION.md), [blackjack_bringup](ros2_ws/src/blackjack_bringup/QUALITY_DECLARATION.md).

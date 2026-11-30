@@ -4,8 +4,8 @@
 |---|---|
 | Document | BJ-SRS-001 |
 | Title | Blackjack Rover - Software Requirements Specification of the base and console software |
-| Revision | 1.2.3 |
-| Date | 2026-11-28 |
+| Revision | 1.2.4 |
+| Date | 2026-11-30 |
 | Status | APPROVED, baseline |
 | Prepared by | AI agent of the project, on the direction of Alessandro Pistella |
 | Approved by | Alessandro Pistella, 2026-11-28, with the corrections of the independent review BJ-RVW-001 applied on his delegation |
@@ -24,6 +24,7 @@
 | 1.2.1 | 2026-11-28 | Angular hard limit from 2.0 to 5.8 rad/s (DRV-003, DRV-012 and, through DRV-012, SAF-018 and PAD), after decision D-132 of the owner at the bench: at 2.0 rad/s a track runs at 0.17 m/s, under the step of 0.19 m/s of the speed measure of the base, and the tracks jerk. 5.8 rad/s is a spin on the spot with both tracks at their limit of 0.50 m/s. Linear and track limits unchanged: they are the range of the base. |
 | 1.2.2 | 2026-11-28 | PAD-017 added and PAD-004 changed, after decision D-134 of the owner at the bench: the arm button releases the stop latch and arms, so that the rover can be armed again from the gamepad alone. |
 | 1.2.3 | 2026-11-28 | PAD-018 added, after decision D-135 of the owner at the bench: an armed gamepad left alone for 60 s is disarmed. |
+| 1.2.4 | 2026-11-30 | Clarify assumption A4 to match the existing console clock-offset implementation and BJ-ICD-001 chapter 6; update the count to 149 software requirements, including PAD-017 and PAD-018. No requirement, algorithm or acceptance threshold changed. |
 
 ## 1. Purpose and scope
 
@@ -96,7 +97,7 @@ Assumptions and dependencies:
 | A1 | The base runs firmware 0.96 and behaves as recorded in EV-1: feedback every 50 ms on request, own time-out of about 3 s, stop not latched |
 | A2 | The router of the board gives a method to one provider at a time (EV-1) |
 | A3 | The rover runs on the private network of the bench; one rover per DDS domain |
-| A4 | No publisher of stamped commands runs on a machine whose clock is not synchronised with the board; the console does not stamp (BJ-ICD-001 chapter 6) |
+| A4 | Stamped velocity commands use the board's time basis. External publishers must provide compatible timestamps. The console estimates the offset from timestamps received from the board and stamps its commands with that estimate; before the first board timestamp it sends no velocity command (BJ-ICD-001 chapter 6). |
 | A5 | The two processors share the board and its supply: a loss of supply resets both (BJ-HAZ-001 chapter 6) |
 
 ## 6. Requirements
@@ -363,7 +364,7 @@ The table of hazards against requirements is in BJ-HAZ-001 chapter 4. The tracea
 
 ## 9. Count
 
-147 requirements: LNK 14, DRV 14, ODO 21, SAF 22, LOG 8, DIA 6, LCM 13, MCU 4, CON 12, DEP 11, QLT 6, PAD 16.
+149 software requirements: LNK 14, DRV 14, ODO 21, SAF 22, LOG 8, DIA 6, LCM 13, MCU 4, CON 12, DEP 11, QLT 6, PAD 18. The traceability gate also checks 7 process requirements from BJ-SDP-001, for 156 requirements in total.
 
 ## Annex A. Parents cited
 
