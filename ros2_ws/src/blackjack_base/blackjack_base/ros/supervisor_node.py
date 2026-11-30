@@ -17,6 +17,7 @@ Topic
     supervisor/state   mode of the supervisor and state of every node, latched
 """
 
+import time
 from typing import Any
 
 from lifecycle_msgs.msg import Transition
@@ -38,6 +39,7 @@ TRANSITIONS = {
     'deactivate': Transition.TRANSITION_DEACTIVATE,
 }
 STATE_AGE_LIMIT_S = 2.0  # an answer older than this is taken as unknown
+STATE_QUERY_TIMEOUT_S = 2.0  # a lost read must not block subsequent polls (LCM-003)
 
 
 class SupervisorNode(Node):
@@ -61,7 +63,8 @@ class SupervisorNode(Node):
             name: self.create_client(ChangeState, name + '/change_state') for name in names
         }
         self._states: dict[str, tuple[str, float]] = {}  # label and time of the answer
-        self._asking: set[str] = set()
+        self._asking: dict[str, tuple[Any, float]] = {}  # future and monotonic send time
+        self._query_clock = time.monotonic
         self._told = ''
         self._state = self.create_publisher(String, '~/state', latched())
         self.create_service(Trigger, '~/restart_failed', self._on_restart)
@@ -87,10 +90,18 @@ class SupervisorNode(Node):
 
     def _step(self) -> None:
         """Ask the states, run the rule, ask the transition it returns, tell the state."""
+        query_now = self._query_clock()
         for name, client in self._get.items():
+            pending = self._asking.get(name)
+            if pending is not None and query_now - pending[1] >= STATE_QUERY_TIMEOUT_S:
+                # Invalidate before cancel: cancellation may invoke the callback.
+                self._asking.pop(name)
+                client.remove_pending_request(pending[0])
+                pending[0].cancel()
             if name not in self._asking and client.service_is_ready():
-                self._asking.add(name)
                 future = client.call_async(GetState.Request())
+                # Register first: an already completed future can call back at once.
+                self._asking[name] = (future, query_now)
                 future.add_done_callback(lambda done, node=name: self._on_state(node, done))
         states = self._known_states()
         request = self.rule.step(self._now(), states)
@@ -109,8 +120,11 @@ class SupervisorNode(Node):
 
     def _on_state(self, name: str, future: Any) -> None:
         """Take the answer of a get_state request."""
-        self._asking.discard(name)
-        result = future.result() if future.exception() is None else None
+        pending = self._asking.get(name)
+        if pending is None or pending[0] is not future:
+            return  # a late callback cannot retire a newer query or overwrite its state
+        self._asking.pop(name)
+        result = future.result() if not future.cancelled() and future.exception() is None else None
         if result is not None:
             self._states[name] = (result.current_state.label, self._now())
 

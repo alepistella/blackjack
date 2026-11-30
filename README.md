@@ -18,9 +18,9 @@ I chose the VENTUNO Q for its compute and software ecosystem, then designed the 
 
 A controlled path from the App Lab console to the drivetrain: four ROS 2 Jazzy packages, a supervisor and microcontroller firmware 0.6.2. The supervisor hands link ownership between the console and ROS 2; tests exercise normal operation, lost feedback, a silent sketch and low battery.
 
-**11 quality-gate steps passed · 236 tests passed in the ROS 2 image · 92% combined line and branch coverage for `blackjack_base`.** One test skipped in the ROS image passes in the full-tree gate. All four packages declare **REP 2004 Quality Level 4**.
+**11 quality-gate steps passed · 240 tests passed in the ROS 2 image · 92% combined line and branch coverage for `blackjack_base`.** One test skipped in the ROS image passes in the full-tree gate. All four packages declare **REP 2004 Quality Level 4**.
 
-The release is deployed on the VENTUNO Q, with startup, configuration, health reporting and matrix operation checked on board.
+The VENTUNO Q bench checks cover startup, configuration, health reporting and matrix operation with firmware 0.6.2 and the App Lab console.
 
 [Explore the driver and tests](ros2_ws/src/blackjack_base/) · [Console and firmware](apps/blackjack-console/) · [Repeat the checks](CONTRIBUTING.md) · [Engineering manuals](#engineering-manuals)
 

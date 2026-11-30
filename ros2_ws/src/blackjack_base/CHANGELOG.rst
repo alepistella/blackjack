@@ -2,10 +2,11 @@
 Changelog for package blackjack_base
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.9.0 (2026-11-29)
+0.9.0 (2026-11-30)
 ------------------
 * Last version before the first stable one: the functions of BJ-SRM-001, verified by the automatic tests and on the stand. Version 1.0.0 follows the test on the floor
 * A stop goes before every line that waits in the channel: the stop of the base, zero speed after a motion and the last zero of a stop are sent first and the waiting lines are dropped (BJ-ANM-001, ANM-012)
+* Lifecycle state reads recover after a lost reply using a 2 s monotonic deadline; stale callbacks cannot replace a newer state (BJ-ANM-001, ANM-013)
 * System tests on ROS 2 against the simulated base: gamepad, supervisor, faults of the link, whole launch, health check
 * Tests of the machines and of the models run on Windows; the tests of the Linux devices are not collected there
 * Coverage of the package measured in the test image at every run of the continuous integration
