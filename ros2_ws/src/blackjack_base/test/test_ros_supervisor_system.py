@@ -93,8 +93,9 @@ def test_the_supervisor_brings_the_nodes_to_active_in_their_order(
     assert asked.index('asking mcu to activate') < asked.index('asking base_driver to configure')
     assert system.spin(8.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    system.drive(0.3, 0.0, 1.0)
-    assert {'T': 13, 'X': 0.3, 'Z': 0.0} in system.sim.to_base
+    assert system.drive_until(
+        0.3, 0.0, lambda: {'T': 13, 'X': 0.3, 'Z': 0.0} in system.sim.to_base
+    )
 
 
 @pytest.mark.req('BJ-SRS-LCM-004', 'BJ-SRS-LCM-007')
@@ -122,7 +123,8 @@ def test_the_link_is_released_kept_free_and_taken_again(system: SupervisedSystem
     assert system.trigger('release_link').success
     released = 'mode RELEASED; mcu inactive, base_driver inactive'
     assert system.spin(15.0, lambda: system.told().startswith(released)), system.told()
-    before = len(system.sim.to_base)
+    system.sim.to_base.clear()  # diagnostic history is bounded; begin this phase at zero
+    before = 0
     system.spin(3.0)
     assert system.told().startswith(released)
     system.drive(0.3, 0.0, 0.6)
@@ -131,8 +133,9 @@ def test_the_link_is_released_kept_free_and_taken_again(system: SupervisedSystem
     assert system.spin(20.0, system.all_active), system.told()
     assert system.spin(8.0, lambda: system.process.driver.machine.is_operational())
     system.spin(0.3)
-    system.drive(0.3, 0.0, 1.0)
-    assert {'T': 13, 'X': 0.3, 'Z': 0.0} in system.sim.to_base[before:]
+    assert system.drive_until(
+        0.3, 0.0, lambda: {'T': 13, 'X': 0.3, 'Z': 0.0} in system.sim.to_base[before:]
+    )
 
 
 @pytest.mark.req('BJ-SRS-LCM-012')
