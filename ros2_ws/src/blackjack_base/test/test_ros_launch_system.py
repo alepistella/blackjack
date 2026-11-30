@@ -140,17 +140,26 @@ class LaunchedRobot:
 
     def close(self) -> None:
         """Stop the robot as an operator stops it, and wait for its end."""
-        os.killpg(self.process.pid, signal.SIGINT)
         try:
-            self.process.wait(timeout=30)
-        except subprocess.TimeoutExpired:
-            os.killpg(self.process.pid, signal.SIGKILL)
-            self.process.wait(timeout=10)
-        self.launch_log.seek(0)
-        print(self.launch_log.read())
-        self.launch_log.close()
-        self.executor.remove_node(self.observer)
-        self.observer.destroy_node()
+            try:
+                os.killpg(self.process.pid, signal.SIGINT)
+            except ProcessLookupError:
+                pass  # an unsuccessful launch may already have exited
+            try:
+                self.process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(self.process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                self.process.wait(timeout=10)
+        finally:
+            # Preserve diagnostics even if startup failed or termination timed out.
+            self.launch_log.seek(0)
+            print(self.launch_log.read())
+            self.launch_log.close()
+            self.executor.remove_node(self.observer)
+            self.observer.destroy_node()
 
 
 @pytest.fixture(scope='module', autouse=True)
