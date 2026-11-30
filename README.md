@@ -78,6 +78,21 @@ Each deliverable has a reference appropriate to its discipline. Before release, 
 
 The engineering record distinguishes manufacturer data, CAD measurements, calculations and physical test results. I set the requirements, make the engineering decisions and review releases. I use AI tools to assist with modelling, analysis and documentation.
 
+## Engineering manuals
+
+The public manuals connect the rover's requirements, interfaces, implementation and verification. Each link opens the PDF edition; the Markdown sources are available in [docs/engineering](docs/engineering/).
+
+| Manual | Contents |
+|---|---|
+| [Software reference manual - BJ-SRM-001](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) | Packages, nodes, topics, parameters, frames and state machines. |
+| [Concept of operations - BJ-CON-001](docs/engineering/BJ-CON-001_Concept_of_Operations.pdf) | Operating modes, user interactions and rover scenarios. |
+| [Software requirements - BJ-SRS-001](docs/engineering/BJ-SRS-001_Software_Requirements_Specification.pdf) | Identified requirements and their verification methods. |
+| [Interface control document - BJ-ICD-001](docs/engineering/BJ-ICD-001_Interface_Control_Document.pdf) | Messages, services, protocols, units and interfaces. |
+| [Hazard analysis and software FMEA - BJ-HAZ-001](docs/engineering/BJ-HAZ-001_Hazard_Analysis_and_Software_FMEA.pdf) | Hazards, failure modes and the controls used to contain them. |
+| [Verification and validation plan - BJ-VVP-001](docs/engineering/BJ-VVP-001_Verification_and_Validation_Plan.pdf) | Test procedures and acceptance criteria. |
+| [Software development plan - BJ-SDP-001](docs/engineering/BJ-SDP-001_Software_Development_Plan.pdf) | Development process, change control and quality checks. |
+| [Anomaly log - BJ-ANM-001](docs/engineering/BJ-ANM-001_Anomaly_Log.pdf) | Recorded observations, investigations and corrective changes. |
+
 ## Quality of the ROS 2 packages (REP 2004)
 
 The four packages are at version 0.9.0 and claim **Quality Level 4**. REP 2004 asks for a stable version from Level 3 upwards; version 1.0.0 follows the test of the rover on the floor. The table tells, for each requirement of REP 2004, the highest level whose text each package satisfies today. The reasons, row by row, are in the quality declaration of each package.
