@@ -146,9 +146,14 @@ jobs:
         with:
           fetch-depth: 0
       - name: every commit of the change request is signed off
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           missing=0
-          for commit in $(git rev-list "origin/${{ github.base_ref }}..HEAD"); do
+          # Check contributor commits, not the unsigned merge commit GitHub
+          # creates for testing a pull request against its base.
+          for commit in $(git rev-list "$PR_BASE_SHA..$PR_HEAD_SHA"); do
             if ! git log -1 --format=%B "$commit" | grep -q '^Signed-off-by: '; then
               echo "no Signed-off-by line: $(git log -1 --format='%h %s' "$commit")"
               missing=1
