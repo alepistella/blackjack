@@ -4,7 +4,7 @@
 |---|---|
 | Document | BJ-ANM-001 |
 | Title | Blackjack Rover - Anomalies seen on the bench and in the tests |
-| Revision | 1.2.1 |
+| Revision | 1.2.2 |
 | Date | 2026-11-30 |
 | Status | OPEN LOG, updated at every campaign |
 | Prepared by | AI agent of the project, on the direction of Alessandro Pistella |
@@ -18,6 +18,7 @@
 | 1.1.0 | 2026-11-28 | ANM-007 and ANM-008, found while writing the tests of work packages 3 and 4 |
 | 1.2.0 | 2026-11-29 | ANM-009 to ANM-011, found while writing the tests of the eleven requirements that had none; ANM-012, found by the run of the tests on Windows |
 | 1.2.1 | 2026-11-30 | ANM-011: firmware 0.6.2 loaded and visual inspection of the matrix completed, confirmed by the project owner. Animation timing remains supported by the host tests. |
+| 1.2.2 | 2026-11-30 | ANM-013: a lost lifecycle state reply can hold startup; bounded state reads and stale-callback protection verified by deterministic regression. |
 
 ## 1. Rules
 
@@ -39,3 +40,4 @@ An anomaly is anything observed that the specification or the design does not ex
 | ANM-010 | 2026-11-29 | test of BJ-SRS-SAF-012 (page of the console) | the page attempted no stop when it was closed while it commanded a motion: the rover stopped only by the time-out of the driver | H-07 | CLOSED | the page sends a stop on the event `pagehide` when a motion is in force; test `a page that is closed while it drives attempts a stop at once` |
 | ANM-011 | 2026-11-29 | test of BJ-SRS-MCU-004 (sketch on the host) | animation pulse drew a frame every 30 ms where the requirement asks for 20 ms at most, and the other animations every 70 ms in place of 60 ms: the frame was drawn one call of the machine (10 ms) after it was due | none | CLOSED in the software; firmware 0.6.2 loaded; matrix checked visually | the machine leaves IDLE one call before the frame is due and counts the periods from the due time; test `pulse_breathes_between_40_and_100_percent_in_64_steps_per_level_a_frame_every_20_ms`. Firmware 0.6.2 was loaded on the board and the matrix was checked visually; the visual check was confirmed by the project owner. Frame timing is verified by the host test |
 | ANM-012 | 2026-11-29 | test of the stop on the simulated base, run on Windows in the continuous integration, where the clock moves in steps of 16 ms and the channel manager sends about 30 lines a second | after the stop latch was set the simulated base went on for more than 0.3 s at 0.3 m/s: the stop command of the driver waited in the queue of the channel behind the velocity lines not yet sent. On the board the channel is faster than the commands and the queue stays empty, but a slow router would give the same delay | H-04 | CLOSED | the stop of the base, zero speed after a motion and the last zero of a stop go before every line that waits, and the lines that wait are dropped (`send_first` of the channel user); tests `test_the_stop_does_not_wait_behind_the_commands_that_wait_in_the_channel`, `test_zero_after_a_motion_does_not_wait_behind_the_motion_lines_in_the_channel`. The sketch has the same property by its own latch: it relays no motion line while the latch is set |
+| ANM-013 | 2026-11-30 | Linux launch test in continuous integration | a lost lifecycle state reply can leave the supervisor polling slot occupied and the node reported as unknown; the launch log also recorded a service-response timeout, without identifying its request | H-09 | CLOSED | state reads expire after 2 s on a monotonic clock, retire the pending client entry and ignore old callbacks. Four controlled regression cases cover loss/recovery, a late stale state, a failed reply and immediate completion. Existing lifecycle transitions and safety thresholds unchanged (LCM-003) |

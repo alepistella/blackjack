@@ -4,7 +4,7 @@
 |---|---|
 | Document | BJ-SRM-001 |
 | Title | Blackjack Rover - Software reference manual of the base and console software |
-| Revision | 0.2.2 |
+| Revision | 0.2.3 |
 | Date | 2026-11-30 |
 | Status | DRAFT |
 | Prepared by | AI agent of the project, on the direction of Alessandro Pistella |
@@ -19,6 +19,7 @@
 | 0.2.0 | 2026-11-29 | Chapters 13 to 15 added: public interface and version policy, features with the tests that cover them (generated), platforms and dependencies. Known limits brought up to date. |
 | 0.2.1 | 2026-11-30 | Chapter 15.1: what was seen on Windows with ROS 2 Jazzy in the continuous integration (build of the four packages, tests of the nodes). Known limits corrected to match. |
 | 0.2.2 | 2026-11-30 | Align the firmware and console release check with the recorded 0.6.2 deployment and the confirmed visual matrix check; distinguish these from the remaining motion and floor tests. |
+| 0.2.3 | 2026-11-30 | LCM-003: bounded lifecycle state reads, recovery after a lost reply and rejection of stale callbacks; deterministic fault-injection tests added. |
 
 ## 1. Purpose and reader
 
@@ -65,7 +66,7 @@ The rover is a tracked base (Waveshare UGV02, with its own controller and firmwa
 
 Two rules explain most of the design. A protection lives in the lowest layer that can act: the sketch stops the rover when Linux is silent for 1.0 s, whatever Linux thinks. And every unit of the software that follows a physical thing is a state machine with the same numbering of states on both processors, run by a ticker that never waits.
 
-The managed nodes `base_driver` and `mcu` follow the lifecycle of ROS 2 (unconfigured, inactive, active); the node `supervisor` brings them up, restarts them within a budget and reports the mode of the system.
+The managed nodes `base_driver` and `mcu` follow the lifecycle of ROS 2 (unconfigured, inactive, active); the node `supervisor` brings them up, restarts them within a budget and reports the mode of the system. State reads use a 2 s monotonic deadline: an unanswered read is retired and polled again, and only the current request can update the observed state. Lifecycle transition decisions and their existing restart budget are unchanged. Recovery is verified with controlled lost replies, late results and immediate completion in the automated ROS 2 tests.
 
 ## 4. Packages
 

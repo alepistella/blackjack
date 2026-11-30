@@ -9,6 +9,7 @@ simulated base. They need ROS 2: they run in the container of the project and
 are skipped on a host with no ROS.
 """
 
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -17,6 +18,7 @@ rclpy = pytest.importorskip('rclpy')
 
 from rclpy.lifecycle import TransitionCallbackReturn  # noqa: E402, I100
 from rclpy.parameter import Parameter  # noqa: E402
+from rclpy.task import Future  # noqa: E402
 from std_msgs.msg import String  # noqa: E402
 from std_srvs.srv import Trigger  # noqa: E402
 from test_ros_hardware_process import ROS_ARGUMENTS  # noqa: E402, I100
@@ -150,3 +152,119 @@ def test_started_released_the_supervisor_leaves_the_link_alone() -> None:
         assert system.spin(20.0, system.all_active), system.told()
     finally:
         system.close()
+
+
+class DeferredStateClient:
+    """A lifecycle state client whose replies are controlled by the test."""
+
+    def __init__(self) -> None:
+        self.requests: list[Any] = []
+        self.retired: list[Any] = []
+
+    def service_is_ready(self) -> bool:
+        """Keep the service available while a response can still be lost."""
+        return True
+
+    def call_async(self, request: Any) -> Any:
+        """Record an unanswered request without sending it through DDS."""
+        future = Future()
+        self.requests.append(future)
+        return future
+
+    def remove_pending_request(self, future: Any) -> None:
+        """Record removal from the client pending-request table."""
+        self.retired.append(future)
+
+
+def controlled_queries(
+    system: SupervisedSystem, monkeypatch: pytest.MonkeyPatch
+) -> tuple[Any, list[float], dict[str, DeferredStateClient]]:
+    """Replace only state-query clients and the clock; keep the real node methods."""
+    node = system.supervisor
+    now = [100.0]
+    clients = {name: DeferredStateClient() for name in node.rule.nodes}
+    monkeypatch.setattr(node, '_get', clients)
+    monkeypatch.setattr(node, '_now', lambda: now[0])
+    monkeypatch.setattr(node, '_query_clock', lambda: now[0])
+    monkeypatch.setattr(node.rule, 'step', lambda current, states: None)
+    return node, now, clients
+
+
+@pytest.mark.req('BJ-SRS-LCM-003')
+def test_a_lost_state_query_expires_and_the_next_reply_restores_the_state(
+    system: SupervisedSystem, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A pending read is bounded; its replacement can restore an observed active state."""
+    node, now, clients = controlled_queries(system, monkeypatch)
+    client = clients['mcu']
+    node._step()
+    lost = client.requests[0]
+    now[0] += 1.0
+    node._step()
+    assert len(client.requests) == 1  # no duplicate while the first read is within its budget
+    now[0] += 1.1
+    node._step()
+    assert len(client.requests) == 2
+    assert client.retired == [lost] and lost.cancelled()
+    client.requests[-1].set_result(SimpleNamespace(current_state=SimpleNamespace(label='active')))
+    assert node._known_states()['mcu'] == 'active'
+    node._step()
+    assert len(client.requests) == 3  # normal polling continues after successful recovery
+
+
+@pytest.mark.req('BJ-SRS-LCM-003')
+def test_an_expired_state_query_cannot_replace_a_new_request_or_its_result(
+    system: SupervisedSystem, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An already queued callback from an expired request cannot disturb the next read."""
+    node, now, clients = controlled_queries(system, monkeypatch)
+    client = clients['mcu']
+    node._step()
+    expired = client.requests[0]
+    now[0] += 2.1
+    node._step()
+    replacement = client.requests[-1]
+    expired.set_result(SimpleNamespace(current_state=SimpleNamespace(label='unconfigured')))
+    node._on_state('mcu', expired)  # simulate a callback already queued before retirement
+    assert node._asking['mcu'][0] is replacement
+    node._step()
+    assert len(client.requests) == 2  # the replacement is still in flight
+    replacement.set_result(SimpleNamespace(current_state=SimpleNamespace(label='inactive')))
+    node._on_state('mcu', expired)
+    assert node._known_states()['mcu'] == 'inactive'
+
+
+@pytest.mark.req('BJ-SRS-LCM-003')
+def test_a_failed_state_query_does_not_prevent_the_next_poll(
+    system: SupervisedSystem, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A completed read exception clears its slot and the next answer is accepted."""
+    node, now, clients = controlled_queries(system, monkeypatch)
+    client = clients['mcu']
+    node._step()
+    client.requests[0].set_exception(RuntimeError('state reply unavailable'))
+    assert node._known_states()['mcu'] is None
+    now[0] += 0.5
+    node._step()
+    assert len(client.requests) == 2
+    client.requests[-1].set_result(SimpleNamespace(current_state=SimpleNamespace(label='active')))
+    assert node._known_states()['mcu'] == 'active'
+
+
+@pytest.mark.req('BJ-SRS-LCM-003')
+def test_an_immediately_completed_state_query_is_registered_before_its_callback(
+    system: SupervisedSystem, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An immediate reply is accepted without leaving a phantom pending request."""
+    node, now, clients = controlled_queries(system, monkeypatch)
+
+    def immediate(request: Any) -> Any:
+        future = Future()
+        future.set_result(SimpleNamespace(current_state=SimpleNamespace(label='active')))
+        return future
+
+    for client in clients.values():
+        monkeypatch.setattr(client, 'call_async', immediate)
+    node._step()
+    assert node._known_states() == {'mcu': 'active', 'base_driver': 'active'}
+    assert not node._asking

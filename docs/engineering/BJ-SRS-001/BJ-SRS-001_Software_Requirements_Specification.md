@@ -4,7 +4,7 @@
 |---|---|
 | Document | BJ-SRS-001 |
 | Title | Blackjack Rover - Software Requirements Specification of the base and console software |
-| Revision | 1.2.4 |
+| Revision | 1.2.5 |
 | Date | 2026-11-30 |
 | Status | APPROVED, baseline |
 | Prepared by | AI agent of the project, on the direction of Alessandro Pistella |
@@ -25,6 +25,7 @@
 | 1.2.2 | 2026-11-28 | PAD-017 added and PAD-004 changed, after decision D-134 of the owner at the bench: the arm button releases the stop latch and arms, so that the rover can be armed again from the gamepad alone. |
 | 1.2.3 | 2026-11-28 | PAD-018 added, after decision D-135 of the owner at the bench: an armed gamepad left alone for 60 s is disarmed. |
 | 1.2.4 | 2026-11-30 | Clarify assumption A4 to match the existing console clock-offset implementation and BJ-ICD-001 chapter 6; update the count to 149 software requirements, including PAD-017 and PAD-018. No requirement, algorithm or acceptance threshold changed. |
+| 1.2.5 | 2026-11-30 | LCM-003: state-query requests expire after 2 s and polling resumes after a lost reply; stale callbacks cannot replace newer observations. Added after the public/private CI launch investigation. |
 
 ## 1. Purpose and scope
 
@@ -223,7 +224,7 @@ Assumptions and dependencies:
 |---|---|---|---|
 | BJ-SRS-LCM-001 | The nodes `base_driver` and `mcu` shall be ROS 2 managed nodes. | D-120 | T |
 | BJ-SRS-LCM-002 | Configure shall read the parameters and create the machines, without taking the link. | D-118 | T |
-| BJ-SRS-LCM-003 | A supervisor shall bring the managed nodes to active at start, `mcu` before `base_driver`, without operator action. | H-09, S1 | T |
+| BJ-SRS-LCM-003 | A supervisor shall bring the managed nodes to active at start, `mcu` before `base_driver`, without operator action. A state-query request with no reply shall expire after 2 s and be polled again; a reply from an expired request shall not replace a newer state or request. | H-09, S1 | T |
 | BJ-SRS-LCM-004 | When a managed node leaves the active state without a request, the supervisor shall bring it back to active at most 3 times in 60 s, entering LOCKOUT after that until an operator releases it. | D-118 | T |
 | BJ-SRS-LCM-005 | When the hardware process dies, it shall be started again automatically, the system being operational again within 20 s (TBC). | H-05 | D |
 | BJ-SRS-LCM-006 | The system shall be operational within 30 s from the start of the container, with the image already on the board (TBC). | REQ-SW-006, S1 | D |
