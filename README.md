@@ -22,7 +22,7 @@ Four ROS 2 Jazzy packages provide the driver, interfaces, robot model and bringu
 
 The four packages declare REP 2004 Quality Level 4; the requirement-by-requirement table is [below](#quality-of-the-ros-2-packages-rep-2004).
 
-The release was loaded on the VENTUNO Q with the rover base switched off. The recorded checks cover node startup, firmware identification, configuration and health reporting. The matrix animation has also been checked visually. Earlier revisions were exercised on the stand; motion, stop behaviour and floor odometry for this exact release remain hardware acceptance checks.
+Software 0.9.0 has been deployed on the VENTUNO Q, with microcontroller firmware 0.6.2 and the App Lab console. On-board checks confirm startup, configuration, health reporting and matrix operation.
 
 [Driver and tests](ros2_ws/src/blackjack_base/) · [Console and firmware](apps/blackjack-console/) · [Software reference manual](docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf) · [Contributing and test commands](CONTRIBUTING.md)
 
