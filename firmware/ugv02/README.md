@@ -53,6 +53,7 @@ From this directory, with Docker running:
 toolchain/setup.sh
 toolchain/fw selfcheck
 toolchain/fw build firmware/ROS_Driver toolchain/.out/release
+docker build --target test -t blackjack/ros-test:0.1.0 -f ../../ros2_ws/docker/Dockerfile ../../ros2_ws
 test/host/run_gate.sh
 python3 tools/check_trace.py ../../docs/engineering
 ```
