@@ -1,0 +1,24 @@
+Blackjack / recorded motion excerpts
+
+Hardware: Waveshare UGV02, one hard floor, terrain bank 0.
+Builds: WV 0.96 BJ 0.9.7, 0.9.8 and 0.9.9, as labelled per trace.
+Source channels: T1010 (windowed wheel speed and encoder counters),
+T1021 (completed leg), T1025 (calibration balance per leg).
+
+Time zero: last T1010 frame before the first wheel exceeds 0.005 m/s.
+Velocity: (wl + wr) / 2, in m/s.
+Distance: mean counter increment multiplied by the completed leg's
+mm / mean(nl, nr). This is encoder-derived travel, not an external ruler.
+The excerpts retain samples through 5.0 seconds of the first leg.
+
+The raw packet subsets use elapsed board time and relative encoder counts.
+No clock time, hostname, address, rearm key or private source path is included.
+
+The eight calibration rows are consecutive legs of four recorded cycles
+at 0.50 m/s. Forward and backward stored balances are read from the
+recorded summaries, not fitted to the floor reference.
+
+The start comparison changes both command shaping and gain scheduling.
+It describes those recorded configurations; it does not isolate one cause.
+The stopping comparison concerns normal calibration deceleration,
+not emergency stopping distance. All comparisons are individual runs.

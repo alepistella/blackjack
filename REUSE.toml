@@ -63,3 +63,68 @@ path = ["site/assets/images/qrb-supported-targets-000e897.jpg", "site/assets/dat
 precedence = "closest"
 SPDX-FileCopyrightText = ["2024 Qualcomm Innovation Center, Inc.", "GitHub interface: GitHub, Inc.", "2026 Alessandro Pistella (screen capture)"]
 SPDX-License-Identifier = "LicenseRef-Technical-Review-Capture"
+
+# New build-chapter implementation and recorded numerical excerpts.
+[[annotations]]
+path = ["site/assets/birth/*.js", "site/assets/birth/*.css"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alessandro Pistella"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["site/assets/birth/*.json", "site/assets/birth/*.jsonl", "site/assets/birth/*.csv", "site/assets/birth/*.svg"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alessandro Pistella"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["site/assets/birth/wheel-runs/*.json"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alessandro Pistella"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["site/assets/birth/*.jpg", "site/assets/birth/*.png", "site/assets/birth/*.mp4"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alessandro Pistella"
+SPDX-License-Identifier = "LicenseRef-Blackjack-AllRightsReserved"
+
+# Arduino board documentation derivative: attribution remains in the artwork and notice.
+[[annotations]]
+path = ["site/assets/birth/ventuno-interface-atlas.svg", "site/assets/birth/ventuno-interface-interactive.svg", "site/assets/birth/ventuno-interface-artwork-LICENSE.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Arduino", "2026 Alessandro Pistella (annotations)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Product photograph supplied as a reference; annotations are the author's work.
+[[annotations]]
+path = ["site/assets/birth/gamepad-front-reference.png", "site/assets/birth/gamepad-control-map.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Original product photograph: respective rights holder", "2026 Alessandro Pistella (layout annotations)"]
+SPDX-License-Identifier = "LicenseRef-Product-Reference"
+
+# Adafruit classic-font glyph data retains the supplied BSD notice.
+[[annotations]]
+path = ["site/assets/birth/adafruit-gfx-license.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2012 Adafruit Industries"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["site/assets/birth/oled-layout-data.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2012 Adafruit Industries (classic font)", "2026 Alessandro Pistella (layout and project artwork)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND BSD-3-Clause"
+
+# UGV02 combined firmware derives from the GPL-3.0 upstream distribution.
+[[annotations]]
+path = ["firmware/ugv02/firmware/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Waveshare and FT&WS (upstream source)", "2026 Alessandro Pistella (Blackjack additions)"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["firmware/ugv02/*.md", "firmware/ugv02/NOTICE", "firmware/ugv02/toolchain/README.md", "docs/engineering/BJ-F*/*.csv"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Alessandro Pistella"
+SPDX-License-Identifier = "CC-BY-4.0"

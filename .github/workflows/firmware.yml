@@ -1,0 +1,35 @@
+name: UGV02 firmware
+
+on:
+  pull_request:
+    paths: ['firmware/ugv02/**', 'docs/engineering/BJ-F*/**', '.github/workflows/firmware.yml']
+  push:
+    branches: [main]
+    paths: ['firmware/ugv02/**', 'docs/engineering/BJ-F*/**', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: ESP32 host tests and traceability
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the repository test environment
+        run: docker build --target test -t blackjack/ros-test:0.1.0 -f ros2_ws/docker/Dockerfile ros2_ws
+      - name: Logic, machines, emergency probes, format, lint and requirement trace
+        run: bash firmware/ugv02/test/host/run_gate.sh
+
+  build:
+    name: ESP32 pinned build and repeatability
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Check pinned versions and compare two complete firmware builds
+        working-directory: firmware/ugv02
+        run: toolchain/setup.sh

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "criterion": "Select untrimmed acquisitions whose nominal left/right encoder travel differs by at most 0.006 m; retain available curvature observations independently.",
+  "travel_difference_limit_m": 0.006,
+  "gyro_exclusion": "Gyro-derived curvature is omitted for acquisitions longer than 25 s by the source study analysis. Endpoint and gyro selections consequently differ.",
+  "sets": {
+    "curv_shift": {
+      "run_ids": [
+        "R05",
+        "R07",
+        "R08",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "n": 9,
+      "mean_m_inverse": 0.02819239377519113,
+      "sample_sd_m_inverse": 0.015129357907255232,
+      "formula": "2 * ((front_mm + rear_mm)/2000) / tape_m**2"
+    },
+    "curv_gyro": {
+      "run_ids": [
+        "R02",
+        "R03",
+        "R05",
+        "R08",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "n": 9,
+      "mean_m_inverse": 0.02924346204015393,
+      "sample_sd_m_inverse": 0.021175101830736117,
+      "formula": "heading_right_rad / counts_m"
+    }
+  }
+}

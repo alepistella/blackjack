@@ -246,5 +246,93 @@
     "updated": "2026-11-27",
     "navigation_label": "Thermal twin",
     "seo_title": "VENTUNO Q thermal twin: load, cooling and enclosure. | Blackjack"
+  },
+  {
+    "slug": "10-waveshare-ugv02-motion",
+    "title": "The UGV02, made ready for Blackjack.",
+    "date": "2026-12-13",
+    "category": "Firmware",
+    "status": "Firmware and recorded floor campaign",
+    "summary": "Four regulator inputs, configurable PID, retained terrain calibration, battery and energy reporting, and the measurements behind the controller.",
+    "tags": [
+      "Blackjack",
+      "Waveshare UGV02",
+      "Arduino VENTUNO Q"
+    ],
+    "body": "10-waveshare-ugv02-motion.html",
+    "draft": false,
+    "demo": false,
+    "notebook_order": 14,
+    "episode": 6,
+    "episode_note": "Integration and first-movement evidence: milestone 06, recorded ahead of its original slot.",
+    "chapter": "birth-2026-12",
+    "chapter_order": 0,
+    "episode_scope": ""
+  },
+  {
+    "slug": "11-ventuno-q-blackjack-console",
+    "title": "VENTUNO Q: one board, a working robot stack.",
+    "date": "2026-12-13",
+    "category": "Integration",
+    "status": "Bench-tested integration",
+    "summary": "App Lab and ROS 2 meet the real hardware: the Blackjack Console, explicit command ownership, local supervision and the interfaces for the next experiment.",
+    "tags": [
+      "Blackjack",
+      "Waveshare UGV02",
+      "Arduino VENTUNO Q"
+    ],
+    "body": "11-ventuno-q-blackjack-console.html",
+    "draft": false,
+    "demo": false,
+    "notebook_order": 13,
+    "episode": 6,
+    "episode_note": "Integration and first-movement evidence: milestone 06, recorded ahead of its original slot.",
+    "chapter": "birth-2026-12",
+    "chapter_order": 1,
+    "episode_scope": ""
+  },
+  {
+    "slug": "12-blackjack-in-the-metal",
+    "title": "Blackjack is born.",
+    "date": "2026-12-13",
+    "category": "Build",
+    "status": "Built and mounted",
+    "summary": "The cover is fitted, painted and mounted. The design studies, controller work and running Console now meet in the physical robot.",
+    "tags": [
+      "Blackjack",
+      "Waveshare UGV02",
+      "Arduino VENTUNO Q"
+    ],
+    "body": "12-blackjack-in-the-metal.html",
+    "draft": false,
+    "demo": false,
+    "notebook_order": 12,
+    "episode": 4,
+    "episode_note": "Mechanical fit and finishing: milestones 03-04.",
+    "chapter": "birth-2026-12",
+    "chapter_order": 2,
+    "episode_scope": ""
+  },
+  {
+    "slug": "13-driving-straight",
+    "title": "Dead or alive, you're going straight.",
+    "date": "2026-12-13",
+    "category": "Motion",
+    "status": "Recorded motion study",
+    "summary": "From motor response and encoder scale to gyro bias, directional learning and controlled floor trials: the motion study behind Blackjack.",
+    "tags": [
+      "Blackjack",
+      "Waveshare UGV02",
+      "Arduino VENTUNO Q"
+    ],
+    "body": "13-driving-straight.html",
+    "draft": false,
+    "demo": false,
+    "notebook_order": 11,
+    "episode": 6,
+    "episode_note": "Integration and first-movement evidence: milestone 06, recorded ahead of its original slot.",
+    "chapter": "birth-2026-12",
+    "chapter_order": 3,
+    "episode_scope": ""
   }
 ]

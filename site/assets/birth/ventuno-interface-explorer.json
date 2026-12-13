@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "groups": {
+    "control": {
+      "label": "Control",
+      "connectors": [
+        "uart",
+        "can",
+        "usb-a",
+        "power"
+      ]
+    },
+    "vision": {
+      "label": "Vision",
+      "connectors": [
+        "csi",
+        "usb-a",
+        "usb-c",
+        "hdmi",
+        "jmedia"
+      ]
+    },
+    "network": {
+      "label": "Network",
+      "connectors": [
+        "ethernet",
+        "wireless",
+        "usb-c"
+      ]
+    },
+    "expand": {
+      "label": "Expansion",
+      "connectors": [
+        "qwiic",
+        "hat",
+        "nvme",
+        "jmedia",
+        "jomega",
+        "jmisc"
+      ]
+    }
+  },
+  "ports": {
+    "uart": {
+      "label": "UNO UART / D0-D1",
+      "endpoint": "DIGITAL header: D0 / PB11 RX, D1 / PB10 TX",
+      "signals": "UART, 115200 baud, 8N1",
+      "owner": "STM32 / Serial1",
+      "today": "Used for the UGV02 command and feedback link.",
+      "example": "The working motion path in this chapter.",
+      "flow": [
+        "UGV02 UART",
+        "STM32 Serial1",
+        "Arduino Bridge",
+        "ROS base driver"
+      ],
+      "check": "Common ground, crossed TX/RX and the defined line protocol belong to this interface.",
+      "inventory_row": "mcu"
+    },
+    "can": {
+      "label": "CAN-FD terminal",
+      "endpoint": "Dedicated CAN terminal with an onboard physical transceiver",
+      "signals": "CAN-H / CAN-L; further raw CAN routes exist on UNO/JOMEGA",
+      "owner": "STM32 CAN controller",
+      "today": "The UGV02 is connected by UART in this build.",
+      "example": "Add a compatible CAN actuator or distributed controller.",
+      "flow": [
+        "CAN device",
+        "Onboard CAN PHY",
+        "MCU CAN driver",
+        "ROS interface"
+      ],
+      "check": "The dedicated terminal has a PHY; raw header routes require an external transceiver and the appropriate termination.",
+      "inventory_row": "can"
+    },
+    "usb-a": {
+      "label": "USB-A 3.0 / two sockets",
+      "endpoint": "Two physical USB 3.0 Type-A sockets",
+      "signals": "USB host data and peripheral power",
+      "owner": "Linux USB host",
+      "today": "The manual operator path uses a USB gamepad when connected.",
+      "example": "Attach a supported USB camera or depth sensor on an available USB route.",
+      "flow": [
+        "USB peripheral",
+        "Linux device driver",
+        "Camera or input node",
+        "ROS messages"
+      ],
+      "check": "Check the connected peripheral set, driver support, USB bandwidth and power budget; the two sockets are not both declared vacant.",
+      "inventory_row": "usb-a"
+    },
+    "power": {
+      "label": "DC input",
+      "endpoint": "Board DC barrel input",
+      "signals": "Power input, not a sensor-data interface",
+      "owner": "Board power distribution",
+      "today": "The DC input is used for the bench supply.",
+      "example": "Keep the compute supply path explicit when adding the rest of the rover loads.",
+      "flow": [
+        "DC supply",
+        "Board power input",
+        "Local power rails",
+        "Compute and MCU"
+      ],
+      "check": "The assembled supply path has its own verification under timeline milestone 05.",
+      "inventory_row": "power"
+    },
+    "csi": {
+      "label": "MIPI CSI / three connectors",
+      "endpoint": "J3_1 Camera 2, J3_2 Camera 0, J3_3 Camera 1",
+      "signals": "Three onboard MIPI CSI camera connectors",
+      "owner": "IQ8 camera/ISP path on Linux",
+      "today": "No CSI camera stream is used by this chapter's drive application.",
+      "example": "Choose a supported forward camera or multiple viewpoints for perception.",
+      "flow": [
+        "CSI camera",
+        "IQ8 camera / ISP",
+        "Linux capture",
+        "Perception / ROS"
+      ],
+      "check": "Two camera routes are also exposed through JMEDIA and multiplexed with onboard connectors. These are not five independent camera inputs; check the supported sensor and overlay.",
+      "inventory_row": "cameras"
+    },
+    "usb-c": {
+      "label": "USB-C / service and peripherals",
+      "endpoint": "One USB-C connector",
+      "signals": "Host/device roles, supported power arrangement and DisplayPort Alt Mode",
+      "owner": "Linux USB / display path",
+      "today": "A development and service route; the base uses the MCU UART.",
+      "example": "Use a supported USB peripheral or a wired operator display.",
+      "flow": [
+        "USB-C device",
+        "Selected USB / DP role",
+        "Linux driver",
+        "Application"
+      ],
+      "check": "Choose the intended role and power arrangement; USB, service and video roles must be planned with the connected hardware.",
+      "inventory_row": "usb-c"
+    },
+    "hdmi": {
+      "label": "HDMI / local display",
+      "endpoint": "Onboard HDMI connector",
+      "signals": "Display output via the DSI-to-HDMI bridge",
+      "owner": "Linux display path",
+      "today": "The Console is viewed in a remote browser.",
+      "example": "Put an operator screen at the bench or on the robot.",
+      "flow": [
+        "Linux display",
+        "DSI-to-HDMI bridge",
+        "HDMI monitor",
+        "Local operator view"
+      ],
+      "check": "HDMI and MIPI DSI on JMEDIA share routing. The active display route is an explicit choice.",
+      "inventory_row": "display"
+    },
+    "ethernet": {
+      "label": "Ethernet / 2.5 Gb RJ45",
+      "endpoint": "Onboard RJ45 Ethernet connector",
+      "signals": "Rated 2.5 Gbit/s wired Ethernet",
+      "owner": "Linux networking",
+      "today": "The UART remains the motor link; browser access does not use it as a network transport.",
+      "example": "Add a wired commissioning link or a compatible network sensor.",
+      "flow": [
+        "Ethernet device",
+        "Linux network interface",
+        "Driver or socket",
+        "ROS / application"
+      ],
+      "check": "2.5 Gbit/s is the interface rating, not a throughput result measured by this project.",
+      "inventory_row": "network"
+    },
+    "wireless": {
+      "label": "WiFi and Bluetooth",
+      "endpoint": "Onboard radio interfaces; badge identifies the route, not a connector position",
+      "signals": "WiFi 6 and Bluetooth 5.3",
+      "owner": "Linux networking and radio stack",
+      "today": "Wireless browser/development access; the controller described here uses USB.",
+      "example": "Keep remote supervision wireless while choosing a separate sensor-data route.",
+      "flow": [
+        "Remote client",
+        "Onboard radio",
+        "Linux service",
+        "Console / ROS gateway"
+      ],
+      "check": "The motor deadline stays at its defined control boundary even when browser or network responses arrive late.",
+      "inventory_row": "network"
+    },
+    "qwiic": {
+      "label": "Qwiic / MCU I2C",
+      "endpoint": "Four-pin Qwiic connector",
+      "signals": "3.3 V I2C connected to the MCU",
+      "owner": "STM32 / I2C",
+      "today": "Not required by the UART base-control path.",
+      "example": "Add a compatible Modulino node or an I2C environmental/range sensor.",
+      "flow": [
+        "Qwiic sensor",
+        "MCU I2C driver",
+        "Arduino Bridge",
+        "ROS sensor message"
+      ],
+      "check": "Select the MCU bus and device driver; confirm the 3.3 V interface and total power for the attached nodes.",
+      "inventory_row": "qwiic-hat"
+    },
+    "hat": {
+      "label": "40-pin HAT / Linux I/O",
+      "endpoint": "JHAT, 40-pin SBC-style header",
+      "signals": "MPU-side I2C, SPI, UART and GPIO routes at 3.3 V logic",
+      "owner": "IQ8 / Linux",
+      "today": "Not needed for the current rover serial connection.",
+      "example": "Use a compatible sensor HAT with a Linux driver and expose its readings to ROS.",
+      "flow": [
+        "Compatible HAT",
+        "MPU I/O / driver",
+        "Linux device",
+        "ROS sensor node"
+      ],
+      "check": "Match the accessory to the MPU pin functions, logic levels and its Linux driver requirements.",
+      "inventory_row": "qwiic-hat"
+    },
+    "nvme": {
+      "label": "M.2 NVMe / dataset storage",
+      "endpoint": "M.2 Key M 2230 slot",
+      "signals": "NVMe Gen.4 expansion, direct PCIe path from the compute module",
+      "owner": "IQ8 / Linux storage",
+      "today": "Linux and the application currently use onboard eMMC.",
+      "example": "Record image datasets or ROS bags to an added NVMe volume.",
+      "flow": [
+        "M.2 NVMe SSD",
+        "Linux block device",
+        "Mounted volume",
+        "Images / rosbag2"
+      ],
+      "check": "The documented M.2 route is for storage expansion and is non-bootable; choose the drive, mounting and power arrangement accordingly.",
+      "inventory_row": "storage"
+    },
+    "jmedia": {
+      "label": "JMEDIA / camera and display carrier",
+      "endpoint": "JMEDIA carrier header; separate route badge because this is not a top-view pin marker",
+      "signals": "MIPI CSI / DSI and their camera/display support signals",
+      "owner": "IQ8 media interfaces",
+      "today": "No media carrier is required by the current drive application.",
+      "example": "Attach a supported media carrier for cameras or a local display.",
+      "flow": [
+        "Media carrier",
+        "CSI / DSI routing",
+        "Linux capture / display",
+        "Perception / interface"
+      ],
+      "check": "Camera routes overlap the onboard CSI connectors; HDMI and JMEDIA DSI share routing. Plan the camera/display combination and overlays together.",
+      "inventory_row": "carriers"
+    },
+    "jomega": {
+      "label": "JOMEGA / integration carrier",
+      "endpoint": "JOMEGA carrier header; route badge rather than an invented top-view location",
+      "signals": "USB 3.0, raw CAN-FD, control/debug and power routes",
+      "owner": "Mixed domains, selected per signal",
+      "today": "The present base link uses the simpler UNO UART.",
+      "example": "Build a compatible carrier that brings a chosen USB or CAN route to the required connector.",
+      "flow": [
+        "Integration carrier",
+        "Selected signal domain",
+        "PHY / device driver",
+        "ROS component"
+      ],
+      "check": "Use the exact pinout: signal voltages and domains differ, and raw CAN routes need a PHY. Header signals are not additional populated USB sockets.",
+      "inventory_row": "carriers"
+    },
+    "jmisc": {
+      "label": "JMISC / audio and MCU expansion",
+      "endpoint": "JMISC carrier header; route badge rather than a top-view pin location",
+      "signals": "Audio-codec routes and MCU I/O including serial, I2C and GPIO",
+      "owner": "Audio path / STM32, according to signal",
+      "today": "Not part of this chapter's base-control application.",
+      "example": "Add a microphone/audio interface or route an additional MCU sensor through a carrier.",
+      "flow": [
+        "Audio / sensor carrier",
+        "Codec or MCU route",
+        "Linux or Bridge interface",
+        "Interaction node"
+      ],
+      "check": "Choose the audio or MCU signal group explicitly; the carrier pinout defines the electrical interface.",
+      "inventory_row": "carriers"
+    }
+  },
+  "basis": "Arduino ABX00181 datasheet sections2.2,9.3-9.10 and10; full pinout; actual UART relay and controller configuration. Future examples are implementation routes, not installed-peripheral claims."
+}

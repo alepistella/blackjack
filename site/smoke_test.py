@@ -14,7 +14,11 @@ with tempfile.TemporaryDirectory(prefix='blackjack-site-check-') as tmp:
     # Private working notes are excluded even if accidentally restored to the asset tree.
     (root/'assets/thermal-twin/original-model-readme.md').write_text('Private model-development notes.')
     postfile = root / 'content/posts.json'
-    posts = json.loads(postfile.read_text())
+    posts = [p for p in json.loads(postfile.read_text()) if p.get('chapter') != 'birth-2026-12']
+    # Exercise all historical publishing contracts without the new chapter fixture.
+    # The legacy fixture excludes the new chapter and its dated update links.
+    timeline_body=root/'content/posts/04-the-weekly-build.html'
+    timeline_body.write_text(re.sub(r'<aside\b[^>]*data-birth-update[^>]*>.*?</aside>', '', timeline_body.read_text(), flags=re.S))
     # Test draft exclusion independently of the actual publication state.
     for post in posts:
         if post.get('chapter') == 'bench-2026-11': post['draft'] = True
@@ -110,7 +114,7 @@ with tempfile.TemporaryDirectory(prefix='blackjack-site-check-') as tmp:
     assert first_notes[:3]==['08-ventuno-q-service-stops','09-ventuno-q-thermal-twin','07-blackjack-battery'],first_notes
     assert set(first_notes)=={p['slug'] for p in posts if p['slug']!='04-the-weekly-build'}
     assert '<a href="blog/08-ventuno-q-service-stops/index.html">Latest work</a>' in review_home
-    assert '<a class="button" href="blog/08-ventuno-q-service-stops/index.html">Read the latest study' in review_home
+    assert '<a class="button" href="blog/08-ventuno-q-service-stops/index.html">Explore the latest work' in review_home
     assert 'class="progress-route"' in review_home and 'class="progress-node"' in review_home
     timeline=(root/'dist/blog/04-the-weekly-build/index.html').read_text()
     assert '02 / 16–22 November / DONE' in timeline

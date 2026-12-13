@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-26",
-  "current_episode": 3,
-  "delivery": "Ordered components received; enclosure delivery awaited.",
+  "updated": "2026-12-13",
+  "current_episode": 5,
+  "delivery": "The cover is fitted, painted and mounted. Bench integration and first floor motion are recorded; assembled power checks continue.",
   "episodes": {
     "01": {
       "state": "done",
@@ -20,17 +20,17 @@
       "short_label": "Orders"
     },
     "03": {
-      "state": "in-progress",
-      "label": "IN PROGRESS",
-      "title": "Mechanical interfaces and fit against the Fusion assembly",
+      "state": "done",
+      "label": "DONE",
+      "title": "Physical fit completed against the delivered hardware",
       "url": "blog/04-the-weekly-build/index.html#episode-03",
       "show_in_summary": true,
       "short_label": "Mechanical fit"
     },
     "04": {
-      "state": "in-progress",
-      "label": "IN PROGRESS",
-      "title": "Enclosure fabrication commissioned",
+      "state": "done",
+      "label": "DONE",
+      "title": "Cover fitted, painted and mounted",
       "url": "blog/04-the-weekly-build/index.html#episode-04",
       "show_in_summary": true,
       "short_label": "Metalwork"
@@ -42,6 +42,14 @@
       "url": "blog/04-the-weekly-build/index.html#episode-05",
       "show_in_summary": true,
       "short_label": "Power"
+    },
+    "06": {
+      "state": "done",
+      "label": "DONE",
+      "title": "First movement recorded, with bench integration and motion evidence",
+      "url": "blog/04-the-weekly-build/index.html#episode-06",
+      "show_in_summary": true,
+      "short_label": "First movement"
     },
     "08": {
       "state": "planned",
@@ -56,11 +64,15 @@
     "Component orders",
     "Laser cutting and bending commissioned",
     "Ordered component deliveries",
-    "Open-board electrical and thermal recordings"
+    "Open-board electrical and thermal recordings",
+    "Enclosure physical fit",
+    "Enclosure finishing and mounting",
+    "Bench-tested Console and control-chain integration",
+    "Recorded floor motion and calibration"
   ],
   "pending_activities": [
-    "Enclosure delivery and physical fit",
-    "Controlled LLM interruption comparison",
+    "Assembled supply-path characterisation",
+    "Depth-camera integration",
     "Covered-rover thermal validation"
   ]
 }

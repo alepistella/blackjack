@@ -1,0 +1,2620 @@
+{
+  "schema": 1,
+  "kind": "Compiled host execution of the unchanged DISPLAY firmware with repository test doubles",
+  "method": "Display initialisation is completed, then the first running IDLE poll starts the wordmark redraw. Each entry is one eligible display-manager call. The held case takes the POWER/DISPLAY token before call20; it does not emulate a power-monitor waveform. Host clock increments only make the manager eligible and are not timing measurements.",
+  "call_order": "The surrounding bjLoop invokes capture, stop observations, motion, heading, calibration, diagnostics, power, battery and display in that order. The visual manager-call counts describe that source-derived integration, not calls measured by this isolated host harness.",
+  "display_address_7bit": 60,
+  "clock_hz": 400000,
+  "picture_bytes": 512,
+  "wire_bytes": 832,
+  "clocked_total_ms": 18.72,
+  "max_display_transaction_clocked_us": 405,
+  "normal": [
+    {
+      "visit": 1,
+      "before": "IDLE",
+      "after": "COMPOSE",
+      "token_taken_by_power": false,
+      "written": []
+    },
+    {
+      "visit": 2,
+      "before": "COMPOSE",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": []
+    },
+    {
+      "visit": 3,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 4,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 5,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 6,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 7,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 8,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 9,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 10,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 11,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 12,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 13,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 14,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 15,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 16,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 17,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 18,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 19,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 20,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        207,
+        207,
+        207,
+        207,
+        207,
+        255,
+        255,
+        255,
+        126,
+        0
+      ]
+    },
+    {
+      "visit": 21,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 22,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        255,
+        255,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        224,
+        252
+      ]
+    },
+    {
+      "visit": 23,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 24,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        127,
+        63,
+        127,
+        255,
+        252,
+        224,
+        128,
+        0,
+        0,
+        0,
+        254,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 25,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 26,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        15,
+        15,
+        15,
+        15,
+        63,
+        63,
+        63,
+        62,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        248
+      ]
+    },
+    {
+      "visit": 27,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 28,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        252,
+        62,
+        31,
+        15,
+        7,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        14,
+        15,
+        15,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 29,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 30,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        0,
+        0,
+        0,
+        128,
+        224,
+        252,
+        255,
+        127,
+        63,
+        127,
+        255,
+        252,
+        224
+      ]
+    },
+    {
+      "visit": 31,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 32,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        128,
+        0,
+        0,
+        0,
+        254,
+        255,
+        255,
+        255,
+        255,
+        15,
+        15,
+        15,
+        15,
+        63,
+        63,
+        63
+      ]
+    },
+    {
+      "visit": 33,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 34,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        62,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        248,
+        252,
+        62,
+        31,
+        15,
+        7,
+        3,
+        1
+      ]
+    },
+    {
+      "visit": 35,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 36,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        243,
+        243,
+        243,
+        243,
+        243,
+        255,
+        255,
+        255,
+        126,
+        0
+      ]
+    },
+    {
+      "visit": 37,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 38,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        240,
+        240,
+        240,
+        48,
+        0,
+        240,
+        254,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 39,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 40,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        15,
+        14,
+        14,
+        14,
+        15,
+        255,
+        255,
+        255,
+        254,
+        240,
+        0,
+        127,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 41,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 42,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        240,
+        240,
+        240,
+        240,
+        252,
+        252,
+        252,
+        124,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        15,
+        31
+      ]
+    },
+    {
+      "visit": 43,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 44,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        63,
+        124,
+        248,
+        240,
+        224,
+        192,
+        128,
+        0,
+        124,
+        252,
+        252,
+        252,
+        240,
+        240,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 45,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 46,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        127,
+        0,
+        240,
+        254,
+        255,
+        255,
+        255,
+        15,
+        14,
+        14,
+        14,
+        15,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 47,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 48,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        254,
+        240,
+        0,
+        127,
+        255,
+        255,
+        255,
+        255,
+        240,
+        240,
+        240,
+        240,
+        252,
+        252,
+        252
+      ]
+    },
+    {
+      "visit": 49,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 50,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        124,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        15,
+        31,
+        63,
+        124,
+        248,
+        240,
+        224,
+        192,
+        128
+      ]
+    },
+    {
+      "visit": 51,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 52,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 53,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 54,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 55,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 56,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 57,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 58,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 59,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 60,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 61,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 62,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 63,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 64,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 65,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 66,
+      "before": "SEND_DATA",
+      "after": "IDLE",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "held": [
+    {
+      "visit": 1,
+      "before": "IDLE",
+      "after": "COMPOSE",
+      "token_taken_by_power": false,
+      "written": []
+    },
+    {
+      "visit": 2,
+      "before": "COMPOSE",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": []
+    },
+    {
+      "visit": 3,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 4,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 5,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 6,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 7,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 8,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 9,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 10,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 11,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 12,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 13,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 14,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 15,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 16,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 17,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        0,
+        0,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 18,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 19,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 20,
+      "before": "SEND_DATA",
+      "after": "SEND_DATA",
+      "token_taken_by_power": true,
+      "written": []
+    },
+    {
+      "visit": 21,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        207,
+        207,
+        207,
+        207,
+        207,
+        255,
+        255,
+        255,
+        126,
+        0
+      ]
+    },
+    {
+      "visit": 22,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 23,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        255,
+        255,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        224,
+        252
+      ]
+    },
+    {
+      "visit": 24,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 25,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        127,
+        63,
+        127,
+        255,
+        252,
+        224,
+        128,
+        0,
+        0,
+        0,
+        254,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 26,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 27,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        15,
+        15,
+        15,
+        15,
+        63,
+        63,
+        63,
+        62,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        248
+      ]
+    },
+    {
+      "visit": 28,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 29,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        252,
+        62,
+        31,
+        15,
+        7,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        14,
+        15,
+        15,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 30,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 31,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        0,
+        0,
+        0,
+        128,
+        224,
+        252,
+        255,
+        127,
+        63,
+        127,
+        255,
+        252,
+        224
+      ]
+    },
+    {
+      "visit": 32,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 33,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        128,
+        0,
+        0,
+        0,
+        254,
+        255,
+        255,
+        255,
+        255,
+        15,
+        15,
+        15,
+        15,
+        63,
+        63,
+        63
+      ]
+    },
+    {
+      "visit": 34,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        1,
+        1,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 35,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        62,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        248,
+        252,
+        62,
+        31,
+        15,
+        7,
+        3,
+        1
+      ]
+    },
+    {
+      "visit": 36,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 37,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        243,
+        243,
+        243,
+        243,
+        243,
+        255,
+        255,
+        255,
+        126,
+        0
+      ]
+    },
+    {
+      "visit": 38,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 39,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        255,
+        255,
+        255,
+        240,
+        240,
+        240,
+        240,
+        48,
+        0,
+        240,
+        254,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 40,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 41,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        15,
+        14,
+        14,
+        14,
+        15,
+        255,
+        255,
+        255,
+        254,
+        240,
+        0,
+        127,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 42,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 43,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        240,
+        240,
+        240,
+        240,
+        252,
+        252,
+        252,
+        124,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        15,
+        31
+      ]
+    },
+    {
+      "visit": 44,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 45,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        63,
+        124,
+        248,
+        240,
+        224,
+        192,
+        128,
+        0,
+        124,
+        252,
+        252,
+        252,
+        240,
+        240,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 46,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 47,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        255,
+        127,
+        0,
+        240,
+        254,
+        255,
+        255,
+        255,
+        15,
+        14,
+        14,
+        14,
+        15,
+        255,
+        255
+      ]
+    },
+    {
+      "visit": 48,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 49,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        255,
+        254,
+        240,
+        0,
+        127,
+        255,
+        255,
+        255,
+        255,
+        240,
+        240,
+        240,
+        240,
+        252,
+        252,
+        252
+      ]
+    },
+    {
+      "visit": 50,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        2,
+        2,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 51,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        124,
+        0,
+        255,
+        255,
+        255,
+        255,
+        255,
+        15,
+        31,
+        63,
+        124,
+        248,
+        240,
+        224,
+        192,
+        128
+      ]
+    },
+    {
+      "visit": 52,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        0,
+        15
+      ]
+    },
+    {
+      "visit": 53,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 54,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        16,
+        31
+      ]
+    },
+    {
+      "visit": 55,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 56,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        32,
+        47
+      ]
+    },
+    {
+      "visit": 57,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 58,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        48,
+        63
+      ]
+    },
+    {
+      "visit": 59,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 60,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        64,
+        79
+      ]
+    },
+    {
+      "visit": 61,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 62,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        80,
+        95
+      ]
+    },
+    {
+      "visit": 63,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 64,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        96,
+        111
+      ]
+    },
+    {
+      "visit": 65,
+      "before": "SEND_DATA",
+      "after": "SEND_ADDRESS",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "visit": 66,
+      "before": "SEND_ADDRESS",
+      "after": "SEND_DATA",
+      "token_taken_by_power": false,
+      "written": [
+        0,
+        34,
+        3,
+        3,
+        33,
+        112,
+        127
+      ]
+    },
+    {
+      "visit": 67,
+      "before": "SEND_DATA",
+      "after": "IDLE",
+      "token_taken_by_power": false,
+      "written": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "source_files": [
+    "firmware/ROS_Driver/bj_display_turn.hpp",
+    "firmware/ROS_Driver/bj_state_machine.cpp",
+    "firmware/ROS_Driver/bj_power_monitor.hpp",
+    "firmware/ROS_Driver/bj_blackjack.hpp",
+    "test/host/stubs/Wire.h",
+    "test/host/stubs/Adafruit_SSD1306.h"
+  ],
+  "hardware_timing": "Five separately recorded T1016 histograms in loop-timing-windows.json; no per-state timing is inferred."
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a36"/></marker></defs>
+<style>.t{font-size:13.5px;font-weight:bold;text-anchor:middle;fill:#1f2a36}.s{font-size:11px;text-anchor:middle;fill:#1f2a36}.l{font-size:10.5px;fill:#33475b}.k{font-size:11px;fill:#1f2a36}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="15" y="150" width="120" height="76" rx="8" fill="#f1f3f5" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="75" y="172" class="t">Speed asked</text><text x="75" y="190" class="s">of each side</text><text x="75" y="205" class="s">(commands 1</text><text x="75" y="219" class="s">and 13)</text>
+<rect x="170" y="150" width="150" height="76" rx="8" fill="#e3f4e6" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="245" y="172" class="t">Steering correction</text><text x="245" y="190" class="s">right x (1 + u/2)</text><text x="245" y="205" class="s">left x (1 - u/2)</text><text x="245" y="219" class="s">inputs 1, 2, 3; u = 0 with 0</text>
+<rect x="390" y="40" width="200" height="66" rx="8" fill="#e7f1fb" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="490" y="61" class="t">Map of the output</text><text x="490" y="79" class="s">offset + slope x speed, x supply</text><text x="490" y="95" class="s">input 3 only</text>
+<circle cx="365" cy="188" r="11" fill="#ffffff" stroke="#1f2a36" stroke-width="1.5"/><text x="365" y="192" class="s">-</text>
+<rect x="400" y="150" width="180" height="76" rx="8" fill="#e7f1fb" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="490" y="172" class="t">Speed regulator</text><text x="490" y="190" class="s">gains P, I, D of command 2</text><text x="490" y="205" class="s">input 0: every 100 ms</text><text x="490" y="219" class="s">inputs 1, 2, 3: every 75 ms</text>
+<circle cx="615" cy="188" r="11" fill="#ffffff" stroke="#1f2a36" stroke-width="1.5"/><text x="615" y="192" class="s">+</text>
+<rect x="650" y="143" width="130" height="90" rx="8" fill="#fff4de" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="715" y="163" class="t">Rule of the output</text><text x="715" y="181" class="s">inputs 0, 1, 2: zero</text><text x="715" y="195" class="s">below 23</text><text x="715" y="210" class="s">input 3: no threshold</text><text x="715" y="225" class="s">all: zero at rest</text>
+<rect x="805" y="150" width="82" height="76" rx="8" fill="#f1f3f5" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="846" y="178" class="t">Motors</text><text x="846" y="196" class="s">bridge,</text><text x="846" y="211" class="s">one side</text>
+<rect x="650" y="290" width="237" height="66" rx="8" fill="#f1f3f5" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="768" y="312" class="t">Encoder of the side</text><text x="768" y="330" class="s">counts x travel of one count</text><text x="768" y="345" class="s">(tables of the terrain in use)</text>
+<rect x="270" y="280" width="300" height="86" rx="8" fill="#e7f1fb" stroke="#1f2a36" stroke-width="1.5"/>
+<text x="420" y="301" class="t">Speed that feeds the regulator</text><text x="420" y="319" class="s">input 0: reference speed (speed of Waveshare)</text><text x="420" y="334" class="s">inputs 1 and 3: windowed speed, window of 75 ms</text><text x="420" y="349" class="s">input 2: period-based speed, from the captured edges</text>
+<line x1="135" y1="188" x2="168" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="320" y1="188" x2="352" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="376" y1="188" x2="398" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="580" y1="188" x2="602" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="626" y1="188" x2="648" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="780" y1="188" x2="803" y2="188" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="336,188 336,73 388,73" fill="none" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="336" cy="188" r="3" fill="#1f2a36"/>
+<polyline points="590,73 615,73 615,175" fill="none" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="846,226 846,288" fill="none" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="650" y1="323" x2="572" y2="323" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="270,323 235,323 235,258 365,258 365,201" fill="none" stroke="#1f2a36" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="345" y="66" class="l" text-anchor="end">set-point of the side</text>
+<text x="622" y="66" class="l">feed-forward term</text>
+<text x="590" y="141" class="l" text-anchor="end">output of the regulator</text>
+<text x="372" y="250" class="l">measured speed</text>
+<text x="836" y="262" class="l" text-anchor="end">wheels on the floor</text>
+<text x="15" y="24" class="k" font-weight="bold">One side of the base. Command 151 chooses the input: what is in the blue and yellow boxes changes, the rest stays.</text>
+<text x="15" y="392" class="l">Green: the steering correction of the machine HEADING, the same for the two sides. Line 1010 carries the input (reg), the applied output (ol, or) and the windowed speed (wl, wr).</text>
+</svg>

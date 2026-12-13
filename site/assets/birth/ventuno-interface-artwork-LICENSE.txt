@@ -1,0 +1,11 @@
+VENTUNO Q connector atlas
+
+Source board artwork: Arduino ABX00181 Full Pinout, page 1, revision 9 October 2026.
+Original: https://docs.arduino.cc/resources/pinouts/ABX00181-full-pinout.pdf
+The original document states Creative Commons Attribution-ShareAlike 4.0 International.
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+Adaptation by Alessandro Pistella: cropped board artwork, connector labels,
+leaders and Blackjack usage annotations. This adaptation is distributed
+under the same CC BY-SA 4.0 license. No endorsement by Arduino is implied.
+The artwork is a connector overview, not a wiring diagram.

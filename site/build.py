@@ -55,7 +55,7 @@ def main():
         episode=f"{post.get('episode',0):02d}"
         state=load('content/project-progress.json')['episodes'].get(episode)
         if state:
-            if post.get('chapter'):
+            if post.get('chapter') and post.get('episode_scope'):
                 label='PREPARATORY EVIDENCE' if post.get('episode_scope')=='preparatory' else 'ADVANCE WORK'
                 post['status']=f'Episode {episode} / {label} / '+post['status']
             else: post['status']=state['label']+' / '+post['status']
@@ -65,6 +65,8 @@ def main():
             label='Preparatory evidence' if post['episode_scope']=='preparatory' else 'Work brought forward'
             context=f'<p class="bench-tag">Episode {episode} / {label} / {esc(post["study_id"])}</p>'
             post['html']=post['html'].replace('{{episode-context}}',context)
+        if not args.review and not any(p.get('chapter')=='birth-2026-12' and not p['draft'] for p in allposts):
+            post['html']=re.sub(r'<aside\b[^>]*data-birth-update[^>]*>.*?</aside>', '', post['html'], flags=re.S)
         if not args.review:
             post['html']=re.sub(r'<aside\b[^>]*data-bench-review-only[^>]*>.*?</aside>', '', post['html'], flags=re.S)
         post['html']=post['html'].replace('{{thermal-lab}}', (HERE/'templates/thermal-lab.html').read_text())
@@ -117,7 +119,7 @@ def main():
             structured.pop('datePublished',None)
         values={key:esc(cfg[key]) for key in ('name','author','repository','linkedin','theme')}
         values['brand_markup']=(f'<img class="brand-image" src="{root}{esc(cfg["wordmark_image"])}" alt="{esc(cfg.get("wordmark_alt",cfg["name"]))}" width="2172" height="724">' if cfg.get('wordmark_image') else esc(cfg['name']))
-        values.update(latest_work_url=root+latest_work_path,script_version=hashlib.sha256((HERE/'assets/site.js').read_bytes()).hexdigest()[:12],style_version=hashlib.sha256((HERE/'assets/style.css').read_bytes()).hexdigest()[:12],root=root,title=esc(title),description=esc(description),canonical=esc(canonical),color_scheme='dark' if cfg['theme']=='tactical-dark' else 'light',theme_color='#111714' if cfg['theme']=='tactical-dark' else '#fafbf5',og_type='article' if article else 'website',social_image=esc(cfg['url']+'/'+cfg['hero_image']),social_alt=esc(cfg['hero_alt']),structured_data='<script type="application/ld+json">'+json.dumps(structured).replace('<','\\u003c')+'</script>',content=content,preview_banner='' if args.production else ('<div class="demo-banner"><strong>LOCAL REVIEW</strong> / Bench chapter: power, heat and endurance. Draft studies awaiting approval.</div>' if cfg.get('review_preview') else '<div class="demo-banner"><strong>LOCAL TEMPLATE PREVIEW</strong> / Example notes are not project results. Production builds reject demo content.</div>'),reference_link='' if args.production else f'<a href="{root}styleguide.html">Design system</a>',related=''.join(f'<a href="{esc(r["url"])}">{esc(r["name"])} ↗</a><span class="caption">{esc(r["description"])}</span>' for r in cfg['related']))
+        values.update(latest_work_url=root+latest_work_path,script_version=hashlib.sha256((HERE/'assets/site.js').read_bytes()).hexdigest()[:12],style_version=hashlib.sha256((HERE/'assets/style.css').read_bytes()).hexdigest()[:12],root=root,title=esc(title),description=esc(description),canonical=esc(canonical),color_scheme='dark' if cfg['theme']=='tactical-dark' else 'light',theme_color='#111714' if cfg['theme']=='tactical-dark' else '#fafbf5',og_type='article' if article else 'website',social_image=esc(cfg['url']+'/'+cfg['hero_image']),social_alt=esc(cfg['hero_alt']),structured_data='<script type="application/ld+json">'+json.dumps(structured).replace('<','\\u003c')+'</script>',content=content,preview_banner='' if args.production else ('<div class="demo-banner"><strong>LOCAL REVIEW</strong> / Blackjack takes shape. Unpublished chapter for author review.</div>' if cfg.get('review_preview') else '<div class="demo-banner"><strong>LOCAL TEMPLATE PREVIEW</strong> / Example notes are not project results. Production builds reject demo content.</div>'),reference_link='' if args.production else f'<a href="{root}styleguide.html">Design system</a>',related=''.join(f'<a href="{esc(r["url"])}">{esc(r["name"])} ↗</a><span class="caption">{esc(r["description"])}</span>' for r in cfg['related']))
         values['interactive_assets'] = (f'<link rel="stylesheet" href="{root}assets/thermal-lab.css?v=1"><script defer src="{root}assets/thermal-model.js?v=1"></script><script defer src="{root}assets/thermal-lab.js?v=1"></script>' if 'data-thermal-lab' in content else '')
         if 'data-bench' in content:
             values['interactive_assets'] += f'<link rel="stylesheet" href="{root}assets/bench-lab.css?v={asset_version("bench-lab.css")}"><script defer src="{root}assets/bench-model.js?v=20261126-r6"></script><script defer src="{root}assets/bench-lab.js?v={asset_version("bench-lab.js")}"></script>'
@@ -125,12 +127,31 @@ def main():
                 values['interactive_assets'] += f'<script defer src="{root}assets/thermal-model.js?v=1"></script>'
         if 'data-thermal-twin' in content:
             values['interactive_assets'] += f'<link rel="stylesheet" href="{root}assets/thermal-twin/viewer.css?v={asset_version("thermal-twin/viewer.css")}"><script defer src="{root}assets/thermal-twin/thermal-core.js?v={asset_version("thermal-twin/thermal-core.js")}"></script><script defer src="{root}assets/thermal-twin/rover-geometry.js?v={asset_version("thermal-twin/rover-geometry.js")}"></script><script defer src="{root}assets/thermal-twin/viewer.js?v={asset_version("thermal-twin/viewer.js")}"></script>'
+        if 'data-birth' in content:
+            values['interactive_assets'] += f'<link rel="stylesheet" href="{root}assets/birth/birth.css?v={asset_version("birth/birth.css")}"><script defer src="{root}assets/birth/birth.js?v={asset_version("birth/birth.js")}"></script>'
+        if 'chapter-depth' in content:
+            values['interactive_assets'] += f'<link rel="stylesheet" href="{root}assets/birth/chapter-workbench.css?v={asset_version("birth/chapter-workbench.css")}"><script defer src="{root}assets/birth/chapter-workbench.js?v={asset_version("birth/chapter-workbench.js")}"></script>'
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/wheel-lab.js?v={asset_version("birth/wheel-lab.js")}&amp;data={asset_version("birth/wheel-run-index.json")}"></script>'
+            values['interactive_assets'] += f'<script type="module" src="{root}assets/birth/console-pose-lab.js?v={asset_version("birth/console-pose-lab.js")}"></script>'
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/controller-feedback.js?v={asset_version("birth/controller-feedback.js")}"></script>'
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/engineering-insights.js?v={asset_version("birth/engineering-insights.js")}"></script>'
+        if 'data-wheel-sensors' in content:
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/wheel-sensors.js?v={asset_version("birth/wheel-sensors.js")}"></script>'
+        if 'data-bus-lab' in content:
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/loop-microscope.js?v={asset_version("birth/loop-microscope.js")}"></script>'
+        if 'data-interface-explorer' in content:
+            values['interactive_assets'] += f'<script defer src="{root}assets/birth/interface-explorer.js?v={asset_version("birth/interface-explorer.js")}"></script>'
         if args.review:
             values['interactive_assets'] += '<meta name="robots" content="noindex,nofollow">'
         output=OUT/path;output.parent.mkdir(parents=True,exist_ok=True);output.write_text(template('base.html',**values))
     homevalues={key:esc(cfg[key]) for key in ('eyebrow','intro','description','hero_image','hero_alt','hero_caption','name','status','author','about','bio','repository','linkedin')}
     homevalues.update(headline='<br>'.join(esc(cfg['headline']).split('\n')),posts=rows(readable_posts,'',compact=True),latest_work_url=latest_work_path)
     home_html=progress_markup(template('home.html',**homevalues)).replace('{{root}}','')
+    show_birth=any(p.get('chapter')=='birth-2026-12' for p in posts)
+    if show_birth:
+        home_html=re.sub(r'<section\b[^>]*data-home-bench-highlight[^>]*>.*?</section>', '', home_html, flags=re.S)
+    else:
+        home_html=re.sub(r'<section\b[^>]*data-home-birth-highlight[^>]*>.*?</section>', '', home_html, flags=re.S)
     show_bench_highlight=args.review or any(p.get('chapter')=='bench-2026-11' for p in posts)
     if show_bench_highlight: home_html=re.sub(r'<section\b[^>]*data-home-published-highlight[^>]*>.*?</section>', '', home_html, flags=re.S)
     if not show_bench_highlight: home_html=re.sub(r'<section\b[^>]*data-home-bench-highlight[^>]*>.*?</section>', '', home_html, flags=re.S)

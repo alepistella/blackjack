@@ -14,6 +14,12 @@ I chose the VENTUNO Q for its compute and software ecosystem, then designed the 
 
 *Blackjack Rover design render with the optional roof turret.*
 
+## Blackjack takes shape
+
+The cover is now fitted, painted and mounted. Under it, the Waveshare controller has gained a measurable motion pipeline: wheel feedback, motor maps, heading hold and terrain-specific calibration, with the recorded trials that explain each choice.
+
+[The physical build](https://alepistella.github.io/blackjack/blog/12-blackjack-in-the-metal/) · [VENTUNO Q and ROS 2](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) · [UGV02 firmware and tests](firmware/ugv02/) · [Straight-motion study: PDF](docs/engineering/BJ-FST-001_Firmware_Study_Straight_Motion.pdf) / [Markdown](docs/engineering/BJ-FST-001/BJ-FST-001_Firmware_Study_Straight_Motion.md)
+
 ## Software release 0.9.0
 
 A controlled path from the App Lab console to the drivetrain: four ROS 2 Jazzy packages, a supervisor and microcontroller firmware 0.6.2. The supervisor hands link ownership between the console and ROS 2; tests exercise normal operation, lost feedback, a silent sketch and low battery.
@@ -26,7 +32,7 @@ The VENTUNO Q bench checks cover startup, configuration, health reporting and ma
 
 ## System architecture
 
-Linux runs ROS 2; the STM32H5 relays commands and feedback to the stock UGV02 controller over UART. Router Bridge connects the two processors, with explicit supervision and a microcontroller watchdog.
+Linux runs ROS 2; the STM32H5 relays commands and feedback to the UGV02 controller over UART. Router Bridge connects the two processors, with explicit supervision and a microcontroller watchdog.
 
 The diagram shows the wider platform, including the planned depth camera, RTK and LTE interfaces. The [software reference manual](docs/engineering/BJ-SRM-001/BJ-SRM-001_Software_Reference_Manual.md#3-the-system-in-one-page) shows the implemented graph.
 
@@ -98,6 +104,17 @@ Follow the project from operating scenarios to requirements, interfaces, code an
 | Verification and validation plan - BJ-VVP-001 | [Markdown](docs/engineering/BJ-VVP-001/BJ-VVP-001_Verification_and_Validation_Plan.md) · [PDF](docs/engineering/BJ-VVP-001_Verification_and_Validation_Plan.pdf) | Test procedures and acceptance criteria. |
 | Software development plan - BJ-SDP-001 | [Markdown](docs/engineering/BJ-SDP-001/BJ-SDP-001_Software_Development_Plan.md) · [PDF](docs/engineering/BJ-SDP-001_Software_Development_Plan.pdf) | Development process, change control and quality checks. |
 | Anomaly log - BJ-ANM-001 | [Markdown](docs/engineering/BJ-ANM-001/BJ-ANM-001_Anomaly_Log.md) · [PDF](docs/engineering/BJ-ANM-001_Anomaly_Log.pdf) | Recorded observations, investigations and corrective changes. |
+
+### UGV02 firmware manuals
+
+| Manual | Markdown | PDF |
+|---|---|---|
+| Firmware architecture | [Markdown](docs/engineering/BJ-FAD-001/BJ-FAD-001_Firmware_Architecture_Description.md) | [PDF](docs/engineering/BJ-FAD-001_Firmware_Architecture_Description.pdf) |
+| Firmware hazard analysis | [Markdown](docs/engineering/BJ-FHA-001/BJ-FHA-001_Firmware_Hazard_Analysis.md) | [PDF](docs/engineering/BJ-FHA-001_Firmware_Hazard_Analysis.pdf) |
+| Firmware interfaces | [Markdown](docs/engineering/BJ-FIC-001/BJ-FIC-001_Firmware_Interface_Control_Document.md) | [PDF](docs/engineering/BJ-FIC-001_Firmware_Interface_Control_Document.pdf) |
+| Firmware requirements | [Markdown](docs/engineering/BJ-FRS-001/BJ-FRS-001_Firmware_Requirements_Specification.md) | [PDF](docs/engineering/BJ-FRS-001_Firmware_Requirements_Specification.pdf) |
+| Straight-motion study | [Markdown](docs/engineering/BJ-FST-001/BJ-FST-001_Firmware_Study_Straight_Motion.md) | [PDF](docs/engineering/BJ-FST-001_Firmware_Study_Straight_Motion.pdf) |
+| Firmware test plan | [Markdown](docs/engineering/BJ-FTP-001/BJ-FTP-001_Firmware_Test_Plan.md) | [PDF](docs/engineering/BJ-FTP-001_Firmware_Test_Plan.pdf) |
 
 ## Quality of the ROS 2 packages (REP 2004)
 

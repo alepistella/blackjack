@@ -6,9 +6,13 @@ Blackjack uses separate terms for source code, technical documentation and proje
 
 | Material | Licence | What you may do | What you must do |
 |---|---|---|---|
-| Source code (ROS 2 packages, firmware, scripts) | Apache License 2.0 ([licence text](LICENSES/Apache-2.0.txt), also `LICENSE`) | use, modify, redistribute, also commercially | keep the copyright lines and the `NOTICE` file, state your changes |
+| Original source code (ROS 2 packages, VENTUNO Q sketch, scripts) | Apache License 2.0 ([licence text](LICENSES/Apache-2.0.txt), also `LICENSE`) | use, modify, redistribute, also commercially | keep the copyright lines and the `NOTICE` file, state your changes |
 | Documents, drawings, flat patterns, studies, diagrams, this README | Creative Commons Attribution 4.0 International ([licence text](LICENSES/CC-BY-4.0.txt)) | copy, adapt, build the parts, also commercially | give credit, link the licence, say if you changed something |
 | Renderings, photographs, videos | all rights reserved ([media terms](LICENSES/LicenseRef-Blackjack-AllRightsReserved.txt)) | view, link, embed from this repository with credit | ask before copying them elsewhere, modifying them or using them commercially |
+
+## Waveshare-derived UGV02 firmware
+
+The combined ESP32 firmware under `firmware/ugv02/firmware` derives from Waveshare ugv_base_ros and is distributed under GPL-3.0-or-later. See [the retained licence](firmware/ugv02/LICENSE) and [upstream attribution and modification notice](firmware/ugv02/NOTICE). This exception takes precedence over the general Apache-2.0 row above. Individual original additions and build/test tools retain their own SPDX notices. Downloaded dependencies remain under their respective licences.
 
 ## How to credit
 
