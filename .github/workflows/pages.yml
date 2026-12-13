@@ -21,12 +21,19 @@ jobs:
           python-version: '3.12'
       - name: Verify engineering model reference cases
         run: node --test site/tests/*.test.cjs
+      - name: Verify publishing and historical-content contracts
+        working-directory: site
+        run: |
+          python3 smoke_test.py
+          python3 birth_smoke_test.py
       - name: Build real content only
         working-directory: site
         run: python3 build.py --production
       - name: Check generated pages
         working-directory: site
         run: python3 check.py
+      - name: Check companion source and manual destinations
+        run: python3 site/check_repository_links.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,18 @@
+Blackjack UGV02 firmware
+
+Copyright (C) 2024 Waveshare.
+Blackjack modifications and public export: 2026 Alessandro Pistella, 2026-12-13.
+
+Derived from Waveshare ugv_base_ros, version 0.96, source revision 2e7df97.
+https://github.com/waveshareteam/ugv_base_ros
+
+The upstream licence and notices are retained. The combined firmware is
+distributed under GPL-3.0-or-later; see LICENSE. Original Blackjack additions
+and tooling carry their individual SPDX notices, including Apache-2.0.
+The bundled SCServo source is retained from the same upstream distribution.
+Libraries downloaded by the toolchain retain their respective licences.
+
+This publication adapts private revision c134c11 for the public folder layout.
+Executable firmware source is retained; only the comment label described below is changed. One historical prompt label in an
+upstream comment is replaced by a functional description. Build/setup and
+test entry points use the public paths; no proprietary SDK is included.

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "Analytical explanatory tools derived from the implemented design; physical observations remain separately identified",
+  "sensor_error_budget": {
+    "gyro_error_deg_per_m": "abs(gyro_zero_error_deg_s) / abs(speed_m_s)",
+    "encoder_error_deg_per_m": "180/pi * abs(side_balance_error_fraction) / effective_track_m",
+    "crossover_m_s": "abs(gyro_zero_error_deg_s)*pi*effective_track_m / (180*abs(side_balance_error_fraction))",
+    "effective_track_m": 0.37,
+    "firmware_speed_gate_m_s": 0.2,
+    "defaults": {
+      "speed_m_s": 0.05,
+      "gyro_zero_error_deg_s": 0.1,
+      "side_balance_error_percent": 0.3
+    },
+    "basis": "Motion study section 24.1; gyro and encoder kinematics. Magnitudes, not a fused-performance prediction."
+  },
+  "display_bus_budget": {
+    "picture_bytes": 512,
+    "slices": 32,
+    "picture_bytes_per_slice": 16,
+    "address_transaction_wire_bytes": 8,
+    "data_transaction_wire_bytes": 18,
+    "clock_hz": 400000,
+    "clocks_per_wire_byte": 9,
+    "address_clocked_us": 180,
+    "data_clocked_us": 405,
+    "complete_picture_clocked_ms": 18.72,
+    "minimum_display_bus_passes": 64,
+    "basis": "Actual DisplayTurn SEND_ADDRESS/SEND_DATA writes, sliceAddress and BusTurn. I2C byte/ACK format: NXP UM10204 3.1.5-3.1.6. Excludes START/STOP, stretching, software and intervening work.",
+    "scope": "At least 64 successful display-transfer steps, plus composition and visits deferred by timing or POWER/DISPLAY bus arbitration. A Wire transaction is synchronous. Other loop work is revisited between display steps; IMU I2C is outside that arbitration."
+  },
+  "loop_timing_dataset": "loop-timing-windows.json; five recorded histogram replies on firmware0.5.0, not a later-build timing result."
+}

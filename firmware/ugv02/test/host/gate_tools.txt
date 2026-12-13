@@ -1,0 +1,4 @@
+# Tools of the host gate that are not in the image blackjack/ros-test, with their versions
+# (review of 45935e9, R99-24). Installed by test/host/run_gate.sh; checked by run_host_tests.sh.
+clang-format==23.1.5
+cpplint==2.0.2

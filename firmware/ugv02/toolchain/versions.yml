@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Pinned versions of the firmware toolchain. One place: the Dockerfile, the
+# playbook and the script `fw` read them from here. A change here is a new
+# image tag.
+image_tag: "blackjack-base-fw-toolchain:0.1.0"
+base_image: "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+arduino_cli_version: "1.6.0"
+arduino_cli_sha256_arm64: "2ed4e1436bb3be1265966af8eba95dd25e28f3a9f92d0a58d371ed14dbaf550f"
+arduino_cli_sha256_amd64: "321ee249f44c78053234fec0f36101092bc6021bf24939e15e0cc2449c5ed250"
+esp32_core_version: "3.2.1"
+esptool_version: "5.2.0"
+fqbn: "esp32:esp32:esp32"
+# Used for __DATE__ and __TIME__ only when the sketch has no commit: 2025-11-28 00:00:00 UTC,
+# the day of the upstream commit 2e7df97.
+source_date_epoch: "1764288000"

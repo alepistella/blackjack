@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Full set of the Python packages of toolchain/.venv, as installed from
+# requirements.txt on 2026-12-08 (Python 3.14, macOS arm64). setup.sh installs from this file.
+ansible-core==2.22.1
+bitstring==5.0.0
+cffi==2.1.1
+click==8.5.1
+cryptography==51.0.1
+esptool==5.2.0
+intelhex==2.3.0
+Jinja2==3.1.6
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+packaging==26.4
+pycparser==3.12
+Pygments==2.21.0
+pyserial==3.5
+PyYAML==6.0.4
+reedsolo==1.7.0
+resolvelib==1.2.1
+rich==15.0.0
+rich-click==1.9.9
+tibs==2.0.2

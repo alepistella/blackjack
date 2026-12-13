@@ -5,3 +5,7 @@ site/** linguist-documentation=true
 # Geometry data exported from CAD and the bundled third-party library.
 apps/blackjack-console/assets/rover_model.js linguist-generated=true
 apps/blackjack-console/assets/libs/** linguist-vendored=true
+
+# Retain the indentation convention of the Waveshare-derived source.
+firmware/ugv02/firmware/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+firmware/ugv02/firmware/SCServo/** linguist-vendored=true

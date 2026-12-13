@@ -1,0 +1,5 @@
+This product-reference image was supplied by the project author to identify
+the physical layout of the controller discussed in the engineering note.
+The original photograph retains its original rights. No licence to that
+photograph is granted by the project's software or documentation terms.
+The Blackjack annotations and interface explanation are by Alessandro Pistella.

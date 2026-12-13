@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff"/>
+
+  <!-- power-on -->
+  <circle cx="40" cy="105" r="7" fill="#111"/>
+  <line x1="47" y1="105" x2="98" y2="105" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="22" y="85">power-on</text>
+
+  <!-- states -->
+  <g stroke="#111" stroke-width="1.8" fill="#ffffff">
+    <rect x="100" y="55" width="220" height="100" rx="10"/>
+    <rect x="560" y="55" width="220" height="100" rx="10"/>
+    <rect x="100" y="360" width="220" height="100" rx="10"/>
+    <rect x="560" y="360" width="220" height="100" rx="10" fill="#f2f2f2"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="210" y="82" font-size="16" font-weight="bold">COOLDOWN (40)</text>
+    <text x="210" y="104">the wheels have stopped</text>
+    <text x="210" y="122">sums of the consumption: grow</text>
+    <text x="210" y="140">bolt: no</text>
+
+    <text x="670" y="82" font-size="16" font-weight="bold">IDLE (20)</text>
+    <text x="670" y="104">a sample every 5 s, windows of 10</text>
+    <text x="670" y="122">sums: grow; percentage updated</text>
+    <text x="670" y="140">bolt: no</text>
+
+    <text x="210" y="387" font-size="16" font-weight="bold">DISCHARGE (30)</text>
+    <text x="210" y="409">the wheels move</text>
+    <text x="210" y="427">sums of the consumption: grow</text>
+    <text x="210" y="445">bolt: no</text>
+
+    <text x="670" y="387" font-size="16" font-weight="bold">CHARGE (50)</text>
+    <text x="670" y="409">a sample every 15 s, windows of 10</text>
+    <text x="670" y="427">sums: HELD; percentage kept</text>
+    <text x="670" y="445">bolt: YES</text>
+  </g>
+
+  <!-- COOLDOWN to IDLE -->
+  <line x1="320" y1="90" x2="558" y2="90" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="66" text-anchor="middle">15 s in COOLDOWN</text>
+  <text x="440" y="82" text-anchor="middle">reference = sample of that moment</text>
+
+  <!-- IDLE to CHARGE -->
+  <line x1="640" y1="155" x2="640" y2="358" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="630" y="286" text-anchor="end">a sample 8 mV or more</text>
+  <text x="630" y="302" text-anchor="end">above the lowest sample,</text>
+  <text x="630" y="318" text-anchor="end">or, after 10 samples, the</text>
+  <text x="630" y="334" text-anchor="end">last not below the first</text>
+
+  <!-- CHARGE to IDLE -->
+  <line x1="720" y1="360" x2="720" y2="157" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="730" y="232" text-anchor="start">a sample 15 mV</text>
+  <text x="730" y="248" text-anchor="start">or more below the</text>
+  <text x="730" y="264" text-anchor="start">first of its window</text>
+
+  <!-- DISCHARGE to COOLDOWN -->
+  <line x1="160" y1="360" x2="160" y2="157" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="18" y="248" text-anchor="start">set-points zero,</text>
+  <text x="18" y="264" text-anchor="start">wheels still</text>
+
+  <!-- COOLDOWN to DISCHARGE -->
+  <line x1="250" y1="155" x2="250" y2="358" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="300" text-anchor="start">motion</text>
+
+  <!-- IDLE to DISCHARGE -->
+  <line x1="560" y1="150" x2="322" y2="368" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="250" text-anchor="start">motion</text>
+
+  <!-- CHARGE to DISCHARGE -->
+  <line x1="560" y1="420" x2="322" y2="420" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="440" text-anchor="middle">motion</text>
+
+  <text x="430" y="500" text-anchor="middle" font-size="12">Motion: a set-point is not zero or a wheel moves. Sample: the median of the last ten readings of the supply monitor.</text>
+</svg>

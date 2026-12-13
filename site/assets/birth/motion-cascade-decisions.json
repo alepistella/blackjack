@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "Recorded one-metre, 0.05 m/s dry-run comparisons; wheel I=2000; each row is one acquisition",
+  "heading_gain_comparisons": [
+    {
+      "build": "371b475",
+      "heading_source": "fused",
+      "peak_heading_record": "1.08 degrees at 14.1 s",
+      "end_heading_record": "0.69, 1.14",
+      "floor_record": "not read"
+    },
+    {
+      "build": "371b475",
+      "heading_source": "gyro alone",
+      "peak_heading_record": "1.35 at 10.7 s",
+      "end_heading_record": "-, 0.14",
+      "floor_record": "0.7 degrees right, 5.5 mm right"
+    },
+    {
+      "build": "0135a09",
+      "heading_source": "fused",
+      "peak_heading_record": "0.61 at 6.5 s",
+      "end_heading_record": "0.41, -1.41",
+      "floor_record": "parallel, 3 mm left"
+    },
+    {
+      "build": "0135a09",
+      "heading_source": "gyro alone",
+      "peak_heading_record": "0.68 at 13.6 s",
+      "end_heading_record": "-, -0.32",
+      "floor_record": "1.1 degrees left, 17.5 mm left"
+    }
+  ],
+  "gain_policies": {
+    "wheel_integral_factor": "clamp(0.075/abs(v), 0.25, 1)",
+    "heading_proportional_and_integral_factor": "clamp(0.20/abs(v), 1, 2)",
+    "heading_base_Kp": 2,
+    "heading_base_Ki": 2
+  },
+  "scopes": "The two policies act on different controllers and have different units. Table headings and floor observations are retained from the study; no statistical aggregation is inferred."
+}

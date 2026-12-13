@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: 2026 Alessandro Pistella
+# SPDX-License-Identifier: Apache-2.0
+#
+# Builds and proves the firmware toolchain. Run through toolchain/setup.sh.
+- name: Toolchain of the Blackjack base firmware
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - ../versions.yml
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    toolchain_dir: "{{ playbook_dir | dirname }}"
+    fw_dir: "{{ playbook_dir | dirname | dirname }}"
+    test_sketch: "firmware/ROS_Driver"
+    image_archive: "{{ toolchain_dir }}/image/{{ image_tag | replace(':', '_') }}.tar.gz"
+  tasks:
+    - name: Docker answers
+      ansible.builtin.command:
+        argv:
+          - docker
+          - info
+          - --format
+          - "{{ '{{' }}.ServerVersion{{ '}}' }} {{ '{{' }}.Architecture{{ '}}' }}"
+      register: docker_info
+      changed_when: false
+
+    - name: Distributed firmware source is present
+      ansible.builtin.stat:
+        path: "{{ fw_dir }}/{{ test_sketch }}/ROS_Driver.ino"
+      register: sketch_file
+      failed_when: not sketch_file.stat.exists
+
+    - name: Is the image already on this computer
+      ansible.builtin.command: docker images --quiet {{ image_tag }}
+      register: image_before
+      changed_when: false
+
+    - name: Is there a saved copy of the image (toolchain/image, not in Git)
+      ansible.builtin.stat:
+        path: "{{ image_archive }}"
+        get_checksum: false
+      register: archive_file
+
+    - name: Check the saved copy against its SHA-256
+      ansible.builtin.command:
+        cmd: shasum -a 256 -c SHA256SUMS
+        chdir: "{{ toolchain_dir }}/image"
+      when: image_before.stdout == '' and archive_file.stat.exists
+      changed_when: false
+
+    - name: Load the saved copy in place of building (no network needed)
+      ansible.builtin.shell: gzip -dc "{{ image_archive }}" | docker load
+      when: image_before.stdout == '' and archive_file.stat.exists
+      changed_when: true
+
+    - name: Is the image on this computer now
+      ansible.builtin.command: docker images --quiet {{ image_tag }}
+      register: image_after
+      changed_when: false
+
+    - name: Build the image (pinned versions; the first build downloads about 3 GB)
+      ansible.builtin.command:
+        argv:
+          - docker
+          - build
+          - --build-arg
+          - "BASE_IMAGE={{ base_image }}"
+          - --build-arg
+          - "ARDUINO_CLI_VERSION={{ arduino_cli_version }}"
+          - --build-arg
+          - "ARDUINO_CLI_SHA256_ARM64={{ arduino_cli_sha256_arm64 }}"
+          - --build-arg
+          - "ARDUINO_CLI_SHA256_AMD64={{ arduino_cli_sha256_amd64 }}"
+          - --build-arg
+          - "ESP32_CORE_VERSION={{ esp32_core_version }}"
+          - --build-arg
+          - "ESPTOOL_VERSION={{ esptool_version }}"
+          - --tag
+          - "{{ image_tag }}"
+          - "{{ toolchain_dir }}"
+      when: image_after.stdout == ''
+      changed_when: true
+
+    - name: Identity of the image
+      ansible.builtin.command: docker images --no-trunc --quiet {{ image_tag }}
+      register: image_id
+      changed_when: false
+
+    - name: Every pinned version is the one installed in the image
+      ansible.builtin.command: "{{ toolchain_dir }}/fw selfcheck"
+      register: selfcheck
+      changed_when: false
+
+    - name: Build the distributed firmware, first time
+      ansible.builtin.command: "{{ toolchain_dir }}/fw build {{ test_sketch }} toolchain/.out/repeat1"
+      register: build1
+      changed_when: true
+
+    - name: Build the distributed firmware, second time
+      ansible.builtin.command: "{{ toolchain_dir }}/fw build {{ test_sketch }} toolchain/.out/repeat2"
+      register: build2
+      changed_when: true
+
+    - name: The two builds give the same binaries
+      vars:
+        sums1: "{{ lookup('ansible.builtin.file', toolchain_dir + '/.out/repeat1/SHA256SUMS') }}"
+        sums2: "{{ lookup('ansible.builtin.file', toolchain_dir + '/.out/repeat2/SHA256SUMS') }}"
+      ansible.builtin.assert:
+        that:
+          - sums1 | length > 0
+          - "'ROS_Driver.ino.bin' in sums1"
+          - sums1 == sums2
+        fail_msg: "The two builds differ: the build is not repeatable"
+        success_msg: "The two builds are identical"
+
+    - name: Write the record of this setup
+      ansible.builtin.copy:
+        dest: "{{ toolchain_dir }}/.out/setup_record.txt"
+        mode: "0644"
+        content: |
+          docker: {{ docker_info.stdout }}
+          image: {{ image_tag }} {{ image_id.stdout }}
+          selfcheck:
+          {{ selfcheck.stdout }}
+          {{ build1.stdout_lines | first }}
+          binaries of {{ test_sketch }} (SHA-256, two builds identical):
+          {{ lookup('ansible.builtin.file', toolchain_dir + '/.out/repeat1/SHA256SUMS') }}
+
+    - name: Show the record
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.file', toolchain_dir + '/.out/setup_record.txt').split('\n') }}"
