@@ -81,6 +81,8 @@ The compile output includes the bootloader, partition table, application and mer
 
 [Replay recorded wheels and sensors](https://alepistella.github.io/blackjack/blog/10-waveshare-ugv02-motion/#wheel-workbench) to inspect the correlation between feedback, acceleration, rotation and magnetic channels.
 
+For the wider system, follow [VENTUNO Q, App Lab and ROS 2](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) and [the assembled Blackjack](https://alepistella.github.io/blackjack/blog/12-blackjack-in-the-metal/). The [straight-motion article](https://alepistella.github.io/blackjack/blog/13-driving-straight/) connects the wheel-control changes to the floor measurements; the [engineering index](../../docs/engineering/) links both sets of public manuals.
+
 ## Licence and defaults
 
 The combined firmware is GPL-3.0-or-later, with upstream attribution in [NOTICE](NOTICE) and [LICENSE](LICENSE). Individual files retain their notices. The Wi-Fi examples are upstream factory defaults, not credentials for the author's network; configure the board for your own environment.

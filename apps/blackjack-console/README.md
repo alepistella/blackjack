@@ -2,6 +2,12 @@
 
 Revision 0.3.1, 2026-11-30. App Lab application for the Arduino VENTUNO Q: bench console of the Blackjack Rover. Included in rover software 0.9.0, with microcontroller firmware 0.6.2. The application and firmware were loaded on the board on 29 November 2026; the release check recorded the nodes and link status with the rover base switched off. Motion and the stop behaviour of this exact firmware revision remain separate hardware checks. [Software reference manual](../../docs/engineering/BJ-SRM-001_Software_Reference_Manual.pdf).
 
+## See the Console on the rover
+
+The [VENTUNO Q engineering chapter](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) shows the hardware-recorded Console, its manual/ROS switch, odometry view, command and feedback path, and the division of work between Linux and the STM32. The [physical-build chapter](https://alepistella.github.io/blackjack/blog/12-blackjack-in-the-metal/) shows the assembled rover around that integration.
+
+The later [UGV02 firmware export](../../firmware/ugv02/) is a separate component release. Its [compatibility section](../../firmware/ugv02/#version-compatibility) describes the keyed rearm interface; it does not change the Console or STM32 source in this directory. The recorded Console footage and the later floor-control campaign are identified separately in the articles.
+
 ## Content
 
 | Path | Content |

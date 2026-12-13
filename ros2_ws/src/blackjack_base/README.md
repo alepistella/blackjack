@@ -29,6 +29,8 @@ Nodes, topics with type and quality of service, services, parameters and frames 
 
 ## Hardware protocol
 
+The [VENTUNO Q article](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) illustrates the ROS 2 channels, link ownership and feedback path in the recorded integration. The [UGV02 firmware now published alongside it](../../../firmware/ugv02/) has its own version and interface requirements: see [version compatibility](../../../firmware/ugv02/#version-compatibility) before pairing that component with this released host stack.
+
 JSON lines at 115200 baud with the Waveshare UGV02 driver board (firmware 0.96 on the bench, published source `ugv_base_ros`). Factors of conversion and their sources: BJ-ICD-001, chapter 4.
 
 ## Test

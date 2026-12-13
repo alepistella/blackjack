@@ -16,9 +16,24 @@ I chose the VENTUNO Q for its compute and software ecosystem, then designed the 
 
 ## Blackjack takes shape
 
+![Blackjack with its painted sheet-metal cover mounted on the Waveshare UGV02](site/assets/birth/blackjack-built.jpg)
+
+*The physical build: the enclosure fitted to the rover, with the slotted faces and the 21 side cutout.*
+
 The cover is now fitted, painted and mounted. Under it, the Waveshare controller has gained a measurable motion pipeline: wheel feedback, motor maps, heading hold and terrain-specific calibration, with the recorded trials that explain each choice.
 
 [The physical build](https://alepistella.github.io/blackjack/blog/12-blackjack-in-the-metal/) · [VENTUNO Q and ROS 2](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) · [UGV02 firmware and tests](firmware/ugv02/) · [Straight-motion study: PDF](docs/engineering/BJ-FST-001_Firmware_Study_Straight_Motion.pdf) / [Markdown](docs/engineering/BJ-FST-001/BJ-FST-001_Firmware_Study_Straight_Motion.md)
+
+The new chapter follows four parts of the same robot:
+
+| Explore | What you can see and inspect |
+|---|---|
+| [Waveshare UGV02: motion and firmware](https://alepistella.github.io/blackjack/blog/10-waveshare-ugv02-motion/) | Regulator choices, motor maps, adaptive gains and terrain calibration, with a wheel replay synchronised to recorded sensor channels. |
+| [VENTUNO Q: App Lab, Console and ROS 2](https://alepistella.github.io/blackjack/blog/11-ventuno-q-blackjack-console/) | The Linux-to-STM32-to-ESP32 communication path, manual/ROS ownership, odometry, gamepad controls and onboard status displays. |
+| [Blackjack, in the metal](https://alepistella.github.io/blackjack/blog/12-blackjack-in-the-metal/) | The enclosure from Fusion to fitting, paint and assembly, with photos and video of the real build. |
+| [Dead or alive, you're going straight](https://alepistella.github.io/blackjack/blog/13-driving-straight/) | The floor campaign, starts and stops, heading corrections and the measurements behind the firmware changes. |
+
+Start with the articles for the visual story, then follow the recorded runs, source and manuals where you want the detail. The [UGV02 firmware guide](firmware/ugv02/#version-compatibility) identifies the host interface needed for the newly published base firmware; the ROS 2 and App Lab source below remains the released 0.9.0 baseline.
 
 ## Software release 0.9.0
 
@@ -106,6 +121,8 @@ Follow the project from operating scenarios to requirements, interfaces, code an
 | Anomaly log - BJ-ANM-001 | [Markdown](docs/engineering/BJ-ANM-001/BJ-ANM-001_Anomaly_Log.md) · [PDF](docs/engineering/BJ-ANM-001_Anomaly_Log.pdf) | Recorded observations, investigations and corrective changes. |
 
 ### UGV02 firmware manuals
+
+Six companion documents connect the controller requirements to its interfaces, architecture and checks. The 57-page straight-motion study follows the recorded trials and explains how the control strategy evolved. The [engineering document index](docs/engineering/) provides a route through both the firmware and ROS 2 manuals.
 
 | Manual | Markdown | PDF |
 |---|---|---|
