@@ -14,6 +14,8 @@ I chose the VENTUNO Q for its compute and software ecosystem, then designed the 
 
 *Blackjack Rover design render with the optional roof turret.*
 
+[All engineering studies: design, bench measurements and motion](studies/README.md).
+
 ## Blackjack takes shape
 
 ![Blackjack with its painted sheet-metal cover mounted on the Waveshare UGV02](site/assets/birth/blackjack-built.jpg)

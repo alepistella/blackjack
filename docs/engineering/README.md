@@ -2,6 +2,8 @@
 
 Follow the decisions all the way from requirements to interfaces, implementation and recorded motion. Each document is available as readable Markdown and a paginated Blackjack PDF.
 
+The [study index](../../studies/README.md) collects the supply, cooling, power, thermal, battery, service-investigation and motion studies in one place.
+
 ## Choose a starting point
 
 | If you want to understand | Start here |
