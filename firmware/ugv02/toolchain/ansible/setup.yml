@@ -92,6 +92,12 @@
       register: selfcheck
       changed_when: false
 
+    - name: Keep the output parent writable by the host running setup
+      ansible.builtin.file:
+        path: "{{ toolchain_dir }}/.out"
+        state: directory
+        mode: "0755"
+
     - name: Build the distributed firmware, first time
       ansible.builtin.command: "{{ toolchain_dir }}/fw build {{ test_sketch }} toolchain/.out/repeat1"
       register: build1
